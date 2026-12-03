@@ -22,8 +22,12 @@ node analysis-deep-batch/run.mjs batch  --label L --all-missing --live <userdata
 node analysis-deep-batch/run.mjs status  --label L
 node analysis-deep-batch/run.mjs collect --label L                      # 取回結果、跑檢查
 node analysis-deep-batch/run.mjs check   --label L                      # 重跑檢查、重寫 REVIEW.md
+node analysis-deep-batch/run.mjs estimate --label L                     # 用試跑的實際用量估全量（不花錢）
+node analysis-deep-batch/run.mjs ping                                   # 確認金鑰能用（不花錢）
 cd analysis-deep-batch; npm.cmd test                                    # 檢查器的壞樣本測試
 ```
+
+金鑰放 `analysis-deep-batch/.env`（`ANTHROPIC_API_KEY=…` 或單獨一行金鑰都行；已被 `.gitignore` 擋住），程式不會把它印出來。
 
 預設模型 `claude-opus-5-5`、effort `high`、每人最多網頁搜尋 5 次；可用 `--effort`、`--max-searches`、`--no-search`、`--model` 改。
 
@@ -33,6 +37,8 @@ cd analysis-deep-batch; npm.cmd test                                    # 檢查
 |---|---|---|
 | `runs/<L>/manifest.json` | 每人的 prompt／請求雜湊、用量、花費、停止原因、搜尋紀錄（只有查詢字串與網址） | 是 |
 | `runs/<L>/check.json`、`REVIEW.md` | 檢查結果；給秉宸審的整理稿 | 是 |
+| `runs/<L>/manual.json` | 讀稿的人手寫的核對註記（`{"<人物 id>": ["…"]}`），`check` 會併進 REVIEW.md | 是 |
+| `runs/<L>/estimate.json` | 用試跑實際用量換算的全量費用 | 是 |
 | `drafts/<L>/<id>.deepAnalysis.md` | 草稿全文，就是將來要寫進 `deepAnalysis` 欄位的字 | 是 |
 | `private/<L>/requests/`、`raw/` | 完整請求與 API 原始回應 | 否 |
 
