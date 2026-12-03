@@ -51,7 +51,7 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
 
   facts.chars = [...text].length;
   if (facts.chars < 900) err('too_short', facts.chars);
-  else if (facts.chars < 1100 || facts.chars > 3200) warn('unusual_length', facts.chars);
+  else if (facts.chars < 1100 || facts.chars > 2500) warn('unusual_length', facts.chars);
 
   for (const step of STEPS) if (!text.includes(step)) err('missing_step', step);
   const order = STEPS.map(s => text.indexOf(s));

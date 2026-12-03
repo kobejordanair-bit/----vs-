@@ -52,7 +52,7 @@ async function setup() {
   if (!PRICE[model]) throw Error(`unknown model ${model}`);
   const maxSearches = flag('no-search') ? 0 : Number(opt('max-searches') || 5);
   const { template, sha256: templateSha256 } = await loadTemplate();
-  const system = (await readFile(resolve(here, 'system-prompt.v1.md'), 'utf8')).replace(/\r\n/g, '\n').trim();
+  const system = (await readFile(resolve(here, 'system-prompt.v2.md'), 'utf8')).replace(/\r\n/g, '\n').trim();
   const source = await loadSource({ live: opt('live') });
   const people = await loadPeople(source);
   const ref = rankingRef(people);
@@ -105,7 +105,7 @@ async function writeRequests(ctx, chosen) {
     field: 'deepAnalysis', model: ctx.model, effort: ctx.effort, maxSearches: ctx.maxSearches, maxTokens: 32000,
     source: { kind: ctx.source.kind, label: ctx.source.label, revision: ctx.source.revision, sha256: ctx.source.sha256 },
     originalPrompt: { file: 'backend/index.html', function: '_loadCalibrationContent', sha256: ctx.templateSha256, unchanged: true },
-    systemPrompt: { file: 'analysis-deep-batch/system-prompt.v1.md', sha256: ctx.systemSha256 },
+    systemPrompt: { file: 'analysis-deep-batch/system-prompt.v2.md', sha256: ctx.systemSha256 },
     rankingRefSha256: sha256(ctx.ref),
     policy: 'analysis-deep-batch/author-policy.v3.json',
     items,
@@ -188,6 +188,39 @@ async function batchCollect(manifest) {
   await writeFile(manifestPath, json(manifest));
 }
 
+// A batch result that stopped at pause_turn (server-side search loop hit its limit) is continued on
+// the standard API, exactly like the trial loop; that part is billed at the standard price.
+async function resumePaused(manifest) {
+  const paused = manifest.items.filter(i => i.result?.stopReason === 'pause_turn');
+  if (!paused.length) return;
+  if (!flag('yes')) { console.log(`${paused.length} 人停在 pause_turn，要接著跑（一般 API 計價）請加 --yes：${paused.map(i => i.name).join('、')}`); return; }
+  const client = await apiClient();
+  for (const item of paused) {
+    try {
+      const params = JSON.parse(await readFile(resolve(privDir, 'requests', `${item.id}.json`), 'utf8'));
+      const first = JSON.parse(await readFile(resolve(privDir, 'raw', `${item.id}.json`), 'utf8'));
+      const messages = [...params.messages, { role: 'assistant', content: first.content }];
+      let message, usage = {}, rounds = 0;
+      while (rounds < 3) {
+        rounds++;
+        message = await client.messages.stream({ ...params, messages }).finalMessage();
+        usage = addUsage(usage, message.usage);
+        if (message.stop_reason !== 'pause_turn') break;
+        messages.push({ role: 'assistant', content: message.content });
+      }
+      const before = item.result;
+      const merged = { ...message, content: messages.slice(1).flatMap(m => m.content).concat(message.content) };
+      await saveResult(manifest, item, merged, { batch: true, rounds: 1 + rounds, usage: addUsage(before.usage, usage) });
+      const extra = costOf(usage, manifest.model, { batch: false });
+      const c = before.cost;
+      item.result.cost = { tokensUSD: +(c.tokensUSD + extra.tokensUSD).toFixed(4), searches: c.searches + extra.searches, searchUSD: +(c.searchUSD + extra.searchUSD).toFixed(4),
+        totalUSD: +(c.totalUSD + extra.totalUSD).toFixed(4), resumedOnStandardUSD: extra.totalUSD };
+      console.log(`${item.name}: 接續 ${rounds} 輪 → ${message.stop_reason}，多花 US$${extra.totalUSD}`);
+    } catch (e) { console.log(`${item.name}: 接續失敗 ${String(e?.message || e).slice(0, 300)}`); }
+    await writeFile(manifestPath, json(manifest));
+  }
+}
+
 async function runChecks(ctx, manifest) {
   if (ctx.source.sha256 !== manifest.source.sha256) throw Error(`檢查要用建立這批時的同一份資料（${manifest.source.label}）；--live 給同一個檔案`);
   if (sha256(ctx.ref) !== manifest.rankingRefSha256 || ctx.templateSha256 !== manifest.originalPrompt.sha256) throw Error('評級參考表或原 PROMPT 跟建立這批時不同');
@@ -264,6 +297,7 @@ if (cmd === 'render') {
   estimate(manifest);
 } else if (cmd === 'trial') {
   if (!flag('yes')) throw Error('trial 會花錢；確認過金額再加 --yes');
+  if (existsSync(manifestPath)) throw Error(`label ${label} 已經用過；換一個 label，舊紀錄不覆蓋`);
   const chosen = pick(ctx.people, ctx);
   if (chosen.length > 10) throw Error('trial 最多 10 人；全量請用 batch');
   const manifest = await writeRequests(ctx, chosen);
@@ -271,8 +305,13 @@ if (cmd === 'render') {
   await runChecks(ctx, manifest);
 } else if (cmd === 'batch') {
   if (!flag('yes')) throw Error('batch 會花錢；確認過金額再加 --yes');
-  if (ctx.source.kind !== 'live') throw Error('全量批次要用正式站的唯讀副本（--live）');
+  if (existsSync(manifestPath)) throw Error(`label ${label} 已經用過；換一個 label，舊紀錄不覆蓋`);
+  // --probe: one or two named people on the public catalog, to see the Batch API accept the request.
+  const probe = flag('probe');
+  if (probe && (flag('all-missing') || !opt('people'))) throw Error('--probe 只能配 --people（最多 2 人）');
+  if (!probe && ctx.source.kind !== 'live') throw Error('全量批次要用正式站的唯讀副本（--live）');
   const chosen = pick(ctx.people, ctx);
+  if (probe && chosen.length > 2) throw Error('--probe 最多 2 人');
   const bad = chosen.filter(p => !p.inputsComplete);
   if (bad.length) throw Error(`${bad.length} 人缺 PROMPT 需要的欄位：${bad.slice(0, 5).map(p => p.name).join('、')}…`);
   const manifest = await writeRequests(ctx, chosen);
@@ -282,7 +321,26 @@ if (cmd === 'render') {
 } else if (cmd === 'collect') {
   const manifest = await readJson(manifestPath);
   await batchCollect(manifest);
+  await resumePaused(manifest);
   await runChecks(ctx, manifest);
+} else if (cmd === 'wait') {
+  // For a background shell: polls once a minute (status calls are free) until the batch ends, then collects.
+  const manifest = await readJson(manifestPath);
+  const client = await apiClient();
+  const t0 = Date.now();
+  for (;;) {
+    const b = await client.messages.batches.retrieve(manifest.batch.id);
+    manifest.batch.status = b.processing_status; manifest.batch.counts = b.request_counts;
+    if (b.processing_status === 'ended') break;
+    if (Date.now() - t0 > 26 * 3600 * 1000) throw Error('等超過 26 小時還沒結束');
+    await new Promise(r => setTimeout(r, 60 * 1000));
+  }
+  console.log(`batch ended after ${Math.round((Date.now() - t0) / 60000)} min: ${JSON.stringify(manifest.batch.counts)}`);
+  await batchCollect(manifest);
+  await resumePaused(manifest);
+  await runChecks(ctx, manifest);
+  const total = manifest.items.reduce((s, i) => s + (i.result?.cost?.totalUSD || 0), 0);
+  console.log(`這批實際花費 US$${total.toFixed(4)}`);
 } else if (cmd === 'ping') {
   // Free: confirms the key works and the model is available to this workspace.
   const m = await (await apiClient()).models.retrieve(ctx.model);
