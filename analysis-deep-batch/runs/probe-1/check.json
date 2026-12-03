@@ -1,0 +1,48 @@
+{
+ "format": "dynasty-deep-analysis-check",
+ "schemaVersion": 1,
+ "label": "probe-1",
+ "checkedAt": "2026-12-03T18:16:08.738Z",
+ "passed": 1,
+ "failed": 0,
+ "results": [
+  {
+   "id": "general_杜預_306310891",
+   "name": "杜預",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "facts": {
+    "chars": 1804,
+    "rankChange": null,
+    "rankMentions": 7,
+    "verdict": {
+     "hasSection": true,
+     "rank": "A",
+     "title": "杜武庫",
+     "tag": "破竹統帥",
+     "desc": "接羊祜之業，主持荊州戰線，奇襲樂鄉擒孫歆、攻克江陵，荊湘望風歸附；惜局勢佔絕對優勢，戰例單一。",
+     "poem": "奇兵夜渡定荊湘，破竹儒帥杜武庫。"
+    },
+    "quotes": [
+     {
+      "quote": "今兵威已振，譬如破竹，數節之後，皆迎刃而解",
+      "status": "archive",
+      "cued": false,
+      "book": "jinshu",
+      "title": "晉書/卷034",
+      "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2567662"
+     },
+     {
+      "quote": "身不跨馬，射不穿札",
+      "status": "archive",
+      "cued": false,
+      "book": "zizhitongjian",
+      "title": "資治通鑑/卷081",
+      "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2080689"
+     }
+    ]
+   }
+  }
+ ]
+}

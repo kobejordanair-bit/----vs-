@@ -1,0 +1,345 @@
+{
+ "format": "dynasty-deep-analysis-run",
+ "schemaVersion": 1,
+ "label": "probe-1",
+ "createdAt": "2026-12-03T18:13:51.809Z",
+ "field": "deepAnalysis",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "maxSearches": 5,
+ "maxTokens": 32000,
+ "source": {
+  "kind": "catalog",
+  "label": "analysis-batch-50/catalog.v1.json revision 4",
+  "revision": 4,
+  "sha256": "7018e463c8faf779a700fd81de152d6158a42759ffd749af5a25d6b185264ac4"
+ },
+ "originalPrompt": {
+  "file": "backend/index.html",
+  "function": "_loadCalibrationContent",
+  "sha256": "4985780481b9a715557a9802ae9db3f8f6beb79208dbab3d806b4fa01b606d57",
+  "unchanged": true
+ },
+ "systemPrompt": {
+  "file": "analysis-deep-batch/system-prompt.v2.md",
+  "sha256": "dab323c7b8ff9df9be9624dfecaf504ab86b4e62647aac445ce1d71f50f95d44"
+ },
+ "rankingRefSha256": "2864dd720ef3242e740c8ff3ad2beac45e3e0894c30c92bf77d0bc0a9be3dd00",
+ "policy": "analysis-deep-batch/author-policy.v3.json",
+ "items": [
+  {
+   "customId": "d0000",
+   "id": "general_杜預_306310891",
+   "name": "杜預",
+   "type": "general",
+   "dynasty": "晉朝",
+   "record": "static",
+   "rank": "A",
+   "title": "杜武庫",
+   "promptSha256": "2586e455728bbd5af0a7b05da948de3f5493eb7427dc0aed2c1e1594b7282003",
+   "requestSha256": "aeaf8b9e0d053dfd389f09a420a6ba7e5af67336dfd41eb0f709726ff694e1c8",
+   "promptChars": 7906,
+   "result": {
+    "at": "2026-12-03T18:16:00.830Z",
+    "messageId": "msg_011ChfFHrVqezwVzDaQFTbdz",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": true,
+    "usage": {
+     "input_tokens": 780,
+     "cache_creation_input_tokens": 28388,
+     "cache_read_input_tokens": 33142,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 28388,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 7028,
+     "output_tokens_details": {
+      "thinking_tokens": 4244
+     },
+     "service_tier": "batch",
+     "inference_geo": "global",
+     "speed": "standard",
+     "server_tool_use": {
+      "web_search_requests": 5,
+      "web_fetch_requests": 0
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.1461,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.1961
+    },
+    "draftFile": "analysis-deep-batch/drafts/probe-1/general_杜預_306310891.deepAnalysis.md",
+    "draftSha256": "68604ec83cec22c50fa2521d83ca74b178a4f7995d9d84e00d0133ae3b770d72",
+    "draftChars": 1804,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "晉書 杜預傳 譬如破竹 數節之後 皆迎刃而解"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "晉書 杜預傳 譬如破竹 數節之後 皆迎刃而解"
+      },
+      {
+       "tool": "web_search",
+       "query": "杜預 杜武庫 身不跨馬 射不穿札"
+      },
+      {
+       "tool": "web_search",
+       "query": "杜預 滅吳 江陵 孫歆 樂鄉 太康元年"
+      },
+      {
+       "tool": "web_search",
+       "query": "杜預 石鑒 樹機能 檻車 秦州"
+      }
+     ],
+     "results": [
+      {
+       "url": "https://kmweb.moa.gov.tw/subject/subject.php?id=21453",
+       "title": "勢如破竹-綠竹筍主題館 - 農業知識入口網",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://pedia.cloud.edu.tw/Entry/Detail/?title=%E7%A0%B4%E7%AB%B9%E4%B9%8B%E5%8B%A2",
+       "title": "破竹之勢 - 教育百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://pedia.cloud.edu.tw/Entry/Detail/?title=%E8%BF%8E%E5%88%83%E8%80%8C%E8%A7%A3",
+       "title": "迎刃而解 - 教育百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://masteridiom.blogspot.com/2019/04/0024-shi-ru-po-zhu.html",
+       "title": "勢如破竹《晉書．卷三四．杜預列傳》 - 海苔仙貝。教育部成語典",
+       "pageAge": "2780 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.hk/item/%E7%A0%B4%E7%AB%B9%E4%B9%8B%E5%8B%A2/3919630",
+       "title": "破竹之勢_百度百科",
+       "pageAge": "1835 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.chinawenhua.com.cn/zchengyu/2020/12355.html",
+       "title": "成语“迎刃而解”是什么意思？典故出自何处？-传统文化杂谈",
+       "pageAge": "2299 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.chinesewords.org/idiom/show-9781.html",
+       "title": "勢如破竹的意思 - 成語字典",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://bookmarks.tw/idiom/archives/264",
+       "title": "迎刃而解",
+       "pageAge": "5041 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.jendow.com.tw/wiki/%E7%A0%B4%E7%AB%B9%E4%B9%8B%E5%8B%A2",
+       "title": "破竹之勢:破竹之勢比喻節節勝利，毫無阻礙。出處《晉書·杜預傳》。基本信息 -百科知識中文網",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://idiom.wlps.kl.edu.tw/story/10613",
+       "title": "基隆市武崙國小成語詞典",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.soundofhope.org/post/315680?lang=b5",
+       "title": "成語「勢如破竹」作戰或工作順利 毫無阻礙",
+       "pageAge": "2568 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.sohu.com/a/198902178_562513",
+       "title": "杜预：第一个真正“文武双全”的名将 却连骑马射箭都不会（武庙72将系列）",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E6%9D%9C%E9%A2%84",
+       "title": "杜預- 維基百科，自由的百科全書",
+       "pageAge": "185 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://ctext.org/datawiki.pl?if=gb&res=603308",
+       "title": "杜預 - 中國哲學書電子化計劃",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hk/%E6%9D%9C%E9%A2%84",
+       "title": "杜預 - 維基百科，自由的百科全書",
+       "pageAge": "185 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://k.sina.cn/article_6421281588_17ebcfb340010043tx.html",
+       "title": "杜预：第一个真正“文武双全”的名将 却连骑马射箭都不会",
+       "pageAge": "3203 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%9D%9C%E9%A0%90/503697",
+       "title": "杜预（中国魏晋时期军事家、经学家、律学家）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://kknews.cc/history/65xokyq.html",
+       "title": "杜預：第一個真正「文武雙全」的名將 卻連騎馬射箭都不會 - 每日頭條",
+       "pageAge": "3329 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.wikiwand.com/zh-mo/%E6%9D%9C%E9%A0%90",
+       "title": "杜预 - Wikiwand",
+       "pageAge": "185 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.wiki.zh-cn.nina.az/%E6%9D%9C%E9%A2%84.html",
+       "title": "Nina",
+       "pageAge": "1750 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.shidianguji.com/zh/mid-page/7254762678286336004",
+       "title": "太康元年春正月，吴大赦 杜預向江陵，王渾出横江 原文全文及出處-識典古籍",
+       "pageAge": "478 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E5%AD%AB%E6%AD%86",
+       "title": "孫歆 - 维基百科，自由的百科全书",
+       "pageAge": "213 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.163.com/dy/article/KC8L20K90514FC80.html",
+       "title": "江陵之誓：杜预的荆扬征伐|吴军|贾充|司马炎_网易订阅",
+       "pageAge": "410 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E4%BC%8D%E5%BB%B6",
+       "title": "孫歆 - 維基百科，自由的百科全書",
+       "pageAge": "213 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%9D%9C%E9%A2%84/503697",
+       "title": "杜预（中国魏晋时期军事家、经学家、律学家）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.fdgwz.org.cn/Web/Show/7875",
+       "title": "[晉]杜預著；徐淵整理《春秋釋例》出版-复旦大学出土文献与古文字研究中心",
+       "pageAge": "1786 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://kknews.cc/zh-tw/history/q2n8r9y.html",
+       "title": "歷史典故勢如破竹之杜預 - 每日頭條",
+       "pageAge": "3473 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.szxuexiao.com/zuoti/html/993.html",
+       "title": "《晋书·杜预传》|附译文翻译_文言文阅读题_答案解析_城市学校网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%9C%E9%A2%84",
+       "title": "杜預 - 維基百科，自由的百科全書",
+       "pageAge": "185 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%9C%E9%A0%90",
+       "title": "作者:杜預 - 维基文库，自由的图书馆",
+       "pageAge": "2446 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E6%9D%9C%E9%A2%84",
+       "title": "杜预 - 维基百科，自由的百科全书",
+       "pageAge": "185 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hant/%E6%99%89%E6%9B%B8/%E5%8D%B7034",
+       "title": "晉書/卷034 - 維基文庫，自由的圖書館",
+       "pageAge": "541 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E6%9D%9C%E9%A0%90",
+       "title": "杜预 - 维基百科，自由的百科全书",
+       "pageAge": "334 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://ctext.org/datawiki.pl?if=gb&res=603308&remap=gb",
+       "title": "杜預 - 中國哲學書電子化計劃",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hans/Author:%E6%9D%9C%E9%A0%90",
+       "title": "作者:杜预 - 维基文库，自由的图书馆",
+       "pageAge": "2446 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://arxiv.org/pdf/2101.10759",
+       "title": "Summarising Historical Text in Modern Languages",
+       "pageAge": null,
+       "cited": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "batch": {
+  "id": "msgbatch_01WSKy5EigH6xit2uAcXVEjN",
+  "createdAt": "2026-12-03T18:13:51.310804+00:00",
+  "status": "ended",
+  "counts": {
+   "processing": 0,
+   "succeeded": 1,
+   "errored": 0,
+   "canceled": 0,
+   "expired": 0
+  }
+ }
+}
