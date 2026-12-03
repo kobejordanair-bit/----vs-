@@ -19,13 +19,17 @@ node analysis-deep-batch/inventory.mjs [--live <userdata.json>]       # 數誰�
 node analysis-deep-batch/run.mjs render --label L --people 甲,乙        # 只產生 prompt，不花錢
 node analysis-deep-batch/run.mjs trial  --label L --people 甲,乙 --yes  # 一般 API 試跑（花錢）
 node analysis-deep-batch/run.mjs batch  --label L --all-missing --live <userdata.json> --yes   # Batch API（花錢，五折）
+node analysis-deep-batch/run.mjs batch  --label L --probe --people 甲 --yes                     # 1–2 人的 Batch 探測（用公開目錄）
 node analysis-deep-batch/run.mjs status  --label L
-node analysis-deep-batch/run.mjs collect --label L                      # 取回結果、跑檢查
+node analysis-deep-batch/run.mjs wait    --label L --yes                # 背景跑：每分鐘查一次，結束就取回、接續 pause_turn、跑檢查
+node analysis-deep-batch/run.mjs collect --label L [--yes]              # 取回結果、跑檢查；--yes 才會用一般 API 接續停在 pause_turn 的人
 node analysis-deep-batch/run.mjs check   --label L                      # 重跑檢查、重寫 REVIEW.md
 node analysis-deep-batch/run.mjs estimate --label L                     # 用試跑的實際用量估全量（不花錢）
 node analysis-deep-batch/run.mjs ping                                   # 確認金鑰能用（不花錢）
 cd analysis-deep-batch; npm.cmd test                                    # 檢查器的壞樣本測試
 ```
+
+`--live` 可以給正式站 userdata 文件的唯讀副本，也可以給網站「全功能備份」下載的檔案（`format: dynasty-backup`）；兩種讀出的人一樣（`lib.test.mjs`）。放在 `private/`，不進 git。同一個 label 不能重跑，舊紀錄不會被蓋掉。系統提示用 `system-prompt.v2.md`（12/04 收緊篇幅、限定引文與學者人名要讀過才寫）；trial-1 用的是 v1。
 
 金鑰放 `analysis-deep-batch/.env`（`ANTHROPIC_API_KEY=…` 或單獨一行金鑰都行；已被 `.gitignore` 擋住），程式不會把它印出來。
 

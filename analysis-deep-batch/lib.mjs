@@ -109,13 +109,23 @@ export async function loadPeople(source) {
 export async function loadSource(args) {
   if (args.live) {
     const text = await readFile(resolve(args.live), 'utf8');
-    const document = JSON.parse(text);
-    return { kind: 'live', document, label: `live userdata revision ${document.revision}`, revision: document.revision, sha256: sha256(text) };
+    return liveSource(JSON.parse(text.replace(/^﻿/, '')), sha256(text));
   }
   const path = resolve(repo, 'analysis-batch-50/catalog.v1.json');
   const text = await readFile(path, 'utf8');
   const catalog = JSON.parse(text);
   return { kind: 'catalog', catalog, label: `analysis-batch-50/catalog.v1.json revision ${catalog.revision}`, revision: catalog.revision, sha256: sha256(text) };
+}
+
+// Two shapes of the live data: the userdata document itself, or the website's 全功能備份
+// (persistence.js handleDownloadJSON → { format: 'dynasty-backup', data: { customLegends, modifiedLegends, … } }).
+export function liveSource(parsed, sha) {
+  if (parsed?.format === 'dynasty-backup') {
+    if (parsed.schemaVersion !== 1 || !parsed.data || typeof parsed.data.modifiedLegends !== 'object' || !Array.isArray(parsed.data.customLegends)) throw Error('全功能備份格式不認得（要 schemaVersion 1，含 customLegends 與 modifiedLegends）');
+    return { kind: 'live', document: parsed.data, label: `全功能備份 ${parsed.exportedAt}`, revision: parsed.exportedAt, sha256: sha };
+  }
+  if (!parsed || typeof parsed.modifiedLegends !== 'object' || !Array.isArray(parsed.customLegends)) throw Error('正式站資料要含 customLegends 與 modifiedLegends');
+  return { kind: 'live', document: parsed, label: `live userdata revision ${parsed.revision}`, revision: parsed.revision, sha256: sha };
 }
 
 // Website's own parser for the 【建議定案】 block (backend/index.html renderApplyPanel).
