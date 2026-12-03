@@ -73,7 +73,14 @@ function skipIds() {
 }
 
 function pick(people, ctx) {
-  if (flag('all-missing')) { const skip = skipIds(); return people.filter(p => !p.has.deepAnalysis && !skip.has(p.id)); }
+  if (flag('all-missing')) {
+    const skip = skipIds();
+    const list = people.filter(p => !p.has.deepAnalysis && !skip.has(p.id));
+    // --sample N : N people spread evenly over the list (built-in and custom in proportion).
+    const k = Number(opt('sample') || 0), n = list.length;
+    if (!k || k >= n) return list;
+    return list.filter((_, i) => Math.floor(i * k / n) !== Math.floor((i - 1) * k / n));
+  }
   const want = (opt('people') || '').split(/[,，]/).map(s => s.trim()).filter(Boolean);
   if (!want.length) throw Error('--people 或 --all-missing');
   return want.map(w => {
