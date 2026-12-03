@@ -17,3 +17,6 @@
 # Batch captures/manifests bind exact bytes across platforms.
 /analysis-batch-50/** -text
 /analysis-batch-51-100/** -text
+
+# deepAnalysis drafts, prompts and receipts bind exact bytes across platforms.
+/analysis-deep-batch/** -text

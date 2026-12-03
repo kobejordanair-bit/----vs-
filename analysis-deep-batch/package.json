@@ -1,0 +1,12 @@
+{
+  "name": "dynasty-deep-analysis-batch",
+  "private": true,
+  "type": "module",
+  "description": "Claude API drafts for the website's deepAnalysis (校準評級) field. Drafts only; no production writes.",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

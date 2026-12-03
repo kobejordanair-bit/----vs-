@@ -1,0 +1,20 @@
+{
+ "format": "dynasty-deep-analysis-author-policy",
+ "schemaVersion": 3,
+ "decidedAt": "2026-12-04",
+ "status": "proposed; takes effect for this folder once the owner approves the trial",
+ "extends": "analysis-batch-50/author-policy.v2.json",
+ "field": "deepAnalysis",
+ "provider": "Claude API (Anthropic), model and effort recorded per run in runs/<label>/manifest.json",
+ "rules": [
+  "The website's original calibration PROMPT (backend/index.html _loadCalibrationContent) is sent unchanged; its SHA-256 and the rendered prompt's SHA-256 are recorded per person. The only addition is a fixed system prompt (system-prompt.v1.md, hashed) about source checking, quotation and length.",
+  "The ranking reference table is rebuilt from the same data the website uses (static legends, custom legends, modified ranks), in website order; a full batch uses a fresh read-only copy of the live document, never a stale catalog.",
+  "Claude text is never labelled ChatGPT or Gemini, and never paired with invented browser or search evidence.",
+  "Every draft keeps a search log of the actual web_search queries and returned URLs; page excerpts and raw responses stay in the git-ignored private/ folder.",
+  "Quotations in 「」 introduced as source quotes are re-checked against the repository's fixed-revision archive; quotations not found there are listed for human checking and are not offered for publication until checked or removed.",
+  "Author and reviewer are the same model family: automated checks and Claude's own review are self-reviews and say so; the owner reviews every draft before publication.",
+  "A draft never overwrites a published deepAnalysis; people who already have one are refused by the tool.",
+  "A proposed rank change inside a draft is only a suggestion; the website applies a rank only when the owner presses apply in 【建議定案】.",
+  "Publication (writing to the live D1 document) is a separate, owner-authorized step with a dry run, backup, compare-and-swap write and read-back, as in analysis-batch-50."
+ ]
+}
