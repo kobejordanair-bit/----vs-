@@ -11,3 +11,7 @@ gcp_key.json
 /cloudflare/.dev.vars*
 /cloudflare/private/
 /.wrangler/
+
+# deepAnalysis batch: installed SDK, private raw API responses and live snapshots stay local.
+/analysis-deep-batch/node_modules/
+/analysis-deep-batch/private/
