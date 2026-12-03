@@ -68,7 +68,7 @@ export async function generateGemini(env, body, fetcher = fetch, signal) {
   if (!text) throw new HttpError(502, 'AI 沒有產生可顯示的內容，請稍後重試');
   return { result: text, model: opened.model };
 }
-async function* upstreamEvents(response) {
+export async function* upstreamEvents(response) {
   if (!response.body) throw new ProviderError(502);
   const reader = response.body.getReader(), decoder = new TextDecoder();
   let buffer = '', lines = [];
@@ -95,7 +95,8 @@ async function* upstreamEvents(response) {
     const parsed = event(); if (parsed) yield parsed;
   } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
 }
-export async function streamGemini(env, body, fetcher = fetch, signal) {
+// meta is merged into the first SSE event, e.g. { fallback: true } when Claude could not answer.
+export async function streamGemini(env, body, fetcher = fetch, signal, meta = {}) {
   // Open first so authentication, quotas, and unavailable models return normal
   // HTTP errors before a successful SSE response is committed.
   const controller = new AbortController();
@@ -111,7 +112,7 @@ export async function streamGemini(env, body, fetcher = fetch, signal) {
     async pull(stream) {
       if (finished) return;
       const send = value => stream.enqueue(encoder.encode(`data: ${JSON.stringify(value)}\n\n`));
-      if (initial) { initial = false; send({ model: opened.model }); return; }
+      if (initial) { initial = false; send({ model: opened.model, ...meta }); return; }
       try {
         for (;;) {
           const next = await events.next();

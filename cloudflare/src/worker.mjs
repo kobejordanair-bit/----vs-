@@ -1,7 +1,7 @@
 import { HttpError, MAX_WORLD_BYTES, readJson, loadUserdata, saveUserdata, loadWorld, saveWorld } from './contracts.mjs';
 import { D1DocumentStore, MAX_DOCUMENT_BYTES } from './d1-store.mjs';
 import { createToken, verifyToken, secureEqual, rateKey } from './auth.mjs';
-import { generateGemini, streamGemini } from './gemini.mjs';
+import { generateAI, streamAI } from './claude.mjs';
 import { serveLargeJson } from './static-assets.mjs';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 function cors(request, response, env) {
@@ -49,7 +49,8 @@ export function createWorker({ store: injectedStore, fetcher = fetch, now = Date
           } else {
             await limit(request, path.endsWith('/stream') ? 'gemini-stream' : 'gemini', 20, env, getStore, now());
             const body = await readJson(request, MAX_WORLD_BYTES);
-            response = path.endsWith('/stream') ? await streamGemini(env, body, fetcher, request.signal) : json(await generateGemini(env, body, fetcher, request.signal));
+            // Route names stay /api/gemini for the existing frontend; Claude answers first when configured.
+            response = path.endsWith('/stream') ? await streamAI(env, body, fetcher, request.signal) : json(await generateAI(env, body, fetcher, request.signal));
           }
         }
       } catch (error) {

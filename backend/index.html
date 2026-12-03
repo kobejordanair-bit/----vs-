@@ -286,7 +286,7 @@ body { font-family: 'Noto Sans TC', sans-serif; background-color: #f2f0e9; trans
             <button id="confirmRestoreBtn" onclick="confirmRestore()" disabled class="btn-ink px-4 py-2 rounded disabled:opacity-40">備份現況並還原</button>
         </div>
     </dialog>
-    <div id="flashToast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#92400e;color:white;padding:10px 20px;border-radius:8px;z-index:9999;font-size:14px;">⚡ Pro 暫時過載，本次由 Gemini Flash 生成</div>
+    <div id="flashToast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#92400e;color:white;padding:10px 20px;border-radius:8px;z-index:9999;font-size:14px;">⚡ 主要模型暫時無法使用，本次由備用模型生成</div>
 <!-- 辯論模式面板 -->
 <div id="debateModePanel" class="bottom-panel fixed bottom-0 left-0 right-0 bg-[#fffdf9] z-40 translate-y-full" style="height:340px;">
     <div class="flex justify-between items-center px-4 py-2 border-b border-[#e5e0d3] cursor-pointer" onclick="togglePanelSize('debateMode')">
@@ -2351,7 +2351,7 @@ ${allNames}
             el('loadingState').classList.add('hidden');
             el('modalContent').innerHTML = safeMarkdown(partial);
         }, (model) => {
-            el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ Pro 暫時過載，本次由 Gemini Flash 生成</div>');
+            el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ 主要模型暫時無法使用，本次由備用模型生成</div>');
         });
         const icon = actionType === '新增入冊' ? '📜' : '✍️';
         appState.simulationHistory.unshift({ type: actionType, icon, title: `眾人評${legend.name}（${legend.rank}）`, result: reactionResult.slice(0, 100), fullResult: reactionResult, time: new Date().toLocaleString('zh-TW') });
@@ -4167,7 +4167,7 @@ if (appState.mode === 'debateMode' && appState.debateMode.activeSlot) {
                     if(myToken!==currentRequestToken) return;
                     el('loadingState').classList.add('hidden');
                     el('modalContent').innerHTML = safeMarkdown(partial);
-                }, () => el('modalContent').insertAdjacentHTML('afterbegin','<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ Pro 暫時過載，本次由 Gemini Flash 生成</div>'));
+                }, () => el('modalContent').insertAdjacentHTML('afterbegin','<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ 主要模型暫時無法使用，本次由備用模型生成</div>'));
                 appState.simulationHistory.unshift({ type:'逐鹿', icon:'🏯', title: factions.map(f=>f.name).join(' vs '), result: result.slice(0,100), fullResult: result, time: new Date().toLocaleString('zh-TW') });
                 syncToCloud();
             } catch(e) {
@@ -4259,7 +4259,7 @@ if (appState.mode === 'debateMode' && appState.debateMode.activeSlot) {
                     el('loadingState').classList.add('hidden');
                     fullText = partial;
                     el(phaseId).innerHTML = safeMarkdown(partial.replace(/##推演繼續##|##局勢已定##/g,'').trim());
-                }, () => phaseBlock.insertAdjacentHTML('afterbegin','<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-2 py-0.5 mb-2 font-serif">⚡ 本段由 Flash 生成</div>'));
+                }, () => phaseBlock.insertAdjacentHTML('afterbegin','<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-2 py-0.5 mb-2 font-serif">⚡ 本段由備用模型生成</div>'));
 
                 const cleanContent = fullText.replace(/##推演繼續##|##局勢已定##/g,'').trim();
                 appState.hegemony.phases.push({ title: phaseTitle, content: cleanContent, type: phaseType });
@@ -4456,7 +4456,7 @@ ${lordName ? `${lordName}如何既利用兩人又防止他們形成威脅自己�
                     el('loadingState').classList.add('hidden');
                     el('modalContent').innerHTML = safeMarkdown(partial);
                 }, () => {
-                    el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ Pro 暫時過載，本次由 Gemini Flash 生成</div>');
+                    el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ 主要模型暫時無法使用，本次由備用模型生成</div>');
                 });
                 appState.simulationHistory.unshift({ type: histType, icon: histIcon, title: histTitle, result: result.slice(0, 100), fullResult: result, time: new Date().toLocaleString('zh-TW') });
                 syncToCloud();
@@ -6097,7 +6097,7 @@ if (!response.ok) {
         catch { throw new Error('AI 回覆格式損壞，請重試；目前文字仍保留。'); }
         if (parsed.error) throw new Error(String(parsed.error));
         if (parsed.model) {
-            if (parsed.model.includes('flash') && onModel) onModel(parsed.model);
+            if ((parsed.fallback || parsed.model.includes('flash')) && onModel) onModel(parsed.model);
         }
         if (typeof parsed.text === 'string') {
             fullText += parsed.text;
@@ -6151,12 +6151,12 @@ async function _callGeminiNative(contentsArray, isJson = false) {
             t.style.display = 'block';
             await new Promise(r => setTimeout(r, 2000));
             data = await _doFetch();
-            t.textContent = '⚡ Pro 暫時過載，本次由 Gemini Flash 生成';
-            setTimeout(() => { t.style.display = 'none'; t.textContent = '⚡ Pro 暫時過載，本次由 Gemini Flash 生成'; }, 3000);
+            t.textContent = '⚡ 主要模型暫時無法使用，本次由備用模型生成';
+            setTimeout(() => { t.style.display = 'none'; t.textContent = '⚡ 主要模型暫時無法使用，本次由備用模型生成'; }, 3000);
         }
-        if (data.model && data.model.includes('flash')) {
+        if (data.model && (data.fallback || data.model.includes('flash'))) {
             const t = document.getElementById('flashToast');
-            t.textContent = '⚡ Pro 暫時過載，本次由 Gemini Flash 生成';
+            t.textContent = '⚡ 主要模型暫時無法使用，本次由備用模型生成';
             t.style.display = 'block';
             setTimeout(() => t.style.display = 'none', 3000);
         }
@@ -6222,7 +6222,7 @@ ${legendRef}
             el('loadingState').classList.add('hidden');
             el('modalContent').innerHTML = safeMarkdown(partial);
         }, (model) => {
-            el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ Pro 暫時過載，本次由 Gemini Flash 生成</div>');
+            el('modalContent').insertAdjacentHTML('afterbegin', '<div class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1 mb-3 font-serif">⚡ 主要模型暫時無法使用，本次由備用模型生成</div>');
         });
         appState.simulationHistory.unshift({ type: '快照', icon: '🌍', title: yearLabel, result: snapshotResult.slice(0, 100), fullResult: snapshotResult, time: new Date().toLocaleString('zh-TW') });
         

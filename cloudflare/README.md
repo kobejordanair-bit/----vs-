@@ -24,12 +24,14 @@ Python 依賴見 `../requirements-dev.txt`。本機合成測試不使用真實 G
 ## 設定與密鑰
 
 - 正式設定：`wrangler.jsonc`。D1 的 `database_id` 必須使用帳號實際建立後回傳的 ID；不可填範例值。
-- 加密 Secrets：`APP_SECRET` 與 `GOOGLE_API_KEY`。不以 `vars`、Git、URL query 或命令列值傳遞。
+- 加密 Secrets：`APP_SECRET`、`GOOGLE_API_KEY`，以及選用的 `ANTHROPIC_API_KEY`。不以 `vars`、Git、URL query 或命令列值傳遞。
 - D1 binding：`DYNASTY_DB`，建議資料庫名稱 `dynasty-data`。
 - Durable Object binding：`DYNASTY_API`，以 `new_sqlite_classes` 遷移，支援免費 Workers。
 - `DATA_READY=false` 時阻止雲端文件讀寫，避免空資料被當作正式存檔。
 - `ALLOWED_ORIGINS` 保留正式網址；相同 origin 的 workers.dev 預覽可正常測試。
 - 保留原有 Gemini Pro／Flash 模型與登入密碼。新 token 為 HMAC 簽章，舊 token 仍檢查七天時效及不可為未來時間。
+- Claude（`src/claude.mjs`）：設定 `ANTHROPIC_API_KEY` 後，`/api/gemini` 與 `/api/gemini/stream` 改由 `CLAUDE_MODEL`（預設 `claude-opus-5-5`）先回答，`CLAUDE_EFFORT` 預設 `low`。請求與回應格式不變，前端不用改。Claude 回 HTTP 錯誤、過載或連線中斷時，改走原本的 Gemini Pro／Flash，並在回應加上 `fallback: true`，前端會顯示「本次由備用模型生成」。對話以 AI 回覆開頭或結尾時（Claude 不接受），直接交給 Gemini。沒有設定金鑰時，行為與原本完全相同。
+- 設定 Claude 金鑰：在 `cloudflare/` 執行 `npx wrangler secret put ANTHROPIC_API_KEY`，在提示時貼上金鑰。金鑰應來自有每月花費上限的 Console 工作區。用 `npx wrangler tail` 可看到 `Claude unavailable (狀態碼)` 的退回紀錄。
 
 ## 正式搬家次序
 

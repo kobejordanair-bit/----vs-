@@ -17,7 +17,7 @@ test('real workerd executes Free SQLite DO with D1 auth and multi-MiB cloud cont
     resourceTmpPath: `${state}/tmp`, resourcePersistencePath: `${state}/persist`, isolatedResourcePersistencePath: `${state}/isolated`,
     workers: [{
     name: 'dynasty',
-    modules: ['runtime', 'worker', 'contracts', 'd1-store', 'auth', 'gemini', 'static-assets'].map(name => ({ type: 'ESModule', path: fileURLToPath(new URL(`../src/${name}.mjs`, import.meta.url)) })),
+    modules: ['runtime', 'worker', 'contracts', 'd1-store', 'auth', 'claude', 'gemini', 'static-assets'].map(name => ({ type: 'ESModule', path: fileURLToPath(new URL(`../src/${name}.mjs`, import.meta.url)) })),
     compatibilityDate: '2026-10-09',
     durableObjects: { DYNASTY_API: { className: 'DynastyApi', useSQLite: true } },
     d1Databases: { DYNASTY_DB: 'local-contract-test' },
