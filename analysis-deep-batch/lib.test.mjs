@@ -2,7 +2,7 @@
 // and a person whose deepAnalysis is already in the cloud must never be picked as missing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liveSource, loadPeople, loadStaticLegends } from './lib.mjs';
+import { liveSource, loadPeople, loadStaticLegends, replaceVerdictField, parseVerdict } from './lib.mjs';
 
 const statics = await loadStaticLegends();
 const s0 = statics[0], s1 = statics[1];
@@ -29,3 +29,16 @@ for (const [name, bad] of Object.entries({
   doc_without_modified: { customLegends: [] },
   recovery_bundle: { format: 'dynasty-recovery-bundle' },
 })) test(`unreadable live data is refused: ${name}`, () => assert.throws(() => liveSource(bad, 'z')));
+
+test('post-edit replaces only the field in 【建議定案】', () => {
+  const text = ['### 第四步', '原簡評：舊的一句話，不能被改到。', '', '【建議定案】', '評級：A', '稱號：某公', '標籤：某', '**簡評：** 原本超過五十字的一句。', '判詞：某某某。', ''].join('\n');
+  const out = replaceVerdictField(text, 'desc', '縮短後的一句。');
+  assert.equal(parseVerdict(out).desc, '縮短後的一句。');
+  assert.ok(out.includes('原簡評：舊的一句話，不能被改到。'), 'body line untouched');
+  assert.equal(out.replace('縮短後的一句。', '原本超過五十字的一句。'), text, 'nothing else changed');
+  assert.equal(parseVerdict(replaceVerdictField(text, 'poem', '新判詞。')).poem, '新判詞。');
+  assert.throws(() => replaceVerdictField(text, 'rank', 'S'), /cannot be edited/);
+  assert.throws(() => replaceVerdictField(text.replace('【建議定案】', '【定案】'), 'desc', 'x'), /no 【建議定案】/);
+  assert.throws(() => replaceVerdictField(text.replace('**簡評：**', '說明：'), 'desc', 'x'), /found 0 times/);
+  assert.throws(() => replaceVerdictField(text, 'desc', '兩行\n不行'), /one non-empty line/);
+});
