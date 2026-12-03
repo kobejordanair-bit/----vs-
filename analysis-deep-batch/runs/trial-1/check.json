@@ -1,0 +1,295 @@
+{
+ "format": "dynasty-deep-analysis-check",
+ "schemaVersion": 1,
+ "label": "trial-1",
+ "checkedAt": "2026-12-03T18:05:12.674Z",
+ "passed": 5,
+ "failed": 0,
+ "results": [
+  {
+   "id": "emperor_隋文帝_269831014",
+   "name": "隋文帝",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "facts": {
+    "chars": 2591,
+    "rankChange": null,
+    "rankMentions": 5,
+    "verdict": {
+     "hasSection": true,
+     "rank": "S",
+     "title": "楊堅",
+     "tag": "開皇之治",
+     "desc": "終結近三百年分裂，定三省六部與開皇律，括戶充庫；然晚年猜忌、易儲失當，二世而亡。",
+     "poem": "開皇建制垂唐宋，易儲一誤二世終。"
+    },
+    "quotes": [
+     {
+      "quote": "奠定科舉的基礎",
+      "status": "term"
+     },
+     {
+      "quote": "一手建構全套國家機器",
+      "status": "term"
+     },
+     {
+      "quote": "實體建制為主",
+      "status": "term"
+     }
+    ]
+   }
+  },
+  {
+   "id": "minister_韓熙載_2006858761",
+   "name": "韓熙載",
+   "ok": true,
+   "errors": [],
+   "warnings": [
+    {
+     "code": "rank_change",
+     "detail": "B → B-"
+    }
+   ],
+   "facts": {
+    "chars": 2771,
+    "rankChange": "B → B-",
+    "rankMentions": 18,
+    "verdict": {
+     "hasSection": true,
+     "rank": "B-",
+     "title": "南唐畸客",
+     "tag": "佯狂自保",
+     "desc": "北來名士，識中原虛實而北伐議不用；倡鑄鐵錢失策，晚以聲色避相，實體建樹寥寥。",
+     "poem": "北伐空籌鐵錢誤，夜宴佯狂避相權。"
+    },
+    "quotes": [
+     {
+      "quote": "實體建制為主",
+      "status": "term"
+     },
+     {
+      "quote": "戰略災難製造者",
+      "status": "term"
+     },
+     {
+      "quote": "才名遠大於政績",
+      "status": "term"
+     },
+     {
+      "quote": "實體建制為主",
+      "status": "term"
+     },
+     {
+      "quote": "在亡國體制中發揮了多少實際作用",
+      "status": "term"
+     },
+     {
+      "quote": "才識名望大於實體政績",
+      "status": "term"
+     }
+    ]
+   }
+  },
+  {
+   "id": "general_鄧世昌_915423814",
+   "name": "鄧世昌",
+   "ok": true,
+   "errors": [],
+   "warnings": [
+    {
+     "code": "quote_unverified",
+     "detail": "倭艦專恃吉野，苟沉是艦，則我軍可以集事"
+    }
+   ],
+   "facts": {
+    "chars": 2590,
+    "rankChange": null,
+    "rankMentions": 5,
+    "verdict": {
+     "hasSection": true,
+     "rank": "C-",
+     "title": "致遠艦長",
+     "tag": "甲午忠魂",
+     "desc": "北洋精銳管帶，黃海彈盡衝敵、艦沉身殉；氣節冠絕甲午，然單艦層級無戰果可書，評級受建制所限。",
+     "poem": "此日漫揮天下淚，有公足壯海軍威。"
+    },
+    "quotes": [
+     {
+      "quote": "殉國而沒有可寫的戰果",
+      "status": "term"
+     },
+     {
+      "quote": "今日有死而已！然雖死而海軍聲威弗替，是即所以報國也！",
+      "status": "archive",
+      "cued": false,
+      "book": "qingshigao",
+      "title": "清史稿/卷460",
+      "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2024587"
+     },
+     {
+      "quote": "欲猛觸吉野與同盡",
+      "status": "term"
+     },
+     {
+      "quote": "倭艦專恃吉野，苟沉是艦，則我軍可以集事",
+      "status": "unverified",
+      "cued": true
+     },
+     {
+      "quote": "實體建制為主",
+      "status": "term"
+     },
+     {
+      "quote": "出列衝鋒是否明智",
+      "status": "term"
+     },
+     {
+      "quote": "氣節壯烈但沒有實體戰果",
+      "status": "term"
+     },
+     {
+      "quote": "建制層級決定上限",
+      "status": "term"
+     },
+     {
+      "quote": "氣節只能托底、不能替代戰績",
+      "status": "term"
+     },
+     {
+      "quote": "精神S級但戰果有限",
+      "status": "prompt"
+     },
+     {
+      "quote": "衝撞未及即沉沒",
+      "status": "term"
+     }
+    ]
+   }
+  },
+  {
+   "id": "minister_李悝_2004009449",
+   "name": "李悝",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "facts": {
+    "chars": 2577,
+    "rankChange": null,
+    "rankMentions": 12,
+    "verdict": {
+     "hasSection": true,
+     "rank": "S-",
+     "title": "法家先驅",
+     "tag": "變法始祖",
+     "desc": "相魏文侯行盡地力之教與平糴法，富國強兵；傳撰《法經》，商鞅攜之入秦，然著者與李悝、李克是否同人存異說。",
+     "poem": "盡地平糴強魏，法經開律先河。"
+    },
+    "quotes": [
+     {
+      "quote": "一套制度留傳千年",
+      "status": "term"
+     },
+     {
+      "quote": "為霸業打地基",
+      "status": "term"
+     },
+     {
+      "quote": "糴甚貴傷民，甚賤傷農",
+      "status": "archive",
+      "cued": false,
+      "book": "nanqishu",
+      "title": "南齊書/卷37",
+      "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2180629"
+     },
+     {
+      "quote": "盡地力，為彊君",
+      "status": "archive",
+      "cued": true,
+      "book": "shiji",
+      "title": "史記/卷030",
+      "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=8730259"
+     },
+     {
+      "quote": "商君受之以相秦",
+      "status": "term"
+     },
+     {
+      "quote": "李子三十二篇",
+      "status": "term"
+     },
+     {
+      "quote": "制度原型的締造者",
+      "status": "term"
+     },
+     {
+      "quote": "開創者／先導者",
+      "status": "term"
+     },
+     {
+      "quote": "商鞅攜《法經》入秦",
+      "status": "term"
+     }
+    ]
+   }
+  },
+  {
+   "id": "minister_胡耀邦_2001328557",
+   "name": "胡耀邦",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "facts": {
+    "chars": 2669,
+    "rankChange": null,
+    "rankMentions": 29,
+    "verdict": {
+     "hasSection": true,
+     "rank": "A",
+     "title": "總書記",
+     "tag": "撥亂反正",
+     "desc": "主持平反冤假錯案，推動真理標準討論，為改革開放解除桎梏；然權不專決，終因政爭去職。",
+     "poem": "平冤啟新程，權輕終去位。"
+    },
+    "quotes": [
+     {
+      "quote": "人事清明、政治生命以失勢收場",
+      "status": "term"
+     },
+     {
+      "quote": "實體行政效能與國家戰略紅利",
+      "status": "term"
+     },
+     {
+      "quote": "清除精神污染",
+      "status": "term"
+     },
+     {
+      "quote": "反資產階級自由化不力",
+      "status": "term"
+     },
+     {
+      "quote": "實體建制為主",
+      "status": "term"
+     },
+     {
+      "quote": "長期實體建制",
+      "status": "term"
+     },
+     {
+      "quote": "危機中的主導權",
+      "status": "term"
+     },
+     {
+      "quote": "路線轉折的關鍵推手",
+      "status": "term"
+     },
+     {
+      "quote": "實績卓著但受制於權力結構",
+      "status": "term"
+     }
+    ]
+   }
+  }
+ ]
+}

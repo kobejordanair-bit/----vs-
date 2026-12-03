@@ -1,0 +1,1425 @@
+{
+ "format": "dynasty-deep-analysis-run",
+ "schemaVersion": 1,
+ "label": "trial-1",
+ "createdAt": "2026-12-03T17:54:40.019Z",
+ "field": "deepAnalysis",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "maxSearches": 5,
+ "maxTokens": 32000,
+ "source": {
+  "kind": "catalog",
+  "label": "analysis-batch-50/catalog.v1.json revision 4",
+  "revision": 4,
+  "sha256": "7018e463c8faf779a700fd81de152d6158a42759ffd749af5a25d6b185264ac4"
+ },
+ "originalPrompt": {
+  "file": "backend/index.html",
+  "function": "_loadCalibrationContent",
+  "sha256": "4985780481b9a715557a9802ae9db3f8f6beb79208dbab3d806b4fa01b606d57",
+  "unchanged": true
+ },
+ "systemPrompt": {
+  "file": "analysis-deep-batch/system-prompt.v1.md",
+  "sha256": "4843fb8410da4a8914d933931743f700e61247d94e5002e9ee70c422c7ae5708"
+ },
+ "rankingRefSha256": "2864dd720ef3242e740c8ff3ad2beac45e3e0894c30c92bf77d0bc0a9be3dd00",
+ "policy": "analysis-deep-batch/author-policy.v3.json",
+ "items": [
+  {
+   "customId": "d0000",
+   "id": "emperor_隋文帝_269831014",
+   "name": "隋文帝",
+   "type": "emperor",
+   "dynasty": "隋朝",
+   "record": "static",
+   "rank": "S",
+   "title": "楊堅",
+   "promptSha256": "a3631de9ef200485d0e1d5b7f69643b607e4f0f52273465428d144cdfb96f92e",
+   "requestSha256": "a9f9cce1a933460b2ea2c7c744c2650a880185740be30c96c8cb958be985b98f",
+   "promptChars": 7911,
+   "result": {
+    "at": "2026-12-03T17:56:12.995Z",
+    "messageId": "msg_011ChfDnromvVaJVW7CphgpE",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": false,
+    "usage": {
+     "input_tokens": 783,
+     "output_tokens": 6875,
+     "cache_creation_input_tokens": 19849,
+     "cache_read_input_tokens": 53206,
+     "server_tool_use": {
+      "web_search_requests": 5
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.2505,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.3005
+    },
+    "draftFile": "analysis-deep-batch/drafts/trial-1/emperor_隋文帝_269831014.deepAnalysis.md",
+    "draftSha256": "eec69f9e8303573283b48199a888fd401f597f0d7870e8a93c6937ab49489a20",
+    "draftChars": 2591,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "隋文帝 輸籍法 大索貌閱 開皇五年 高熲"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "隋文帝 輸籍法 大索貌閱 開皇五年 高熲"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "隋文帝 輸籍法 大索貌閱 開皇五年 高熲"
+      },
+      {
+       "tool": "web_search",
+       "query": "隋 進士科 創立 文帝 煬帝 爭議"
+      },
+      {
+       "tool": "web_search",
+       "query": "開皇十八年 征高句麗 漢王諒 死者"
+      }
+     ],
+     "results": [
+      {
+       "url": "https://m.yunqi.qq.com/read/29313492/15",
+       "title": "一〇 大索貌阅、输籍法_黎东方讲史之续·细说隋唐-云起书院官网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh/%E9%9A%8B%E6%96%87%E5%B8%9D",
+       "title": "隋文帝 - 维基百科，自由的百科全书",
+       "pageAge": "346 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E8%BC%B8%E7%B1%8D%E6%B3%95",
+       "title": "输籍法 - 维基百科，自由的百科全书",
+       "pageAge": "1290 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E8%BE%93%E7%B1%8D%E5%AE%9A%E6%A0%B7/843822",
+       "title": "输籍定样_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://kknews.cc/zh-hk/history/g42lnre.html",
+       "title": "輸籍法：從立法層面入手，採用溫和手段，助隋朝富足 - 每日頭條",
+       "pageAge": "2457 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.qulishi.com/article/202103/494186.html",
+       "title": "隋文帝为何采取“大索貌阅”政策？隋朝户口又激增了多少？-趣历史网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://m.qulishi.com/article/202103/494182.html",
+       "title": "输籍法的核心是什么？隋文帝为何要采用高颎的建议？-趣历史网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://m.qulishi.com/huati/shujidingyang/",
+       "title": "输籍定样",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://m.3233.cn/n/4as5-82528.html",
+       "title": "隋朝的输籍法是用来做什么的 - 爱上历史",
+       "pageAge": "1641 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://m.3233.cn/n/s4i8-82519.html",
+       "title": "隋朝推行大索貌阅的作用及影响 - 爱上历史",
+       "pageAge": "1641 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.sohu.com/a/969874371_121166553",
+       "title": "科举制是隋炀帝创立的？历史教科书的观点并非不可置疑_考试_察举制_九品中正制",
+       "pageAge": "341 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://new.qq.com/rain/a/20210609A0622L00",
+       "title": "科举制是隋炀帝首创的吗？先从科举制的概念说起_腾讯新闻",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://new.qq.com/omn/20210609/20210609A0622L00.html",
+       "title": "科举制是隋炀帝首创的吗？先从科举制的概念说起_腾讯新闻",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://www.historychina.net/wszl/xlxh/2004-07-02/28728.shtml",
+       "title": "科举制的起源与进士科的起始",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://m2.allhistory.com/ah/article/5f23f266d47fa200018d945a",
+       "title": "开创科举制：文帝的人才库",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E8%BF%9B%E5%A3%AB%E7%A7%91/1913035",
+       "title": "进士科_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%9A%8B%E4%BB%A3%E7%A7%91%E4%B8%BE%E5%88%B6/729085",
+       "title": "隋代科举制_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://www.360doc.com/content/23/0703/12/117837_1087151927.shtml",
+       "title": "科举制是隋炀帝首创的吗？先从科举制的概念说起",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://www.360doc.com/content/12/0816/22/685926_230583313.shtml",
+       "title": "“科举”含义与科举制的起始年份",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://www.senshu-u.ac.jp/~off1024/nenpyoushiryou/sangokushiki/shiki20-607.0809.htm",
+       "title": "『三国史記』20 高句麗本紀第8 嬰陽王十八年条",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E5%BE%A1%E8%A6%BD/0783",
+       "title": "太平御覽/0783 - 维基文库，自由的图书馆",
+       "pageAge": "425 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B781",
+       "title": "隋書/卷81 - 维基文库，自由的图书馆",
+       "pageAge": "333 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://uartim.medium.com/浴血圍城88天-安巿城-322a6affc14b",
+       "title": "浴血圍城88天/安巿城. 韓國的歷史題材電影在華文世界總是引起不少的爭議，這套在2018年上映的韓國電影<…",
+       "pageAge": "2249 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh/楊諒",
+       "title": "楊諒 - 维基百科，自由的百科全书",
+       "pageAge": "2071 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B720",
+       "title": "三國史記/卷20 - 維基文庫，自由的圖書館 - Wikisource",
+       "pageAge": "1636 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E6%A5%8A%E8%AB%92",
+       "title": "楊諒 - 维基百科，自由的百科全书",
+       "pageAge": "704 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E9%AB%98%E5%8F%A5%E9%BA%97%E6%9C%AC%E7%B4%80/%E5%8D%B78",
+       "title": "三國史記/卷20 - 维基文库，自由的图书馆",
+       "pageAge": "1636 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://db.history.go.kr/ancient/level.do?levelId=jo_013_0010_0020_0060",
+       "title": "중국정사조선전 < 한국 고대 사료 DB - 한국사데이터베이스 - 국사편찬 ...",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%96%B9%E8%BC%BF%E5%BD%99%E7%B7%A8/%E9%82%8A%E8%A3%94%E5%85%B8/%E7%AC%AC015%E5%8D%B7",
+       "title": "欽定古今圖書集成/方輿彙編/邊裔典/第015卷 - 维基文库，自由的图书馆",
+       "pageAge": "2362 days ago",
+       "cited": false
+      }
+     ]
+    },
+    "seconds": 93
+   }
+  },
+  {
+   "customId": "d0001",
+   "id": "minister_韓熙載_2006858761",
+   "name": "韓熙載",
+   "type": "minister",
+   "dynasty": "五代十國",
+   "record": "static",
+   "rank": "B",
+   "title": "南唐畸客",
+   "promptSha256": "6862b600c84db9a552b6677f6be96cb8d391170e9d83503bbcc1473bcf1b4719",
+   "requestSha256": "b8e641da88852c1533494c216bac340a703db33e769018fd568a5f9e8dab6160",
+   "promptChars": 7916,
+   "result": {
+    "at": "2026-12-03T17:59:22.780Z",
+    "messageId": "msg_011ChfDuhTeJwGNihAeBDU4m",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": false,
+    "usage": {
+     "input_tokens": 804,
+     "output_tokens": 9477,
+     "cache_creation_input_tokens": 5378,
+     "cache_read_input_tokens": 88649,
+     "server_tool_use": {
+      "web_search_requests": 5
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.2374,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.2874
+    },
+    "draftFile": "analysis-deep-batch/drafts/trial-1/minister_韓熙載_2006858761.deepAnalysis.md",
+    "draftSha256": "69094153b30a10c4a3e1b7231c3f9b64fe4f3721b1d2d08474efc1f9988f70f6",
+    "draftChars": 2771,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "韓熙載 南唐 生平 鐵錢"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "韓熙載 南唐 生平 鐵錢"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "韓熙載 馬令南唐書 列傳"
+      },
+      {
+       "tool": "web_search",
+       "query": "韓熙載 夜宴圖 故宮博物院 摹本"
+      },
+      {
+       "tool": "web_search",
+       "query": "韓熙載 李穀 正陽 江左用吾為相"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      }
+     ],
+     "results": [
+      {
+       "url": "https://zhuanlan.zhihu.com/p/1965805154595999806",
+       "title": "关于韩熙载夜宴的几个幕后小故事 - 知乎",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E9%9F%A9%E7%86%99%E8%BD%BD",
+       "title": "韓熙載- 維基百科，自由的百科全書",
+       "pageAge": "267 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.thecover.cn/news/1408100",
+       "title": "韩姓(57)｜南唐高官韩熙载：广招宾客宴饮歌舞，场面被画为《韩熙载夜宴图》 - 封面新闻",
+       "pageAge": "2932 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.baike.com/wikiid/4552370010908899906",
+       "title": "韩熙载-快懂百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.arteducation.com.tw/authorv_f7ff90999516.html",
+       "title": "韓熙載簡介_的詩_生平_介紹_詩詞_中華古詩文古書籍網",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%9F%A9%E7%86%99%E8%BD%BD/1436997",
+       "title": "韩熙载（五代十国南唐名臣、文学家）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E9%9F%A9%E7%86%99%E8%BD%BD",
+       "title": "韓熙載 - 維基百科，自由的百科全書",
+       "pageAge": "651 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.wikiwand.com/zh-tw/%E9%9F%A9%E7%86%99%E8%BD%BD",
+       "title": "韓熙載 - Wikiwand",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://ctext.org/datawiki.pl?if=gb&res=955696",
+       "title": "韓熙載 - 中國哲學書電子化計劃",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B713",
+       "title": "南唐書 (馬令, 四庫全書本)/卷13 - 维基文库，自由的图书馆",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hant/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%85%A8%E8%A6%BD",
+       "title": "南唐書 (馬令, 四庫全書本)/全覽 - 維基文庫，自由的圖書館",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://ctext.org/datawiki.pl?if=en&res=955696",
+       "title": "韓熙載- 中國哲學書電子化計劃",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.m.wikisource.org/zh-hant/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B713",
+       "title": "南唐書 (馬令, 四庫全書本)/卷13 - 維基文庫，自由的圖書館",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hans/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%85%A8%E8%A6%BD",
+       "title": "南唐书 (马令, 四库全书本)/全览 - 维基文库，自由的图书馆",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hans/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B713",
+       "title": "南唐书 (马令, 四库全书本)/卷13 - 维基文库，自由的图书馆",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hans/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%A6%AC%E4%BB%A4,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B720",
+       "title": "南唐书 (马令, 四库全书本)/卷20 - 维基文库，自由的图书馆",
+       "pageAge": "3556 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%A6%AC%E4%BB%A4/15101176",
+       "title": "马令（《南唐书》作者）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.dpm.org.cn/collection/paint/228200.html",
+       "title": "顾闳中韩熙载夜宴图卷 - 故宫博物院",
+       "pageAge": "6279 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E9%9F%A9%E7%86%99%E8%BD%BD%E5%A4%9C%E5%AE%B4%E5%9B%BE",
+       "title": "韩熙载夜宴图 - 维基百科，自由的百科全书",
+       "pageAge": "85 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zhuanlan.zhihu.com/p/351502717",
+       "title": "顾闳中",
+       "pageAge": "2113 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E9%9F%A9%E7%86%99%E8%BD%BD%E5%A4%9C%E5%AE%B4%E5%9B%BE",
+       "title": "韓熙載夜宴圖 - 維基百科，自由的百科全書",
+       "pageAge": "85 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E9%9F%A9%E7%86%99%E8%BD%BD%E5%A4%9C%E5%AE%B4%E5%9B%BE",
+       "title": "韩熙载夜宴图 - 维基百科，自由的百科全书",
+       "pageAge": "85 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh-classical.wikipedia.org/wiki/%E9%9F%93%E7%86%99%E8%BC%89%E5%A4%9C%E5%AE%B4%E5%9C%96",
+       "title": "韓熙載夜宴圖 - 維基大典",
+       "pageAge": "5557 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://catalog.digitalarchives.tw/item/00/03/fa/d6.html",
+       "title": "五代南唐顧閎中畫韓熙載夜宴圖 卷(260822)",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.watchinese.com/article/2025/28105",
+       "title": "李後主派畫家當「狗仔」？ 〈韓熙載夜宴圖〉暗藏千古謎團",
+       "pageAge": "245 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%9F%A9%E7%86%99%E8%BD%BD%E5%A4%9C%E5%AE%B4%E5%9B%BE/1161531",
+       "title": "韩熙载夜宴图（顾闳中创作绘画）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://wenhui.whb.cn/zhuzhan/xinwen/20220628/473804.html",
+       "title": "读书",
+       "pageAge": "1619 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zhuanlan.zhihu.com/p/653602248",
+       "title": "韩熙载：大唐出生后唐进士南唐做官，李煜安排的偷拍照成十大名画 - 知乎",
+       "pageAge": "1190 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/wiki/%E5%8D%81%E5%9C%8B%E6%98%A5%E7%A7%8B/%E5%8D%B7028",
+       "title": "十國春秋/卷028 - 维基文库，自由的图书馆",
+       "pageAge": "854 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.merit-times.com/NewsPage.aspx?unid=192611",
+       "title": "韓熙載夜宴圖",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.zhihu.com/question/36369993/answer/3394001190",
+       "title": "如何评价韩熙载？ - 乞颜暮 的回答",
+       "pageAge": "4072 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://blog.sina.com.cn/s/blog_97cc13ad0102zlao.html",
+       "title": "刺杀韩熙载_不错于是乎 - Blog - 新浪",
+       "pageAge": "1495 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%9F%93%E7%86%99%E8%BC%89/1436997",
+       "title": "韩熙载_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://k.sina.cn/article_6997793039_1a119d90f00100lxrj.html",
+       "title": "《韩熙载夜宴图》主人公：让李煜说出“孤亦无如之何矣”的韩熙载|李璟|中原|北伐|歌妓|东宫_新浪新闻",
+       "pageAge": "2682 days ago",
+       "cited": false
+      }
+     ]
+    },
+    "seconds": 190
+   }
+  },
+  {
+   "customId": "d0002",
+   "id": "general_鄧世昌_915423814",
+   "name": "鄧世昌",
+   "type": "general",
+   "dynasty": "清朝",
+   "record": "static",
+   "rank": "C-",
+   "title": "致遠艦長",
+   "promptSha256": "2084cf6a5d92873b8320b1637f406b4eb8a6d0751d015189189a6e28af2faf47",
+   "requestSha256": "3c5ec33e887101b82f83c4eac06a71e0c35341ebcb0a0e588b60f1f67c661338",
+   "promptChars": 7916,
+   "result": {
+    "at": "2026-12-03T17:57:47.572Z",
+    "messageId": "msg_011ChfDuhgnM3TpTc5ncHfMW",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": false,
+    "usage": {
+     "input_tokens": 794,
+     "output_tokens": 7536,
+     "cache_creation_input_tokens": 17553,
+     "cache_read_input_tokens": 49196,
+     "server_tool_use": {
+      "web_search_requests": 5
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.2515,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.3015
+    },
+    "draftFile": "analysis-deep-batch/drafts/trial-1/general_鄧世昌_915423814.deepAnalysis.md",
+    "draftSha256": "13bb817ac2ad68f8192eb13c6a92d680aa50344e8fe5f48a21ef28ce0ed3bb46",
+    "draftChars": 2590,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "鄧世昌 致遠艦 黃海海戰 沉沒 原因 魚雷 殉爆 考古"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "鄧世昌 致遠艦 黃海海戰 沉沒 原因 魚雷 殉爆 考古"
+      },
+      {
+       "tool": "web_search",
+       "query": "鄧世昌 生平 船政後學堂 中軍中營副將 壯節"
+      },
+      {
+       "tool": "web_search",
+       "query": "致遠艦 水下考古 丹東一號 確認"
+      },
+      {
+       "tool": "web_search",
+       "query": "清史稿 鄧世昌傳 吉野"
+      }
+     ],
+     "results": [
+      {
+       "url": "https://www.sohu.com/a/151191116_594411",
+       "title": "揭秘黄海海战“致远”号沉没之谜？",
+       "pageAge": "3451 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E9%82%93%E4%B8%96%E6%98%8C",
+       "title": "鄧世昌 - 維基百科，自由的百科全書",
+       "pageAge": "95 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.sohu.com/a/273805566_717847",
+       "title": "探秘甲午海战中致远舰沉没的真相_邓世昌",
+       "pageAge": "2086 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://mil.news.sina.com.cn/2003-12-15/171116.html",
+       "title": "军史研讨：甲午海战“致远”舰沉没原因有新说_新浪军事_新浪网",
+       "pageAge": "8389 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://mil.news.sina.com.cn/2003-12-15/171143.html?from=wap",
+       "title": "历史回顾：甲午海战“致远”沉没原因新说(组图)_新浪军事_新浪网",
+       "pageAge": "8389 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://market.cloud.edu.tw/resources/web/1660803",
+       "title": "豐島海戰與黃海海戰",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://mil.sina.cn/zgjq/2014-09-17/detail-iawrnsxp2304955.d.html",
+       "title": "甲午大东沟海战“致远”舰沉没的真实原因_手机新浪网",
+       "pageAge": "4460 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.chinanews.com/wap/detail/cht/zw/7610854.shtml",
+       "title": "專家建議對致遠艦整體打撈 多重證據確認其身份",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://m.krzzjn.com/show-645-21057.html",
+       "title": "致远号缘何留下历史的“剜心之痛” - 最新动态 - 抗日战争纪念网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.sohu.com/a/535485605_120093223",
+       "title": "中国近代民族英雄：甲午海战为国捐躯，深受威海人民爱戴！_邓世昌_北洋海军_定远",
+       "pageAge": "1702 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://mil.news.sina.com.cn/2014-06-23/1646786441.html",
+       "title": "“致远”舰管带：邓世昌|北洋|海军|致远舰_新浪军事",
+       "pageAge": "4546 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://www.orangenews.hk/culture/system/2019/10/04/010128058.shtml",
+       "title": "【歷史時刻】甲午海戰怒撞吉野艦 船長鄧世昌的「義不獨生」-文化-橙新聞",
+       "pageAge": "2616 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%82%93%E4%B8%96%E6%98%8C/214026",
+       "title": "邓世昌（中国晚清爱国将领、民族英雄）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://navy.mnd.gov.tw/Files/Paper/%E8%A9%A9%E8%A9%A0%E6%B5%B7%E8%BB%8D%E8%8B%B1%E7%83%88%E9%84%A7%E4%B8%96%E6%98%8C%E7%AE%A1%E5%B8%B6.pdf",
+       "title": "N A V A L O F F I C E R 010 011 詩詠海軍英烈鄧世昌管帶 思維的 學術的 人文的 海 軍 軍 官 No.4 Vol.36",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E9%84%A7%E4%B8%96%E6%98%8C/214026",
+       "title": "邓世昌（中国晚清爱国将领、民族英雄）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.wikiwand.com/zh-mo/%E9%82%93%E4%B8%96%E6%98%8C",
+       "title": "鄧世昌 - Wikiwand",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.jendow.com.tw/wiki/%E9%84%A7%E4%B8%96%E6%98%8C",
+       "title": "鄧世昌[清末海軍傑出愛國將領、民族英雄]:鄧世昌（1849年10月4日－ -百科知識中文網",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://siaoyin.com/InfoBig5/2679709896258274405",
+       "title": "鄧世昌",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://culture.people.com.cn/BIG5/n/2015/1009/c22219-27676021.html",
+       "title": "“丹東一號”沉船初步被判定為北洋水師致遠艦--文化--人民網",
+       "pageAge": "4073 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://art.people.com.cn/BIG5/n/2015/1009/c206244-27678509.html",
+       "title": "中國考古人員披露丹東一號水下調查三大發現--藝術收藏--人民網",
+       "pageAge": "4073 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.jiemian.com/article/1067279.html",
+       "title": "考古证实：“丹东一号”正是甲午海战中沉没的致远舰|界面新闻 · 中国",
+       "pageAge": "3612 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://ln.people.com.cn/BIG5/n2/2023/0809/c400027-40524837.html",
+       "title": "“甲午沉艦系列”首個水下考古調查報告出爐",
+       "pageAge": "1212 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://www.ncha.gov.cn/art/2022/5/23/art_2606_174434.html",
+       "title": "辽宁“丹东一号”清代沉船（致远舰）水下考古调查 - 国家文物局",
+       "pageAge": "1654 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://dangshi.people.com.cn/BIG5/n1/2016/0126/c85037-28085826.html",
+       "title": "“丹東一號”沉船確認為致遠艦--黨史頻道-人民網",
+       "pageAge": "3964 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.chinatimes.com/realtimenews/20150930000895-260514",
+       "title": "瓷片拼真相 丹東一號是致遠艦 - 兩岸 - 旺報",
+       "pageAge": "4082 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://collection.sina.com.cn/yjjj/2015-11-07/doc-ifxknius9728963.shtml",
+       "title": "专家建议对致远舰整体打捞 多重证据确认其身份_业界聚焦_新浪收藏_新浪网",
+       "pageAge": "4044 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.guoxuedashi.net/yiwen/130571yanz/",
+       "title": "《清史稿·邓世昌传》文言文翻译_《清史稿·邓世昌传》白话文译文_原文及翻译",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7460",
+       "title": "清史稿/卷460 - 维基文库，自由的图书馆",
+       "pageAge": "2078 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikisource.org/zh-hans/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7460",
+       "title": "清史稿/卷460 - 维基文库，自由的图书馆",
+       "pageAge": "2078 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.dpm.org.cn/Uploads/pdf/1574/T00060_00.pdf",
+       "title": "远”管带邓世昌迎击敌舰，经过鏖战．船身 受伤．弹药告磬．遂加大马力朝日舰‘t吉野\" 猛冲，以求与敌同归于尽。不幸为“吉野”",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.toutiao.com/article/7331741011271729679/",
+       "title": "清史稿邓世昌传译文 - 今日头条",
+       "pageAge": "693 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%B8%85%E5%8F%B2%E7%A8%BF/746872",
+       "title": "清史稿（纪传体清朝正史）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.wikiwand.com/zh-hk/%E9%84%A7%E4%B8%96%E6%98%8C",
+       "title": "鄧世昌 - Wikiwand",
+       "pageAge": "141 days ago",
+       "cited": false
+      }
+     ]
+    },
+    "seconds": 95
+   }
+  },
+  {
+   "customId": "d0003",
+   "id": "minister_李悝_2004009449",
+   "name": "李悝",
+   "type": "minister",
+   "dynasty": "戰國",
+   "record": "static",
+   "rank": "S-",
+   "title": "法家先驅",
+   "promptSha256": "27c5ca64291da5a2180560a7e153a9244f1e5e42706d6a24a227b6b1f4e5303c",
+   "requestSha256": "09ac6b31eac4c98cc8d46ec8cee1dd6b018e22032d1f7e5cecc1a8964c57efb3",
+   "promptChars": 7912,
+   "result": {
+    "at": "2026-12-03T17:57:21.135Z",
+    "messageId": "msg_011ChfDuhgYVDMhLRViL8bqP",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": false,
+    "usage": {
+     "input_tokens": 782,
+     "output_tokens": 5236,
+     "cache_creation_input_tokens": 11934,
+     "cache_read_input_tokens": 47846,
+     "server_tool_use": {
+      "web_search_requests": 5
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.1771,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.2271
+    },
+    "draftFile": "analysis-deep-batch/drafts/trial-1/minister_李悝_2004009449.deepAnalysis.md",
+    "draftSha256": "93df99786622fb9a97cd9eabc040255b38cf7956bf847f38b65359a43fcdd78e",
+    "draftChars": 2577,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "李悝 盡地力之教 平糴 漢書食貨志"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "李悝 盡地力之教 平糴 漢書食貨志"
+      },
+      {
+       "tool": "web_search",
+       "query": "李悝 法經 晉書刑法志 商君受之以相秦"
+      },
+      {
+       "tool": "web_search",
+       "query": "李悝 李克 是否同一人 錢穆"
+      },
+      {
+       "tool": "web_search",
+       "query": "法經 真偽 七國考 桓譚新論"
+      }
+     ],
+     "results": [
+      {
+       "url": "https://baike.weixin.qq.com/v447951.htm",
+       "title": "李悝(战国时政治改革家)",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://m.iservice.qq.com/read/1029313482/26",
+       "title": "一魏国李悝的变法_战国史-QQ阅读男频武侠网 - 小说,男频武侠网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%8E%E6%82%9D%E5%8F%98%E6%B3%95",
+       "title": "李悝變法 - 維基百科，自由的百科全書",
+       "pageAge": "547 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zhuanlan.zhihu.com/p/257842217",
+       "title": "玉明读国学经典 ——《汉书》：读战国李悝的平籴法对当下粮食危机的启示 - 知乎",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%9D%8E%E6%82%9D/781470",
+       "title": "李悝（战国时期魏国大臣、政治改革家）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E5%B0%BD%E5%9C%B0%E5%8A%9B%E4%B9%8B%E6%95%99/2174587",
+       "title": "尽地力之教_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E5%B9%B3%E7%B1%B4%E8%AE%BA/1888759",
+       "title": "平籴论_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://arxiv.org/pdf/1702.00860",
+       "title": "Topic Modeling the H\\`an di\\u{a}n Ancient Classics",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://arxiv.org/pdf/1611.01946",
+       "title": "Fractions in the Suan Shu Shu (China, Beginning of the 2nd Century BCE)",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.faxin.cn/lib/flwx/FlqkContent.aspx?gid=F121455",
+       "title": "《法经》新解 - 法信 - 懂法，更懂法律人",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hk/%E6%B3%95%E7%BB%8F",
+       "title": "法經 - 維基百科，自由的百科全書",
+       "pageAge": "208 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.bsm.org.cn/?qinjian%2F5539.html=",
+       "title": "秦漢法典體系的演變-秦　　簡-武漢大學簡帛研究中心-",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://nwczrj.qq.com/read/1044619911/8",
+       "title": "中国古代的法典、制度和礼法社会 第8章_二、“秦《法经》 ”的性质-QQ阅读中文青春网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-cn/%E6%B3%95%E7%BB%8F",
+       "title": "法经 - 维基百科，自由的百科全书",
+       "pageAge": "208 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www1.ihp.sinica.edu.tw/storage/w2_file/2823NTMLakY.pdf",
+       "title": "中央研究院歷史語言研究所集刊 第八十六本，第二分 出版日期：民國一○四年六月 -229- 文獻解讀與秦漢律本體認識 徐世虹*",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://blog.sina.com.cn/s/blog_7466cad40100x21v.html",
+       "title": "李悝《法经》略考_上郡弘农_新浪博客",
+       "pageAge": "5600 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://law.newdu.com/c/20240206/10708.html",
+       "title": "武树臣：秦“改法为律”原因考-法律网",
+       "pageAge": "1031 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.ruclcc.com/article/?id=132",
+       "title": "李悝- 名家列传－中华法律文化网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.sohu.com/a/133955092_562513",
+       "title": "李悝还是李克 傻傻分不清楚（八卦史记59）",
+       "pageAge": "3509 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.sohu.com/n/490606066/",
+       "title": "Sohu",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zhuanlan.zhihu.com/p/695625808",
+       "title": "李悝是谁？有没有李悝变法？司马迁也说不清楚 - 知乎",
+       "pageAge": "946 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.sogou.com/v101210341.htm",
+       "title": "李克(战国初期儒家) - 搜狗百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%9D%8E%E5%85%8B/63033439",
+       "title": "李克（战国历史人物）_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://blog.sina.com.cn/s/blog_64031455010109zx.html",
+       "title": "《变法记》第一章 李悝变法（2）谜一样的男人_叶克飞_新浪博客",
+       "pageAge": "5382 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E6%9D%8E%E6%82%9D/781470?fromtitle=%E6%9D%8E%E5%AD%90&fromid=3033454",
+       "title": "李悝_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.dadaojiayuan.com/lishitanjiu/96092.html",
+       "title": "八卦史记之五十九：李悝还是李克傻傻分不清楚(李子的先秦政治家)-历史故事-大道家园",
+       "pageAge": "199 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.fx361.cc/page/2016/0628/3382651.shtml",
+       "title": "“悝、克二人说”驳议_参考网",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E6%B3%95%E7%BB%8F",
+       "title": "法经 - 维基百科，自由的百科全书",
+       "pageAge": "1134 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E6%B3%95%E7%BB%8F",
+       "title": "法經- 維基百科，自由的百科全書",
+       "pageAge": "208 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://books.google.com/books/about/%E6%96%B0%E8%AB%96.html?id=hhqtCQAAQBAJ",
+       "title": "新論: 諸子百家 - 桓譚 - Google Books",
+       "pageAge": "4142 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://blog.sina.com.cn/s/blog_5350caaf0100a2pc.html",
+       "title": "法家法治思想的再评判(下)_武树臣_新浪博客",
+       "pageAge": "6717 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.tctcc.taipei/zh-tw/C/resources/Classic/1%7C0/38.htm?1=",
+       "title": "臺北市孔廟儒學文化網(Taipei Confucius Temple Confucian Culture)-首頁-儒學資源-搜尋",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://books.google.com/books/about/%E6%A1%93%E8%AD%9A_%E6%96%B0%E8%AB%96.html?id=Abh4EAAAQBAJ",
+       "title": "桓譚《新論》 - 桓譚 - Google Books",
+       "pageAge": "4719 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.donglishuzhai.net/chapter/8289.html",
+       "title": "桓譚著作考__新輯本桓譚新論_繁体字版原文全文-東里書齋",
+       "pageAge": "1150 days ago",
+       "cited": false
+      }
+     ]
+    },
+    "seconds": 68
+   }
+  },
+  {
+   "customId": "d0004",
+   "id": "minister_胡耀邦_2001328557",
+   "name": "胡耀邦",
+   "type": "minister",
+   "dynasty": "中華人民共和國",
+   "record": "static",
+   "rank": "A",
+   "title": "總書記",
+   "promptSha256": "132b5e5213b82a583d7c2bc8d91e16d7ab75c9624f6e8168e2098a3f8a137d6c",
+   "requestSha256": "d4fe494bf3d524d9419c5972ed4fb068826b025b83d89c8d622ffb192c692097",
+   "promptChars": 7911,
+   "result": {
+    "at": "2026-12-03T17:57:31.900Z",
+    "messageId": "msg_011ChfDuhi2EmgYH38S92fro",
+    "model": "claude-opus-5-5",
+    "stopReason": "end_turn",
+    "stopDetails": null,
+    "rounds": 1,
+    "batch": false,
+    "usage": {
+     "input_tokens": 780,
+     "output_tokens": 5863,
+     "cache_creation_input_tokens": 3216,
+     "cache_read_input_tokens": 48789,
+     "server_tool_use": {
+      "web_search_requests": 5
+     }
+    },
+    "cost": {
+     "tokensUSD": 0.1462,
+     "searches": 5,
+     "searchUSD": 0.05,
+     "totalUSD": 0.1962
+    },
+    "draftFile": "analysis-deep-batch/drafts/trial-1/minister_胡耀邦_2001328557.deepAnalysis.md",
+    "draftSha256": "325b18e6e0859a83b4b7beabe9419436dd373a45d4e1e2be82098dee2f7f8076",
+    "draftChars": 2669,
+    "textBeforeLastSearch": 0,
+    "search": {
+     "queries": [
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "胡耀邦 中央組織部部長 1977 平反冤假錯案 人數"
+      },
+      {
+       "tool": "code_execution",
+       "query": null
+      },
+      {
+       "tool": "web_search",
+       "query": "胡耀邦 中央組織部部長 1977 平反冤假錯案 人數"
+      },
+      {
+       "tool": "web_search",
+       "query": "實踐是檢驗真理的唯一標準 1978年5月11日 光明日報 胡耀邦 理論動態"
+      },
+      {
+       "tool": "web_search",
+       "query": "胡耀邦 1987年1月 辭去總書記 生活會"
+      },
+      {
+       "tool": "web_search",
+       "query": "胡耀邦 1980 西藏 視察 六條"
+      }
+     ],
+     "results": [
+      {
+       "url": "http://www.reformdata.org/2009/0901/14008.shtml",
+       "title": "平反冤假错案_改革大数据服务平台",
+       "pageAge": "6302 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://dangshi.people.com.cn/n/2015/1022/c85037-27726575.html",
+       "title": "胡耀邦任中组部部长一年：亲批群众来信4000多件--党史频道-人民网",
+       "pageAge": "4060 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://dangshi.people.com.cn/BIG5/n/2015/1022/c85037-27726575.html",
+       "title": "胡耀邦任中組部部長一年：親批群眾來信4000多件--黨史頻道-人民網",
+       "pageAge": "4060 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.sohu.com/n/426252457/",
+       "title": "田玄:胡耀邦对中共平反冤假错案工作的重要贡献",
+       "pageAge": "4039 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.qxzh.zj.cn/art/2003/5/23/art_1228991134_41709600.html",
+       "title": "胡耀邦与平反冤假错案",
+       "pageAge": "8595 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://rd.reformdata.org/xinwen/2021/show-359.html",
+       "title": "平反冤假错案-文章详情",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://library.ttcdw.com/libary/zhengzhililunsuyang/ddls/2017-05-03/132124.html",
+       "title": "学习公社数字图书馆--胡耀邦与全面拨乱反正",
+       "pageAge": "3891 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://m.fx361.com/news/2015/0724/830432.html",
+       "title": "中兴伟业 人心为上：胡耀邦与平反冤假错案_参考网",
+       "pageAge": "4150 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.waou.com.mo/2017/05/23/%E8%83%A1%E8%80%80%E9%82%A6%E5%92%8C%E7%BF%92%E4%BB%B2%E5%8B%B3%E5%9C%A8%E6%AD%B7%E5%8F%B2%E8%BD%89%E6%8A%98%E9%97%9C%E9%A0%AD/",
+       "title": "胡耀邦和習仲勳在歷史轉折關頭",
+       "pageAge": "3481 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://history.creaders.net/2023/04/16/2598348.html",
+       "title": "长文：胡耀邦任中组部部长、平反冤假错案始末-史海钩沉-万维读者网（电脑版）",
+       "pageAge": "1327 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11736923.html",
+       "title": "1978年5月10日 《实践是检验真理的唯一标准》发表-盐田档案与史志信息网",
+       "pageAge": "715 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://theory.people.com.cn/BIG5/n1/2018/0605/c40531-30036526.html",
+       "title": "在實踐中檢驗真理 在實踐中發展真理--理論-人民網",
+       "pageAge": "3103 days ago",
+       "cited": false
+      },
+      {
+       "url": "http://cpc.people.com.cn/BIG5/64162/64165/79703/79788/index.html",
+       "title": "5月10日--資料中心--人民網",
+       "pageAge": "8242 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.dswxyjy.org.cn/BIG5/n1/2022/0318/c244516-32378241.html",
+       "title": "推動思想解放的名篇：《實踐是檢驗真理的唯一標准》",
+       "pageAge": "1721 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-tw/%E7%9C%9F%E7%90%86%E6%A0%87%E5%87%86%E5%A4%A7%E8%AE%A8%E8%AE%BA",
+       "title": "真理標準大討論 - 維基百科，自由的百科全書",
+       "pageAge": "408 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E5%AE%9E%E8%B7%B5%E6%98%AF%E6%A3%80%E9%AA%8C%E7%9C%9F%E7%90%86%E7%9A%84%E5%94%AF%E4%B8%80%E6%A0%87%E5%87%86",
+       "title": "实践是检验真理的唯一标准 - 维基百科，自由的百科全书",
+       "pageAge": "111 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.ourchinastory.com/zh/15609",
+       "title": "改革開放重要文章《實踐是檢驗真理的唯一標準》 推動思想解放",
+       "pageAge": "444 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E5%AE%9E%E8%B7%B5%E6%98%AF%E6%A3%80%E9%AA%8C%E7%9C%9F%E7%90%86%E7%9A%84%E5%94%AF%E4%B8%80%E6%A0%87%E5%87%86",
+       "title": "实践是检验真理的唯一标准 - 维基百科，自由的百科全书",
+       "pageAge": "111 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://baike.baidu.com/item/%E5%AE%9E%E8%B7%B5%E6%98%AF%E6%A3%80%E9%AA%8C%E7%9C%9F%E7%90%86%E7%9A%84%E5%94%AF%E4%B8%80%E6%A0%87%E5%87%86/1288254",
+       "title": "实践是检验真理的唯一标准_百度百科",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E8%83%A1%E8%80%80%E9%82%A6%E4%B8%8B%E5%8F%B0",
+       "title": "胡耀邦下台 - 维基百科，自由的百科全书",
+       "pageAge": "78 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wenxuecity.com/blog/200801/28255/30299.html",
+       "title": "1987年1月16日 - 胡耀邦辭總書記",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.ntdtv.com/b5/2026/04/21/a104089103.html",
+       "title": "【百年真相】胡耀邦被「逼宮」的「批鬥會」",
+       "pageAge": "224 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.ntdtv.com/b5/2013/02/06/a781823.html",
+       "title": "胡耀邦下台真相",
+       "pageAge": "2989 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.hk01.com/%E8%97%9D%E6%96%87%E4%B8%AD%E5%9C%8B/461407/%E5%8F%B2%E6%B5%B7%E9%88%8E%E6%B2%89-%E8%A2%AB%E9%84%A7%E5%B0%8F%E5%B9%B3%E7%BD%B7%E9%BB%9C%E5%BE%8C-%E8%83%A1%E8%80%80%E9%82%A6%E6%84%9F%E5%98%86-%E8%8B%A5%E8%91%89%E5%8A%8D%E8%8B%B1%E5%9C%A8%E4%B8%96%E4%B8%8D%E6%9C%83%E4%B8%8B%E5%8F%B0",
+       "title": "【史海鈎沉】被鄧小平罷黜後，胡耀邦感嘆：若葉劍英在世不會下台",
+       "pageAge": "2396 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.epochtimes.com/b5/25/11/21/n14640662.htm",
+       "title": "王友群：胡耀邦被趕下台的「批鬥會」",
+       "pageAge": "375 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.ntdtv.com/gb/2013/02/06/a781823.html",
+       "title": "胡耀邦下台真相",
+       "pageAge": "2989 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.bannedbook.org/bnews/zh-tw/lifebaike/20170116/644612.html",
+       "title": "胡耀邦去世前十天自述：與鄧小平十大分歧 - 禁聞網",
+       "pageAge": "3608 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.robertsuettinger.com/wp-content/uploads/2024/10/Chapter-9-FN-083-Zhang-Liqun-on-Hu-Yaobangs-last-27-months.pdf",
+       "title": "张黎群：胡耀邦最后的二十七个月 Zhang Liqun: Hu Yaobang’s Last 27 Months",
+       "pageAge": "5027 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/wiki/%E8%83%A1%E8%80%80%E9%82%A6",
+       "title": "胡耀邦 - 维基百科，自由的百科全书",
+       "pageAge": "3 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://zh.wikipedia.org/zh-hans/%E8%83%A1%E8%80%80%E9%82%A6",
+       "title": "胡耀邦 - 维基百科，自由的百科全书",
+       "pageAge": "3 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.rfa.org/mandarin/pinglun/xueyumantan/m1128-wlx-11282016104145.html",
+       "title": "胡耀邦的“拨乱反正” （王力雄）",
+       "pageAge": "733 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://chinadigitaltimes.net/chinese/114260.html",
+       "title": "西藏不安定因素是如何形成的？",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "https://www.backchina.com/blog/338518/article-197199.html",
+       "title": "从昆明惨案回想当年胡耀邦的西藏政策 - 北美九頭鳥的日志 - 倍可亲",
+       "pageAge": "4656 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.chinesepen.org/blog/archives/74682",
+       "title": "王力雄：胡耀邦的“拨乱反正”",
+       "pageAge": "3656 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://www.epochtimes.com/gb/16/11/29/n8537371.htm",
+       "title": "王力雄：胡耀邦的“拨乱反正”",
+       "pageAge": "3656 days ago",
+       "cited": false
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Central_Symposium_on_Work_in_Tibet",
+       "title": "Central Symposium on Work in Tibet",
+       "pageAge": null,
+       "cited": false
+      },
+      {
+       "url": "http://hk.epochtimes.com/news/2020-08-17/88741874",
+       "title": "鄧小平帝國的邊疆政策（中）｜大紀元時報 香港｜獨立敢言的良心媒體",
+       "pageAge": "2299 days ago",
+       "cited": false
+      }
+     ]
+    },
+    "seconds": 79
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "format": "dynasty-deep-analysis-estimate",
+ "schemaVersion": 1,
+ "label": "trial-1",
+ "people": 574,
+ "basis": "5 trial drafts on the standard API; batch = 50% of token prices, web searches at full price; Sonnet figures reuse Opus token counts and are only indicative",
+ "rows": [
+  {
+   "name": "隋文帝",
+   "promptTokens": 10172,
+   "inputTokensBilled": 73838,
+   "outputTokens": 6875,
+   "searches": 5,
+   "standardUSD": 0.3005,
+   "batchUSD": 0.1753,
+   "batchNoSearchUSD": 0.0891,
+   "sonnetBatchUSD": 0.1126,
+   "sonnetBatchNoSearchUSD": 0.0445
+  },
+  {
+   "name": "韓熙載",
+   "promptTokens": 10191,
+   "inputTokensBilled": 94831,
+   "outputTokens": 9477,
+   "searches": 5,
+   "standardUSD": 0.2874,
+   "batchUSD": 0.1687,
+   "batchNoSearchUSD": 0.1152,
+   "sonnetBatchUSD": 0.1093,
+   "sonnetBatchNoSearchUSD": 0.0576
+  },
+  {
+   "name": "鄧世昌",
+   "promptTokens": 10185,
+   "inputTokensBilled": 67543,
+   "outputTokens": 7536,
+   "searches": 5,
+   "standardUSD": 0.3015,
+   "batchUSD": 0.1758,
+   "batchNoSearchUSD": 0.0957,
+   "sonnetBatchUSD": 0.1129,
+   "sonnetBatchNoSearchUSD": 0.0479
+  },
+  {
+   "name": "李悝",
+   "promptTokens": 10173,
+   "inputTokensBilled": 60562,
+   "outputTokens": 5236,
+   "searches": 5,
+   "standardUSD": 0.2271,
+   "batchUSD": 0.1385,
+   "batchNoSearchUSD": 0.0727,
+   "sonnetBatchUSD": 0.0943,
+   "sonnetBatchNoSearchUSD": 0.0364
+  },
+  {
+   "name": "胡耀邦",
+   "promptTokens": 10171,
+   "inputTokensBilled": 52785,
+   "outputTokens": 5863,
+   "searches": 5,
+   "standardUSD": 0.1962,
+   "batchUSD": 0.1231,
+   "batchNoSearchUSD": 0.079,
+   "sonnetBatchUSD": 0.0866,
+   "sonnetBatchNoSearchUSD": 0.0395
+  }
+ ],
+ "trialStandardUSD": 1.3127,
+ "opusBatchWithSearch": {
+  "perPersonMean": 0.1563,
+  "perPersonMin": 0.1231,
+  "perPersonMax": 0.1758,
+  "fullRunUSD": 89.7
+ },
+ "opusBatchNoSearch": {
+  "perPersonMean": 0.0903,
+  "perPersonMin": 0.0727,
+  "perPersonMax": 0.1152,
+  "fullRunUSD": 51.86
+ },
+ "sonnetBatchWithSearch": {
+  "perPersonMean": 0.1031,
+  "perPersonMin": 0.0866,
+  "perPersonMax": 0.1129,
+  "fullRunUSD": 59.2
+ },
+ "sonnetBatchNoSearch": {
+  "perPersonMean": 0.0452,
+  "perPersonMin": 0.0364,
+  "perPersonMax": 0.0576,
+  "fullRunUSD": 25.93
+ }
+}

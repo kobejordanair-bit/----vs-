@@ -76,6 +76,18 @@ test('quotations: real one verified, invented one flagged, terms ignored', async
   assert.ok(r.warnings.some(w => w.code === 'quote_unverified' && w.detail === '朕以天下為公，不私一姓之福'));
 });
 
+test('tier headings are not people, but a wrong rank right after one still fails', async () => {
+  const ok = await run(good.replace('### 第三步', '向上（S-）為何搆不著，向下(A)為何不至滑落。\n### 第三步'));
+  assert.ok(!ok.warnings.some(w => w.code === 'rank_mention_not_in_table'), JSON.stringify(ok.warnings));
+  const bad = await run(good.replace('### 第三步', '向上對標漢文帝（S）。\n### 第三步'));
+  assert.ok(codes(bad).includes('rank_mismatch'));
+});
+
+test('a short label after a book title is not checked as a quotation', async () => {
+  const r = await run(good.replace('### 第三步', '《光明日報》以「特約評論員」名義刊出。\n### 第三步'));
+  assert.ok(!r.facts.quotes.some(q => q.quote === '特約評論員'));
+});
+
 test('quotations of the prompt itself are not source quotes', async () => {
   const text = good.replace('### 第三步', '本評奉行「實體建制為主，文明底線為輔」。\n### 第三步');
   const r = await run(text, { prompt: '評估時奉行「實體建制為主，文明底線為輔」的大歷史觀。' });

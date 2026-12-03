@@ -93,6 +93,8 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
   facts.rankMentions = 0;
   for (const m of text.matchAll(new RegExp(`([\\p{Script=Han}·]{2,12})\\s*[（(]\\s*${RANK_RE}\\s*級?\\s*[）)]`, 'gu'))) {
     const [, nm, rank] = m;
+    // Headings like 「向上（A+）為何搆不著」 or 「維持（A）」 name a tier, not a person.
+    if (/(向上|向下|上方|下方|上檔|下檔|同檔|本檔|一檔|現評|現行|目前|建議|維持|調為|升為|降為|定為|評為|列為|檔次|評級|等級)$/.test(nm)) continue;
     const hit = names.find(n => nm.endsWith(n));
     facts.rankMentions++;
     if (!hit) { if (!seen.has(nm)) warn('rank_mention_not_in_table', `${nm}(${rank})`); seen.add(nm); continue; }
@@ -107,7 +109,7 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
   const promptNorm = normalize(prompt);
   for (const m of text.matchAll(/「([^「」]{2,300})」/g)) {
     const q = m[1];
-    if (cjkCount(q) < 4) continue;
+    if (cjkCount(q) < 6) continue; // short labels (「特約評論員」) are not worth an archive lookup
     if ([v.title, v.tag, v.desc, v.poem, person?.title, person?.tag].some(x => x && normalize(x) === normalize(q))) continue;
     const before = text.slice(Math.max(0, m.index - 12), m.index);
     const cued = /(曰|云|稱|載|記|言|評|謂|書|語|詔|奏|疏|嘆|歎|贊|論|諡|銘)[：:，,]?\s*$|》[^。」]{0,8}[：:]?\s*$/.test(before);

@@ -39,7 +39,9 @@ const fileOf = id => `${id}.deepAnalysis.md`;
 async function apiClient() {
   const envPath = resolve(here, '.env');
   if (!existsSync(envPath)) throw Error('找不到 analysis-deep-batch/.env（請照 README 放金鑰）');
-  const m = (await readFile(envPath, 'utf8')).match(/^\s*ANTHROPIC_API_KEY\s*=\s*["']?([^"'\s]+)["']?\s*$/m);
+  const env = (await readFile(envPath, 'utf8')).replace(/^﻿/, '');
+  // ANTHROPIC_API_KEY=sk-ant-…, or the bare key alone on its line.
+  const m = env.match(/^\s*ANTHROPIC_API_KEY\s*=\s*["']?([^"'\s]+)["']?\s*$/m) || env.match(/^\s*(sk-ant-[A-Za-z0-9_-]+)\s*$/m);
   if (!m) throw Error('.env 裡沒有 ANTHROPIC_API_KEY=… 這一行');
   return new Anthropic({ apiKey: m[1], maxRetries: 4, timeout: 30 * 60 * 1000 });
 }
@@ -214,6 +216,9 @@ async function runChecks(ctx, manifest) {
 const TYPE = { emperor: '帝王', general: '將領', minister: '名臣' };
 async function reviewPacket(manifest, checks) {
   const total = manifest.items.reduce((s, i) => s + (i.result?.cost?.totalUSD || 0), 0);
+  // Optional runs/<label>/manual.json: { "<person id>": ["note", ...] } written by whoever read the drafts.
+  const manualPath = resolve(runDir, 'manual.json');
+  const manual = existsSync(manualPath) ? JSON.parse(await readFile(manualPath, 'utf8')) : {};
   const lines = [`# 校準評級草稿 ${label}（待秉宸審）`, '',
     `模型 ${manifest.model}，effort ${manifest.effort}，網頁搜尋上限 ${manifest.maxSearches} 次／人；原 PROMPT 未改（SHA-256 ${manifest.originalPrompt.sha256.slice(0, 12)}…）。`,
     `資料來源：${manifest.source.label}。這批實際花費 US$${total.toFixed(2)}。`, '',
@@ -232,7 +237,10 @@ async function reviewPacket(manifest, checks) {
     if (unv.length) lines.push(`- **引文庫存古籍找不到，要人工核對**：${unv.map(x => `「${x.quote}」`).join('、')}`);
     const other = (c.warnings || []).filter(w => !['quote_unverified', 'rank_change'].includes(w.code));
     if (other.length) lines.push(`- 其他提醒：${other.map(w => `${w.code}${w.detail !== undefined ? ` ${w.detail}` : ''}`).join('；')}`);
-    if (r.search.queries.length) lines.push(`- 搜尋：${r.search.queries.map(x => x.query ? `「${x.query}」` : x.tool).join('、')}`);
+    for (const note of manual[item.id] || []) lines.push(`- **人工核對**：${note}`);
+    // code_execution rounds repeat the same query; list each search phrase once.
+    const phrases = [...new Set(r.search.queries.filter(x => x.tool === 'web_search' && x.query).map(x => x.query))];
+    if (phrases.length) lines.push(`- 搜尋關鍵字：${phrases.map(x => `「${x}」`).join('、')}（讀到 ${r.search.results.length} 個網頁）`);
     const cited = r.search.results.filter(x => x.cited);
     if (cited.length) lines.push(`- 採用的來源：${cited.map(x => `[${x.title || x.url}](${x.url})`).join('、')}`);
     lines.push('', '<details><summary>草稿全文</summary>', '', (await readFile(resolve(draftDir, fileOf(item.id)), 'utf8')).trim(), '', '</details>', '');
@@ -275,8 +283,35 @@ if (cmd === 'render') {
   const manifest = await readJson(manifestPath);
   await batchCollect(manifest);
   await runChecks(ctx, manifest);
+} else if (cmd === 'ping') {
+  // Free: confirms the key works and the model is available to this workspace.
+  const m = await (await apiClient()).models.retrieve(ctx.model);
+  console.log(`金鑰可用；模型 ${m.id}`);
 } else if (cmd === 'check') {
   await runChecks(ctx, await readJson(manifestPath));
+} else if (cmd === 'estimate') {
+  // Free (token counting only): turns a trial's measured usage into a full-batch estimate.
+  const manifest = await readJson(manifestPath);
+  const client = await apiClient();
+  const n = Number(opt('n') || (await readJson(resolve(here, 'inventory.v1.json'))).missingDeepAnalysis);
+  const rows = [];
+  for (const item of manifest.items.filter(i => i.result && !i.result.error)) {
+    const params = JSON.parse(await readFile(resolve(privDir, 'requests', `${item.id}.json`), 'utf8'));
+    const bare = await client.messages.countTokens({ model: params.model, system: params.system, messages: params.messages });
+    const u = item.result.usage;
+    rows.push({ name: item.name, promptTokens: bare.input_tokens, inputTokensBilled: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), outputTokens: u.output_tokens, searches: item.result.cost.searches,
+      standardUSD: item.result.cost.totalUSD, batchUSD: costOf(u, manifest.model, { batch: true }).totalUSD,
+      // Without web search: the prompt once (no cache hit assumed) plus the same output.
+      batchNoSearchUSD: costOf({ input_tokens: bare.input_tokens, output_tokens: u.output_tokens }, manifest.model, { batch: true }).totalUSD,
+      sonnetBatchUSD: costOf(u, 'claude-sonnet-5-5', { batch: true }).totalUSD,
+      sonnetBatchNoSearchUSD: costOf({ input_tokens: bare.input_tokens, output_tokens: u.output_tokens }, 'claude-sonnet-5-5', { batch: true }).totalUSD });
+  }
+  const stat = k => { const v = rows.map(r => r[k]); const mean = v.reduce((a, b) => a + b, 0) / v.length; return { perPersonMean: +mean.toFixed(4), perPersonMin: Math.min(...v), perPersonMax: Math.max(...v), fullRunUSD: +(mean * n).toFixed(2) }; };
+  const est = { format: 'dynasty-deep-analysis-estimate', schemaVersion: 1, label, people: n, basis: `${rows.length} trial drafts on the standard API; batch = 50% of token prices, web searches at full price; Sonnet figures reuse Opus token counts and are only indicative`,
+    rows, trialStandardUSD: +rows.reduce((s, r) => s + r.standardUSD, 0).toFixed(4),
+    opusBatchWithSearch: stat('batchUSD'), opusBatchNoSearch: stat('batchNoSearchUSD'), sonnetBatchWithSearch: stat('sonnetBatchUSD'), sonnetBatchNoSearch: stat('sonnetBatchNoSearchUSD') };
+  await writeFile(resolve(runDir, 'estimate.json'), json(est));
+  console.log(JSON.stringify(est, null, 1));
 } else {
   throw Error(`unknown command ${cmd}`);
 }
