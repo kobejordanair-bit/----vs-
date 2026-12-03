@@ -12,7 +12,7 @@
 // The API key is read from analysis-deep-batch/.env (ANTHROPIC_API_KEY=...), never from the
 // environment, and is never printed. Raw requests/responses go to the git-ignored private/.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { here, sha256, loadTemplate, rankingRef, renderPrompt, loadSource, loadPeople } from './lib.mjs';
@@ -35,6 +35,8 @@ const manifestPath = resolve(runDir, 'manifest.json');
 const json = v => JSON.stringify(v, null, 1) + '\n';
 const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
 const fileOf = id => `${id}.deepAnalysis.md`;
+// A label is used once it was sent or has results; a render-only manifest may be rebuilt.
+const usedLabel = () => { if (!existsSync(manifestPath)) return false; const m = JSON.parse(readFileSync(manifestPath, 'utf8')); return Boolean(m.batch || m.items.some(i => i.result)); };
 
 async function apiClient() {
   const envPath = resolve(here, '.env');
@@ -59,8 +61,19 @@ async function setup() {
   return { effort, model, maxSearches, template, templateSha256, system, systemSha256: sha256(system), source, people, ref };
 }
 
+// --skip-labels a,b : leave out people who already have a successful draft in those runs.
+function skipIds() {
+  const ids = new Set();
+  for (const l of (opt('skip-labels') || '').split(',').map(s => s.trim()).filter(Boolean)) {
+    const p = resolve(here, 'runs', l, 'manifest.json');
+    if (!existsSync(p)) throw Error(`--skip-labels: ${l} 沒有 manifest`);
+    for (const i of JSON.parse(readFileSync(p, 'utf8')).items) if (i.result?.draftSha256 && i.result.stopReason === 'end_turn') ids.add(i.id);
+  }
+  return ids;
+}
+
 function pick(people, ctx) {
-  if (flag('all-missing')) return people.filter(p => !p.has.deepAnalysis);
+  if (flag('all-missing')) { const skip = skipIds(); return people.filter(p => !p.has.deepAnalysis && !skip.has(p.id)); }
   const want = (opt('people') || '').split(/[,，]/).map(s => s.trim()).filter(Boolean);
   if (!want.length) throw Error('--people 或 --all-missing');
   return want.map(w => {
@@ -297,7 +310,7 @@ if (cmd === 'render') {
   estimate(manifest);
 } else if (cmd === 'trial') {
   if (!flag('yes')) throw Error('trial 會花錢；確認過金額再加 --yes');
-  if (existsSync(manifestPath)) throw Error(`label ${label} 已經用過；換一個 label，舊紀錄不覆蓋`);
+  if (usedLabel()) throw Error(`label ${label} 已經送出或跑過；換一個 label，舊紀錄不覆蓋`);
   const chosen = pick(ctx.people, ctx);
   if (chosen.length > 10) throw Error('trial 最多 10 人；全量請用 batch');
   const manifest = await writeRequests(ctx, chosen);
@@ -305,7 +318,7 @@ if (cmd === 'render') {
   await runChecks(ctx, manifest);
 } else if (cmd === 'batch') {
   if (!flag('yes')) throw Error('batch 會花錢；確認過金額再加 --yes');
-  if (existsSync(manifestPath)) throw Error(`label ${label} 已經用過；換一個 label，舊紀錄不覆蓋`);
+  if (usedLabel()) throw Error(`label ${label} 已經送出或跑過；換一個 label，舊紀錄不覆蓋`);
   // --probe: one or two named people on the public catalog, to see the Batch API accept the request.
   const probe = flag('probe');
   if (probe && (flag('all-missing') || !opt('people'))) throw Error('--probe 只能配 --people（最多 2 人）');
