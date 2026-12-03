@@ -79,8 +79,28 @@ test('quotations: real one verified, invented one flagged, terms ignored', async
 test('tier headings are not people, but a wrong rank right after one still fails', async () => {
   const ok = await run(good.replace('### 第三步', '向上（S-）為何搆不著，向下(A)為何不至滑落。\n### 第三步'));
   assert.ok(!ok.warnings.some(w => w.code === 'rank_mention_not_in_table'), JSON.stringify(ok.warnings));
+  const self = await run(good.replace('### 第三步', '從漢文帝（A+）到他（A+）。\n### 第三步'));
+  assert.ok(!self.warnings.some(w => w.code === 'rank_mention_not_in_table'), JSON.stringify(self.warnings));
   const bad = await run(good.replace('### 第三步', '向上對標漢文帝（S）。\n### 第三步'));
   assert.ok(codes(bad).includes('rank_mismatch'));
+});
+
+test('a forward reference to a later step is not an order error', async () => {
+  const r = await run(good.replace('### 第二步', '于謙留到第三步作上限參照，詳見第四步。\n\n### 第二步'));
+  assert.ok(!codes(r).includes('steps_out_of_order'), JSON.stringify(r.errors));
+});
+
+test('short names and table aliases: right rank passes, wrong rank fails', async () => {
+  const full = [...ref.keys()].find(n => /^宋徽宗[（(]/.test(n));
+  assert.ok(full, 'table has 宋徽宗 with an alias');
+  const rk = ref.get(full), wrong = rk === 'D' ? 'C' : 'D';
+  const ok = await run(good.replace('### 第三步', `對照宋徽宗(${rk})、趙佶（${rk}）與完顔吳乞買（${ref.get([...ref.keys()].find(n => n.includes('吳乞買')))}）。\n### 第三步`));
+  assert.deepEqual(ok.errors, []);
+  assert.ok(!ok.warnings.some(w => w.code === 'rank_mention_not_in_table'), JSON.stringify(ok.warnings));
+  const bad = await run(good.replace('### 第三步', `對照宋徽宗(${wrong})。\n### 第三步`));
+  assert.ok(codes(bad).includes('rank_mismatch'));
+  const unknown = await run(good.replace('### 第三步', '前秦苻堅(B+)可作旁證。\n### 第三步'));
+  assert.ok(unknown.warnings.some(w => w.code === 'rank_mention_not_in_table'));
 });
 
 test('a short label after a book title is not checked as a quotation', async () => {

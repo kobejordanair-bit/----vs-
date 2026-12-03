@@ -24,12 +24,13 @@ node analysis-deep-batch/run.mjs status  --label L
 node analysis-deep-batch/run.mjs wait    --label L --yes                # 背景跑：每分鐘查一次，結束就取回、接續 pause_turn、跑檢查
 node analysis-deep-batch/run.mjs collect --label L [--yes]              # 取回結果、跑檢查；--yes 才會用一般 API 接續停在 pause_turn 的人
 node analysis-deep-batch/run.mjs check   --label L                      # 重跑檢查、重寫 REVIEW.md
+node analysis-deep-batch/run.mjs fix     --label L                      # 套用 runs/L/fixes.json 的交審前修改（不花錢，逐筆記錄）
 node analysis-deep-batch/run.mjs estimate --label L                     # 用試跑的實際用量估全量（不花錢）
 node analysis-deep-batch/run.mjs ping                                   # 確認金鑰能用（不花錢）
 cd analysis-deep-batch; npm.cmd test                                    # 檢查器的壞樣本測試
 ```
 
-`--live` 可以給正式站 userdata 文件的唯讀副本，也可以給網站「全功能備份」下載的檔案（`format: dynasty-backup`）；兩種讀出的人一樣（`lib.test.mjs`）。放在 `private/`，不進 git。同一個 label 不能重跑，舊紀錄不會被蓋掉。系統提示用 `system-prompt.v2.md`（12/04 收緊篇幅、限定引文與學者人名要讀過才寫）；trial-1 用的是 v1。
+`--live` 可以給正式站 userdata 文件的唯讀副本，也可以給網站「全功能備份」下載的檔案（`format: dynasty-backup`）；兩種讀出的人一樣（`lib.test.mjs`）。放在 `private/`，不進 git。同一個 label 不能重跑，舊紀錄不會被蓋掉。系統提示：trial-1 用 v1；probe-1、half-1 用 v2（12/04 收緊篇幅、限定引文與學者人名要讀過才寫）；之後用 v3（再加一句簡評控制在四十五字內，因為 half-1 有 16／250 篇簡評超過五十字）。
 
 金鑰放 `analysis-deep-batch/.env`（`ANTHROPIC_API_KEY=…` 或單獨一行金鑰都行；已被 `.gitignore` 擋住），程式不會把它印出來。
 
@@ -42,6 +43,7 @@ cd analysis-deep-batch; npm.cmd test                                    # 檢查
 | `runs/<L>/manifest.json` | 每人的 prompt／請求雜湊、用量、花費、停止原因、搜尋紀錄（只有查詢字串與網址） | 是 |
 | `runs/<L>/check.json`、`REVIEW.md` | 檢查結果；給秉宸審的整理稿 | 是 |
 | `runs/<L>/manual.json` | 讀稿的人手寫的核對註記（`{"<人物 id>": ["…"]}`），`check` 會併進 REVIEW.md | 是 |
+| `runs/<L>/fixes.json` | 交審前的修改（目前只准改簡評、判詞，不准改評級）；`fix` 套用後在 manifest 每人記下改前改後、誰改的、改前改後的檔案雜湊，API 原始回應仍在 private/ | 是 |
 | `runs/<L>/estimate.json` | 用試跑實際用量換算的全量費用 | 是 |
 | `drafts/<L>/<id>.deepAnalysis.md` | 草稿全文，就是將來要寫進 `deepAnalysis` 欄位的字 | 是 |
 | `private/<L>/requests/`、`raw/` | 完整請求與 API 原始回應 | 否 |

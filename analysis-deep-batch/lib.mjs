@@ -140,4 +140,20 @@ export function parseVerdict(streamText) {
   return out;
 }
 
+// Replaces one field's value inside the last 【建議定案】 section, nowhere else in the draft.
+// Used for recorded post-edits (an over-long 簡評); the rank is never edited this way.
+export function replaceVerdictField(text, field, value) {
+  const label = { desc: '簡評', poem: '判詞' }[field];
+  if (!label) throw Error(`field ${field} cannot be edited`);
+  if (typeof value !== 'string' || !value.trim() || /[\r\n]/.test(value)) throw Error('value must be one non-empty line');
+  const at = text.lastIndexOf('【建議定案】');
+  if (at < 0) throw Error('no 【建議定案】 section');
+  const section = text.slice(at);
+  const re = new RegExp(`^([\\s*]*${label}[\\s*]*[：:][\\s*]*)(.*?)(\\**\\s*)$`, 'gm');
+  const hits = [...section.matchAll(re)];
+  if (hits.length !== 1) throw Error(`${label} line found ${hits.length} times in 【建議定案】`);
+  const h = hits[0];
+  return text.slice(0, at) + section.slice(0, h.index) + h[1] + value.trim() + h[3] + section.slice(h.index + h[0].length);
+}
+
 export function slugOf(person) { return person.id; }

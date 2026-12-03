@@ -7,6 +7,7 @@
 //   node analysis-deep-batch/run.mjs status  --label L                          (batch progress)
 //   node analysis-deep-batch/run.mjs collect --label L                          (batch results -> drafts)
 //   node analysis-deep-batch/run.mjs check   --label L                          (re-run checks, write REVIEW.md)
+//   node analysis-deep-batch/run.mjs fix     --label L                          (apply runs/L/fixes.json, recorded)
 // Options: --effort high|xhigh|medium   --max-searches 5   --no-search   --model claude-opus-5-5
 //
 // The API key is read from analysis-deep-batch/.env (ANTHROPIC_API_KEY=...), never from the
@@ -15,7 +16,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { here, sha256, loadTemplate, rankingRef, renderPrompt, loadSource, loadPeople } from './lib.mjs';
+import { here, sha256, loadTemplate, rankingRef, renderPrompt, loadSource, loadPeople, replaceVerdictField, parseVerdict } from './lib.mjs';
 import { checkDraft, loadArchive } from './check.mjs';
 import { PRICE, SEARCH_USD, costOf, addUsage, extractDraft, searchLog } from './response.mjs';
 
@@ -35,6 +36,8 @@ const manifestPath = resolve(runDir, 'manifest.json');
 const json = v => JSON.stringify(v, null, 1) + '\n';
 const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
 const fileOf = id => `${id}.deepAnalysis.md`;
+// v1: trial-1; v2: probe-1, half-1; v3 (stricter 簡評 length): later runs. Resuming a paused item reuses its saved request.
+const SYSTEM_FILE = 'system-prompt.v3.md';
 // A label is used once it was sent or has results; a render-only manifest may be rebuilt.
 const usedLabel = () => { if (!existsSync(manifestPath)) return false; const m = JSON.parse(readFileSync(manifestPath, 'utf8')); return Boolean(m.batch || m.items.some(i => i.result)); };
 
@@ -54,7 +57,7 @@ async function setup() {
   if (!PRICE[model]) throw Error(`unknown model ${model}`);
   const maxSearches = flag('no-search') ? 0 : Number(opt('max-searches') || 5);
   const { template, sha256: templateSha256 } = await loadTemplate();
-  const system = (await readFile(resolve(here, 'system-prompt.v2.md'), 'utf8')).replace(/\r\n/g, '\n').trim();
+  const system = (await readFile(resolve(here, SYSTEM_FILE), 'utf8')).replace(/\r\n/g, '\n').trim();
   const source = await loadSource({ live: opt('live') });
   const people = await loadPeople(source);
   const ref = rankingRef(people);
@@ -125,7 +128,7 @@ async function writeRequests(ctx, chosen) {
     field: 'deepAnalysis', model: ctx.model, effort: ctx.effort, maxSearches: ctx.maxSearches, maxTokens: 32000,
     source: { kind: ctx.source.kind, label: ctx.source.label, revision: ctx.source.revision, sha256: ctx.source.sha256 },
     originalPrompt: { file: 'backend/index.html', function: '_loadCalibrationContent', sha256: ctx.templateSha256, unchanged: true },
-    systemPrompt: { file: 'analysis-deep-batch/system-prompt.v2.md', sha256: ctx.systemSha256 },
+    systemPrompt: { file: `analysis-deep-batch/${SYSTEM_FILE}`, sha256: ctx.systemSha256 },
     rankingRefSha256: sha256(ctx.ref),
     policy: 'analysis-deep-batch/author-policy.v3.json',
     items,
@@ -290,6 +293,7 @@ async function reviewPacket(manifest, checks) {
     if (unv.length) lines.push(`- **引文庫存古籍找不到，要人工核對**：${unv.map(x => `「${x.quote}」`).join('、')}`);
     const other = (c.warnings || []).filter(w => !['quote_unverified', 'rank_change'].includes(w.code));
     if (other.length) lines.push(`- 其他提醒：${other.map(w => `${w.code}${w.detail !== undefined ? ` ${w.detail}` : ''}`).join('；')}`);
+    for (const e of r.edits || []) lines.push(`- **交審前修改**（${e.by}）：${e.field === 'desc' ? '簡評' : '判詞'}「${e.before}」→「${e.after}」（${e.reason}）`);
     for (const note of manual[item.id] || []) lines.push(`- **人工核對**：${note}`);
     // code_execution rounds repeat the same query; list each search phrase once.
     const phrases = [...new Set(r.search.queries.filter(x => x.tool === 'web_search' && x.query).map(x => x.query))];
@@ -365,6 +369,31 @@ if (cmd === 'render') {
   // Free: confirms the key works and the model is available to this workspace.
   const m = await (await apiClient()).models.retrieve(ctx.model);
   console.log(`金鑰可用；模型 ${m.id}`);
+} else if (cmd === 'fix') {
+  // Free: applies runs/<label>/fixes.json { "by": "...", "items": { "<id>": { "field": "desc", "value": "...", "reason": "..." } } }.
+  // Each edit is recorded on the item (before/after, who, file hashes); the raw API response in private/ keeps the original.
+  const manifest = await readJson(manifestPath);
+  const fixes = await readJson(resolve(runDir, 'fixes.json'));
+  if (!fixes.by) throw Error('fixes.json needs "by" (who made the edits)');
+  for (const [id, f] of Object.entries(fixes.items)) {
+    const item = manifest.items.find(i => i.id === id);
+    if (!item?.result?.draftSha256) throw Error(`${id}: no draft in this run`);
+    const path = resolve(draftDir, fileOf(id));
+    const text = await readFile(path, 'utf8');
+    if (sha256(text) !== item.result.draftSha256) throw Error(`${id}: draft file changed outside the record`);
+    const before = parseVerdict(text)[f.field];
+    if (before === f.value.trim()) { console.log(`skip ${item.name}: already applied`); continue; }
+    const out = replaceVerdictField(text, f.field, f.value);
+    await writeFile(path, out);
+    const r = item.result;
+    r.originalDraftSha256 ??= r.draftSha256;
+    (r.edits ??= []).push({ field: f.field, before, after: f.value.trim(), reason: f.reason, by: fixes.by, at: new Date().toISOString(), fromSha256: r.draftSha256, toSha256: sha256(out) });
+    r.draftSha256 = sha256(out);
+    r.draftChars = [...out].length;
+    console.log(`fixed ${item.name} ${f.field}`);
+  }
+  await writeFile(manifestPath, json(manifest));
+  await runChecks(ctx, manifest);
 } else if (cmd === 'check') {
   await runChecks(ctx, await readJson(manifestPath));
 } else if (cmd === 'estimate') {

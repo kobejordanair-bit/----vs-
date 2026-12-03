@@ -54,7 +54,9 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
   else if (facts.chars < 1100 || facts.chars > 2500) warn('unusual_length', facts.chars);
 
   for (const step of STEPS) if (!text.includes(step)) err('missing_step', step);
-  const order = STEPS.map(s => text.indexOf(s));
+  // Order is judged on the step headings; a forward reference (「見第三步」) inside step one is fine.
+  const stepAt = s => { const h = text.match(new RegExp(`^[#*\\s]*${s}`, 'm')); return h ? h.index : text.indexOf(`${s}【`) >= 0 ? text.indexOf(`${s}【`) : text.indexOf(s); };
+  const order = STEPS.map(stepAt);
   if (order.every(i => i >= 0) && order.some((i, k) => k && i < order[k - 1])) err('steps_out_of_order');
 
   // 【建議定案】 parsed exactly the way the website does it.
@@ -89,15 +91,37 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
 
   // Ranks quoted for other people must match the reference table.
   const names = [...ref.keys()].sort((a, b) => b.length - a.length);
+  // Short forms: table names carry aliases (宋徽宗（趙佶）, 天祚帝(耶律延禧)) and variants (完顔).
+  const fold = s => s.replace(/顔/g, '顏');
+  const aliases = [];
+  for (const n of names) {
+    const base = fold(n.replace(/[（(][^）)]*[）)]/g, '').trim());
+    aliases.push([base, n]);
+    for (const inner of n.matchAll(/[（(]([^）)]+)[）)]/g)) aliases.push([fold(inner[1].trim()), n]);
+  }
+  const shortHits = nm => {
+    const f = fold(nm.replace(/(等人|等)$/, ''));
+    for (let len = f.length; len >= 2; len--) {
+      const suf = f.slice(-len);
+      const hits = [...new Set(aliases.filter(([a]) => a === suf || (a.endsWith(suf) && suf.length >= 2)).map(([, n]) => n))];
+      if (hits.length) return hits;
+    }
+    return [];
+  };
   const seen = new Set();
   facts.rankMentions = 0;
   for (const m of text.matchAll(new RegExp(`([\\p{Script=Han}·]{2,12})\\s*[（(]\\s*${RANK_RE}\\s*級?\\s*[）)]`, 'gu'))) {
     const [, nm, rank] = m;
-    // Headings like 「向上（A+）為何搆不著」 or 「維持（A）」 name a tier, not a person.
-    if (/(向上|向下|上方|下方|上檔|下檔|同檔|本檔|一檔|現評|現行|目前|建議|維持|調為|升為|降為|定為|評為|列為|檔次|評級|等級)$/.test(nm)) continue;
+    // Headings like 「向上（A+）為何搆不著」 or 「維持（A）」 name a tier, and 「到他（C-）」 the person himself.
+    if (/(向上|向下|往上|往下|向上看|向下看|上方|下方|上檔|下檔|同檔|本檔|一檔|現評|現行|目前|建議|維持|調為|升為|降為|定為|評為|列為|檔次|評級|等級|對照|類|他|她)$/.test(nm)) continue;
     const hit = names.find(n => nm.endsWith(n));
     facts.rankMentions++;
-    if (!hit) { if (!seen.has(nm)) warn('rank_mention_not_in_table', `${nm}(${rank})`); seen.add(nm); continue; }
+    if (!hit) {
+      const hits = shortHits(nm).filter(n => n !== person?.name);
+      if (hits.length && !hits.some(n => ref.get(n) === rank)) err('rank_mismatch', `${nm}(${rank}) but table has ${hits.map(n => `${n} ${ref.get(n)}`).join('、')}`);
+      else if (!hits.length && !shortHits(nm).length) { if (!seen.has(nm)) warn('rank_mention_not_in_table', `${nm}(${rank})`); seen.add(nm); }
+      continue;
+    }
     if (hit === person?.name) continue; // its own current or proposed rank
     if (ref.get(hit) !== rank) err('rank_mismatch', `${hit}(${rank}) but table has ${ref.get(hit)}`);
   }
