@@ -89,41 +89,51 @@ export async function checkDraft(text, { person, ref, prompt = '', stopReason = 
   if (simp.length > 3) err('simplified_chinese', [...new Set(simp)].join(''));
   if (/^\s*(好的|當然|以下是|我將|讓我)/.test(text)) warn('preamble');
 
-  // Ranks quoted for other people must match the reference table.
+  // Ranks quoted for other people must match the reference table. ref: name -> rank, or name -> [ranks]
+  // when the live table has the same name twice (閻錫山 B+ and A-).
+  const ranksOf = n => [].concat(ref.get(n) ?? []);
   const names = [...ref.keys()].sort((a, b) => b.length - a.length);
-  // Short forms: table names carry aliases (宋徽宗（趙佶）, 天祚帝(耶律延禧)) and variants (完顔).
+  // Short forms: table names carry aliases (宋徽宗（趙佶）, 天祚帝(耶律延禧)) and variants (完顔);
+  // (名臣)/(將領) only marks a second entry for the same person (陸遜 and 陸遜(名臣)).
   const fold = s => s.replace(/顔/g, '顏');
+  const IDENTITY = /^(名臣|將領|帝王)$/;
+  const baseOf = n => fold(n.replace(/[（(][^）)]*[）)]/g, '').trim());
   const aliases = [];
   for (const n of names) {
-    const base = fold(n.replace(/[（(][^）)]*[）)]/g, '').trim());
-    aliases.push([base, n]);
-    for (const inner of n.matchAll(/[（(]([^）)]+)[）)]/g)) aliases.push([fold(inner[1].trim()), n]);
+    aliases.push([baseOf(n), n]);
+    for (const inner of n.matchAll(/[（(]([^）)]+)[）)]/g)) if (!IDENTITY.test(inner[1].trim())) aliases.push([fold(inner[1].trim()), n]);
   }
+  const sameBase = n => names.filter(x => baseOf(x) === baseOf(n));
+  // exact: the mention is a whole name or alias; otherwise it only matches a name's tail (世宗 → 明世宗, maybe 金世宗).
   const shortHits = nm => {
     const f = fold(nm.replace(/(等人|等)$/, ''));
     for (let len = f.length; len >= 2; len--) {
       const suf = f.slice(-len);
-      const hits = [...new Set(aliases.filter(([a]) => a === suf || (a.endsWith(suf) && suf.length >= 2)).map(([, n]) => n))];
-      if (hits.length) return hits;
+      const eq = aliases.filter(([a]) => a === suf);
+      if (eq.length) return { hits: [...new Set(eq.flatMap(([, n]) => sameBase(n)))], exact: true };
+      const tail = aliases.filter(([a]) => a.endsWith(suf));
+      if (tail.length) return { hits: [...new Set(tail.map(([, n]) => n))], exact: false };
     }
-    return [];
+    return { hits: [], exact: false };
   };
   const seen = new Set();
   facts.rankMentions = 0;
-  for (const m of text.matchAll(new RegExp(`([\\p{Script=Han}·]{2,12})\\s*[（(]\\s*${RANK_RE}\\s*級?\\s*[）)]`, 'gu'))) {
-    const [, nm, rank] = m;
+  for (const m of text.matchAll(new RegExp(`([\\p{Script=Han}·]{2,12})(?:[（(](?:名臣|將領|帝王)[）)])?\\s*[（(]\\s*${RANK_RE}\\s*級?\\s*[）)]`, 'gu'))) {
+    const [, raw, rank] = m;
     // Headings like 「向上（A+）為何搆不著」 or 「維持（A）」 name a tier, and 「到他（C-）」 the person himself.
-    if (/(向上|向下|往上|往下|向上看|向下看|上方|下方|上檔|下檔|同檔|本檔|一檔|現評|現行|目前|建議|維持|調為|升為|降為|定為|評為|列為|檔次|評級|等級|對照|類|他|她)$/.test(nm)) continue;
-    const hit = names.find(n => nm.endsWith(n));
+    if (/(向上|向下|往上|往下|向上看|向下看|上方|下方|上檔|下檔|同檔|本檔|一檔|現評|現行|目前|建議|維持|調為|升為|降為|定為|評為|列為|檔次|評級|等級|對照|對標|防線|類|他|她)$/.test(raw)) continue;
+    // 「曾國藩名臣（S+）」「陸遜將領版（A+）」: the identity word follows the name.
+    const nm = raw.replace(/的?(名臣|將領|帝王)(版|身分|身份)?$/, '');
+    if (nm.length < 2) continue;
     facts.rankMentions++;
-    if (!hit) {
-      const hits = shortHits(nm).filter(n => n !== person?.name);
-      if (hits.length && !hits.some(n => ref.get(n) === rank)) err('rank_mismatch', `${nm}(${rank}) but table has ${hits.map(n => `${n} ${ref.get(n)}`).join('、')}`);
-      else if (!hits.length && !shortHits(nm).length) { if (!seen.has(nm)) warn('rank_mention_not_in_table', `${nm}(${rank})`); seen.add(nm); }
-      continue;
-    }
-    if (hit === person?.name) continue; // its own current or proposed rank
-    if (ref.get(hit) !== rank) err('rank_mismatch', `${hit}(${rank}) but table has ${ref.get(hit)}`);
+    const hit = names.find(n => nm.endsWith(n));
+    const { hits, exact } = hit ? { hits: sameBase(hit), exact: true } : shortHits(nm);
+    if (!hits.length) { if (!seen.has(nm)) warn('rank_mention_not_in_table', `${raw}(${rank})`); seen.add(nm); continue; }
+    if (person && hits.includes(person.name)) continue; // its own current or proposed rank, under either entry
+    if (hits.some(n => ranksOf(n).includes(rank))) continue;
+    const table = hits.map(n => `${n} ${ranksOf(n).join('/')}`).join('、');
+    if (exact) err('rank_mismatch', `${raw}(${rank}) but table has ${table}`);
+    else warn('rank_mention_ambiguous', `${raw}(${rank}); table has ${table}`);
   }
 
   // 「…」 is used both for terms (「開皇之治」) and for quotations. Treat it as a quotation when

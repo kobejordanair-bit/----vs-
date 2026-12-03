@@ -2,7 +2,7 @@
  "format": "dynasty-deep-analysis-check",
  "schemaVersion": 1,
  "label": "half-1",
- "checkedAt": "2026-12-03T18:56:09.993Z",
+ "checkedAt": "2026-12-03T19:12:07.424Z",
  "passed": 250,
  "failed": 0,
  "results": [
@@ -992,7 +992,7 @@
    "facts": {
     "chars": 1756,
     "rankChange": null,
-    "rankMentions": 10,
+    "rankMentions": 11,
     "verdict": {
      "hasSection": true,
      "rank": "A",
@@ -1122,7 +1122,7 @@
    "facts": {
     "chars": 1856,
     "rankChange": null,
-    "rankMentions": 14,
+    "rankMentions": 15,
     "verdict": {
      "hasSection": true,
      "rank": "A-",
@@ -2018,7 +2018,7 @@
    "facts": {
     "chars": 1908,
     "rankChange": null,
-    "rankMentions": 9,
+    "rankMentions": 11,
     "verdict": {
      "hasSection": true,
      "rank": "A",
@@ -4082,7 +4082,7 @@
    "facts": {
     "chars": 1872,
     "rankChange": "A → A-",
-    "rankMentions": 3,
+    "rankMentions": 4,
     "verdict": {
      "hasSection": true,
      "rank": "A-",
@@ -4685,7 +4685,7 @@
    "facts": {
     "chars": 2070,
     "rankChange": null,
-    "rankMentions": 8,
+    "rankMentions": 10,
     "verdict": {
      "hasSection": true,
      "rank": "A+",
