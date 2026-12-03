@@ -1,6 +1,6 @@
 # 校準評級（deepAnalysis）批次補資料
 
-替還沒有「校準評級」的人物，用 Claude API 照網站原本的校準 PROMPT 寫草稿。**這裡只產生草稿與檢查報告，不寫進網站。**
+替還沒有「校準評級」的人物，用 Claude API 照網站原本的校準 PROMPT 寫草稿、檢查，再用 `publish.mjs` 寫進正式站（只新增缺的 `deepAnalysis`）。2026-12-04 的 574 篇已上線（`runs/publish-1/`）。
 
 - 原 PROMPT：`backend/index.html` 的 `_loadCalibrationContent`，程式逐字取出、比對 SHA-256，一字不改。
 - 另加一段固定的系統說明 `system-prompt.v1.md`：可以上網查證、異說要寫明、「」引文要逐字正確、正文不放網址、篇幅比照網站現有文章。
@@ -56,6 +56,34 @@ cd analysis-deep-batch; npm.cmd test                                    # 檢查
 
 「」也常拿來標術語（「開皇之治」），所以只有前面有「曰、云、稱、載、《書》」這類出處詞，或句中有逗號的，才當引文去比對古籍。`check.test.mjs` 有 14 個壞樣本，每個都必須被判失敗。
 
-## 上線（不在這次授權內）
+## 上線（`publish.mjs`）
 
-草稿經秉宸審過後另開一步：用正式站唯讀副本乾跑、備份、以版本比較（CAS）只新增 `deepAnalysis` 欄位、讀回比對雜湊，格式比照 `analysis-batch-50` 的 import 回執。已有校準評級的人一律不動；評級變動要秉宸在網站上自己按套用。
+只新增 `modifiedLegends[id].deepAnalysis`：已有校準評級的人（含只有空白的算缺）一律不動，評級、稱號、標籤也不動；評級變動要秉宸在網站上自己按套用。寫入走已登入的 wrangler，直接改 D1，不經網站 API、不需要網站密碼。
+
+```
+# 在 cloudflare/ 底下，正式站唯讀拉一份（同時是備份），放 private/
+wrangler d1 execute dynasty-data --remote --json --command "SELECT id, revision, version, chunks, updated_at FROM workspace_documents WHERE id='userdata'" > meta-before.json
+wrangler d1 execute dynasty-data --remote --json --command "SELECT chunk_index, content FROM workspace_chunks WHERE document_id='userdata' AND version=(SELECT version FROM workspace_documents WHERE id='userdata') ORDER BY chunk_index" > chunks-before.json
+
+# 在 repo 根目錄：乾跑，產生 private/<N>/publish.sql 與 runs/<N>/dry-run.json
+node analysis-deep-batch/publish.mjs plan --name N --labels probe-1,half-1,half-2 --before-meta … --before-chunks … --owner-decision "…"
+
+# 本機演練（cloudflare/ 底下，--local --persist-to 暫存資料夾）：0001_storage.sql → seed-local.sql → publish-local.sql，讀回後
+node analysis-deep-batch/publish.mjs verify --name N --after-meta … --after-chunks … --local
+
+# 正式寫入（cloudflare/ 底下），讀回後 verify（不加 --local）寫 runs/<N>/apply.json
+wrangler d1 execute dynasty-data --remote --file <絕對路徑>/private/N/publish.sql --yes
+```
+
+- `plan` 只收檢查全過、檔案雜湊與 manifest 相符的草稿；拒絕重複、不在人物庫、會蓋掉既有校準評級、空白的草稿；用網站自己的 `validateUserPatch`／`userSnapshot` 驗過，確認目標以外整份文件逐位元相同。
+- `publish.sql` 的順序：保護條件①（文件仍是乾跑時的 version／revision／分塊數，否則整份停下）→ 寫新分塊（新 version，網站還看不到）→ 以舊 version 為條件切換（CAS）→ 保護條件②（新 version 與分塊數都到位）→ 刪舊分塊 → 收掉保護表。中途任何一步失敗，網站都還是讀得到完整的舊文件或新文件。
+- 已開著的網頁存檔時會帶舊 revision，網站回 409、不會蓋掉；請重新載入雲端資料再編修。
+- `verify` 讀回後比對 version、revision、整份文件與乾跑計畫相同、雜湊、574 篇都在；不過就 exit 1。
+
+| 位置 | 內容 | 進 git |
+|---|---|---|
+| `runs/<N>/dry-run.json` | 前後 version／revision／雜湊、每人 id 與草稿雜湊、未套用的評級變動數、未核對引文數、秉宸的決定 | 是 |
+| `runs/<N>/local-rehearsal.json`、`apply.json` | 本機演練（含重跑被保護條件擋下的壞樣本）與正式寫入的讀回比對 | 是 |
+| `private/publish/`、`private/<N>/` | 寫入前的正式站備份、計畫後的整份文件、SQL、讀回 | 否 |
+
+publish-1（2026-12-04）：r105 → r106，574 篇，讀回與計畫逐位元相同。寫入前的整份正式資料備份在 `private/publish/chunks-before.json`、`meta-before.json`（只在本機）。

@@ -1,0 +1,23 @@
+{
+ "format": "dynasty-deep-analysis-publish",
+ "schemaVersion": 1,
+ "mode": "apply",
+ "name": "publish-1",
+ "verifiedAt": "2026-12-03T19:33:19.240Z",
+ "dryRunSha256": "a26f35206d61fabd6d83a99e0d93856e662b55c2eb7ee76209fc659004289239",
+ "readBack": {
+  "revision": 106,
+  "version": "5ff5f698-fcbe-4481-9271-846d8e81ecbe",
+  "chunks": 353,
+  "updatedAt": "2026-12-03T19:25:07.583Z",
+  "bytes": 14442711
+ },
+ "verification": {
+  "versionMatches": true,
+  "revisionMatches": true,
+  "documentEqualsPlan": true,
+  "sha256": "583fbf4c613ffcc68f58572152a6afb54e2d8971fd32f0a724981aebb4a3805d",
+  "targetsStored": 574,
+  "passed": true
+ }
+}

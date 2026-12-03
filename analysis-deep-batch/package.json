@@ -2,7 +2,7 @@
   "name": "dynasty-deep-analysis-batch",
   "private": true,
   "type": "module",
-  "description": "Claude API drafts for the website's deepAnalysis (校準評級) field. Drafts only; no production writes.",
+  "description": "Claude API drafts for the website's deepAnalysis (校準評級) field. Drafts, checks, and an add-only publish step (publish.mjs).",
   "scripts": {
     "test": "node --test *.test.mjs"
   },

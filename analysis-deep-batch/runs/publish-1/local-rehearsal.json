@@ -1,0 +1,29 @@
+{
+ "format": "dynasty-deep-analysis-publish",
+ "schemaVersion": 1,
+ "mode": "local-rehearsal",
+ "name": "publish-1",
+ "verifiedAt": "2026-12-03T19:27:12.470Z",
+ "dryRunSha256": "a26f35206d61fabd6d83a99e0d93856e662b55c2eb7ee76209fc659004289239",
+ "readBack": {
+  "revision": 106,
+  "version": "5ff5f698-fcbe-4481-9271-846d8e81ecbe",
+  "chunks": 353,
+  "updatedAt": "2026-12-03T19:25:07.583Z",
+  "bytes": 14442711
+ },
+ "verification": {
+  "versionMatches": true,
+  "revisionMatches": true,
+  "documentEqualsPlan": true,
+  "sha256": "583fbf4c613ffcc68f58572152a6afb54e2d8971fd32f0a724981aebb4a3805d",
+  "targetsStored": 574,
+  "passed": true
+ },
+ "badSample": {
+  "what": "re-ran the same publish-local.sql on the already-published rehearsal database",
+  "expected": "guard step 1 fails, nothing changes",
+  "result": "wrangler exit 1, CHECK constraint failed: ok = 1; document still r106 / 5ff5f698 / 353 chunks, one chunk version only, no guard table left",
+  "passed": true
+ }
+}

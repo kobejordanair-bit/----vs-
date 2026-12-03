@@ -1,0 +1,4632 @@
+{
+ "format": "dynasty-deep-analysis-publish",
+ "schemaVersion": 1,
+ "mode": "dry-run",
+ "name": "publish-1",
+ "plannedAt": "2026-12-03T19:25:07.583Z",
+ "field": "modifiedLegends[id].deepAnalysis",
+ "onlyAddsMissing": true,
+ "labels": [
+  "probe-1",
+  "half-1",
+  "half-2"
+ ],
+ "before": {
+  "revision": 105,
+  "version": "7670deb0-d2d0-45cb-80ee-83dffe81eb76",
+  "chunks": 11,
+  "updatedAt": "2026-10-13T15:03:54.095Z",
+  "sha256": "07ec8b26dfa741fc351d1c22dbad8e2cba714e1b265500871e01f0b4eb271feb",
+  "bytes": 11381448
+ },
+ "after": {
+  "revision": 106,
+  "version": "5ff5f698-fcbe-4481-9271-846d8e81ecbe",
+  "chunks": 353,
+  "sha256": "583fbf4c613ffcc68f58572152a6afb54e2d8971fd32f0a724981aebb4a3805d",
+  "bytes": 14442711
+ },
+ "targets": 574,
+ "unaffectedContentEqual": true,
+ "websiteValidationPassed": true,
+ "rankChangesNotApplied": 71,
+ "unverifiedQuotes": {
+  "drafts": 199,
+  "quotes": 250
+ },
+ "ownerDecision": "秉宸 2026-12-04 在對話中說「全部直接上線好了」：不等人工核對引文與審稿，574 篇全部上線；評級變動不套用",
+ "people": [
+  {
+   "id": "general_杜預_306310891",
+   "name": "杜預",
+   "label": "probe-1",
+   "draftSha256": "68604ec83cec22c50fa2521d83ca74b178a4f7995d9d84e00d0133ae3b770d72",
+   "storedSha256": "68604ec83cec22c50fa2521d83ca74b178a4f7995d9d84e00d0133ae3b770d72",
+   "edited": false
+  },
+  {
+   "id": "emperor_秦始皇_276964901",
+   "name": "秦始皇",
+   "label": "half-1",
+   "draftSha256": "e1290c397c18bfc40a950745fce9dfa8e998125a3d2542f44d178fd19dcee7d3",
+   "storedSha256": "e1290c397c18bfc40a950745fce9dfa8e998125a3d2542f44d178fd19dcee7d3",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢文帝_279526543",
+   "name": "漢文帝",
+   "label": "half-1",
+   "draftSha256": "c3666db3e2932ea5df08c6f2d878b5eb2435fff0fae0ccc4defd9f2b9334a739",
+   "storedSha256": "c3666db3e2932ea5df08c6f2d878b5eb2435fff0fae0ccc4defd9f2b9334a739",
+   "edited": false
+  },
+  {
+   "id": "emperor_雍正帝_269721088",
+   "name": "雍正帝",
+   "label": "half-1",
+   "draftSha256": "6e582ee29a51d4a0fc5e5b30caba23b7c7cea7f73c321b24792d987efce60fd4",
+   "storedSha256": "6e582ee29a51d4a0fc5e5b30caba23b7c7cea7f73c321b24792d987efce60fd4",
+   "edited": false
+  },
+  {
+   "id": "emperor_魏武帝_268612001",
+   "name": "魏武帝",
+   "label": "half-1",
+   "draftSha256": "8a6f698ab96cbd2d149231bc12f77730a2603ad823380222d8445672da2aa65f",
+   "storedSha256": "8a6f698ab96cbd2d149231bc12f77730a2603ad823380222d8445672da2aa65f",
+   "edited": false
+  },
+  {
+   "id": "emperor_趙武靈王_158879415",
+   "name": "趙武靈王",
+   "label": "half-1",
+   "draftSha256": "39c3aaebc889753e10e33be6b761e3eae1d6130d673ca60b451394dfee21fa65",
+   "storedSha256": "39c3aaebc889753e10e33be6b761e3eae1d6130d673ca60b451394dfee21fa65",
+   "edited": false
+  },
+  {
+   "id": "emperor_吳大帝_286250846",
+   "name": "吳大帝",
+   "label": "half-1",
+   "draftSha256": "005be6d983aa8d271bbef9a6117036115c1afe91980802d22b2d3829faca2411",
+   "storedSha256": "005be6d983aa8d271bbef9a6117036115c1afe91980802d22b2d3829faca2411",
+   "edited": false
+  },
+  {
+   "id": "emperor_魏文帝_268658594",
+   "name": "魏文帝",
+   "label": "half-1",
+   "draftSha256": "4a0451781389d58854ee0fa841a8697f8d59b991eec545b729f0974a1412b461",
+   "storedSha256": "4a0451781389d58854ee0fa841a8697f8d59b991eec545b729f0974a1412b461",
+   "edited": false
+  },
+  {
+   "id": "emperor_嘉慶帝_285733239",
+   "name": "嘉慶帝",
+   "label": "half-1",
+   "draftSha256": "4a12d65bf403adea78bad164dbcef53c5baf6663abde03816b5350bbb7afec0c",
+   "storedSha256": "4a12d65bf403adea78bad164dbcef53c5baf6663abde03816b5350bbb7afec0c",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢安帝_279605841",
+   "name": "漢安帝",
+   "label": "half-1",
+   "draftSha256": "ca3cc35e95d51bfa9a46d9674c5f9424d6fa547067850e3311a97b63eadd368c",
+   "storedSha256": "ca3cc35e95d51bfa9a46d9674c5f9424d6fa547067850e3311a97b63eadd368c",
+   "edited": false
+  },
+  {
+   "id": "general_成吉思汗_2044319094",
+   "name": "成吉思汗",
+   "label": "half-1",
+   "draftSha256": "ccedc638e19c35645860d43ee9ddc242b3d44ce148ae5a0db4f51992af16140a",
+   "storedSha256": "ccedc638e19c35645860d43ee9ddc242b3d44ce148ae5a0db4f51992af16140a",
+   "edited": false
+  },
+  {
+   "id": "general_白起_306428241",
+   "name": "白起",
+   "label": "half-1",
+   "draftSha256": "632862b80768b4b7bb39292242b468aff4945f39ff333de948d92e7bd61cf633",
+   "storedSha256": "632862b80768b4b7bb39292242b468aff4945f39ff333de948d92e7bd61cf633",
+   "edited": false
+  },
+  {
+   "id": "general_衛青_306572558",
+   "name": "衛青",
+   "label": "half-1",
+   "draftSha256": "ef0224566d0420c1cf59570e20a18fa7cf062a8fdcfa5e40c7e80f8cbf356bd7",
+   "storedSha256": "ef0224566d0420c1cf59570e20a18fa7cf062a8fdcfa5e40c7e80f8cbf356bd7",
+   "edited": false
+  },
+  {
+   "id": "general_吳起_306156123",
+   "name": "吳起",
+   "label": "half-1",
+   "draftSha256": "aaa845be143955fd046b33974b2cbbf0d15a9ab95e78808c08bab8c610ea4e9d",
+   "storedSha256": "aaa845be143955fd046b33974b2cbbf0d15a9ab95e78808c08bab8c610ea4e9d",
+   "edited": false
+  },
+  {
+   "id": "general_伯顏_306119095",
+   "name": "伯顏",
+   "label": "half-1",
+   "draftSha256": "e43e028483097ba9813534ee7beaec61fec6743c7f1187f897d32a08c8e6f7ab",
+   "storedSha256": "e43e028483097ba9813534ee7beaec61fec6743c7f1187f897d32a08c8e6f7ab",
+   "edited": false
+  },
+  {
+   "id": "general_周瑜_306151339",
+   "name": "周瑜",
+   "label": "half-1",
+   "draftSha256": "053618fc9fc126bce82fb9727f3314c3024258e58857a8f306487fb77449ad40",
+   "storedSha256": "053618fc9fc126bce82fb9727f3314c3024258e58857a8f306487fb77449ad40",
+   "edited": false
+  },
+  {
+   "id": "general_于謙_306110722",
+   "name": "于謙",
+   "label": "half-1",
+   "draftSha256": "45917fde5b6589d7abd34891ab0211856b68a6586e7fa5166cc62068fb45f3cb",
+   "storedSha256": "45917fde5b6589d7abd34891ab0211856b68a6586e7fa5166cc62068fb45f3cb",
+   "edited": false
+  },
+  {
+   "id": "general_班超_306407919",
+   "name": "班超",
+   "label": "half-1",
+   "draftSha256": "1462fee0a2c90921762546008bbd693a86894cc6c89704eb4e895a89c9dbb4a8",
+   "storedSha256": "1462fee0a2c90921762546008bbd693a86894cc6c89704eb4e895a89c9dbb4a8",
+   "edited": false
+  },
+  {
+   "id": "general_王賁_306404685",
+   "name": "王賁",
+   "label": "half-1",
+   "draftSha256": "53f35dc75ebc4c1c1bc74fdd25dbad8ef641aaf6b41398d44def95e6c68ee191",
+   "storedSha256": "53f35dc75ebc4c1c1bc74fdd25dbad8ef641aaf6b41398d44def95e6c68ee191",
+   "edited": false
+  },
+  {
+   "id": "general_傅友德_899566778",
+   "name": "傅友德",
+   "label": "half-1",
+   "draftSha256": "7ee2c707ff6b013f9181cc7a54964d8fb4f3efa33286959071854f45588fbbad",
+   "storedSha256": "7ee2c707ff6b013f9181cc7a54964d8fb4f3efa33286959071854f45588fbbad",
+   "edited": false
+  },
+  {
+   "id": "general_忽必烈_903471753",
+   "name": "忽必烈",
+   "label": "half-1",
+   "draftSha256": "8d6f9473122cec935057242b1886455fd34d09b76db6374762af861ebb3cc501",
+   "storedSha256": "8d6f9473122cec935057242b1886455fd34d09b76db6374762af861ebb3cc501",
+   "edited": false
+  },
+  {
+   "id": "general_李鴻章_905762044",
+   "name": "李鴻章",
+   "label": "half-1",
+   "draftSha256": "42fee5a2eff426189c7ba4fb97f2c1fd5aa8b15791d6753e06d3ff50cbc52e15",
+   "storedSha256": "42fee5a2eff426189c7ba4fb97f2c1fd5aa8b15791d6753e06d3ff50cbc52e15",
+   "edited": false
+  },
+  {
+   "id": "general_吳三桂_900428533",
+   "name": "吳三桂",
+   "label": "half-1",
+   "draftSha256": "0c116e3d5edc97462e71a1b04dccf135cd5e3eca661249a3d9059109215fbe03",
+   "storedSha256": "0c116e3d5edc97462e71a1b04dccf135cd5e3eca661249a3d9059109215fbe03",
+   "edited": false
+  },
+  {
+   "id": "general_周亞夫_900480222",
+   "name": "周亞夫",
+   "label": "half-1",
+   "draftSha256": "ed64b04c9eb546743a00d770404617a29e4d24369b99a58c904b1cb88cedec32",
+   "storedSha256": "ed64b04c9eb546743a00d770404617a29e4d24369b99a58c904b1cb88cedec32",
+   "edited": false
+  },
+  {
+   "id": "general_李宗仁_905229825",
+   "name": "李宗仁",
+   "label": "half-1",
+   "draftSha256": "67ff2c2f836a0bff770a90f5d1b9f736cd84adc34d6a87add0216b4996a5644b",
+   "storedSha256": "67ff2c2f836a0bff770a90f5d1b9f736cd84adc34d6a87add0216b4996a5644b",
+   "edited": false
+  },
+  {
+   "id": "general_韓擒虎_917253880",
+   "name": "韓擒虎",
+   "label": "half-1",
+   "draftSha256": "a0a6168cd97a739d5e180427c5edf724b7fb0d80eca657fb286bcbad5c3bdf02",
+   "storedSha256": "a0a6168cd97a739d5e180427c5edf724b7fb0d80eca657fb286bcbad5c3bdf02",
+   "edited": false
+  },
+  {
+   "id": "general_陸抗_306671062",
+   "name": "陸抗",
+   "label": "half-1",
+   "draftSha256": "0a8c07fcfa1d65b71fe909ec5c0a016aa4ae9fec783287c352b307697275dfe9",
+   "storedSha256": "0a8c07fcfa1d65b71fe909ec5c0a016aa4ae9fec783287c352b307697275dfe9",
+   "edited": false
+  },
+  {
+   "id": "general_洪承疇_906736059",
+   "name": "洪承疇",
+   "label": "half-1",
+   "draftSha256": "1256a49c62f1ab34c07f61af68af733a16ab3cb6d7c34ae6cd46c3debb9b5890",
+   "storedSha256": "1256a49c62f1ab34c07f61af68af733a16ab3cb6d7c34ae6cd46c3debb9b5890",
+   "edited": false
+  },
+  {
+   "id": "general_張獻忠_903431651",
+   "name": "張獻忠",
+   "label": "half-1",
+   "draftSha256": "513c5a6754a860d6ce78d0586913f039af9ecfa4bcbd15344ed4b51d3dc8bd36",
+   "storedSha256": "513c5a6754a860d6ce78d0586913f039af9ecfa4bcbd15344ed4b51d3dc8bd36",
+   "edited": false
+  },
+  {
+   "id": "general_馮異_306701369",
+   "name": "馮異",
+   "label": "half-1",
+   "draftSha256": "9df2ace37cf7a3ea334e25659c841d308ee293070a6e1c268d894e31aca04567",
+   "storedSha256": "9df2ace37cf7a3ea334e25659c841d308ee293070a6e1c268d894e31aca04567",
+   "edited": false
+  },
+  {
+   "id": "general_陳化成_916765590",
+   "name": "陳化成",
+   "label": "half-1",
+   "draftSha256": "2f964c9f581c70ad08cf6b4f9dfe3c790a588953763804d796b23f9de507b0da",
+   "storedSha256": "2f964c9f581c70ad08cf6b4f9dfe3c790a588953763804d796b23f9de507b0da",
+   "edited": false
+  },
+  {
+   "id": "minister_商鞅_2003880409",
+   "name": "商鞅",
+   "label": "half-1",
+   "draftSha256": "01efaa0c918c97707134569a9446f16ecd4967029f13bfbe1163277e3558faa6",
+   "storedSha256": "01efaa0c918c97707134569a9446f16ecd4967029f13bfbe1163277e3558faa6",
+   "edited": false
+  },
+  {
+   "id": "minister_王安石_1997751995",
+   "name": "王安石",
+   "label": "half-1",
+   "draftSha256": "5f7d39bb9162b3913fbeb71d6b53008352dd9183ec78abf958ca68d5d1e97d7d",
+   "storedSha256": "5f7d39bb9162b3913fbeb71d6b53008352dd9183ec78abf958ca68d5d1e97d7d",
+   "edited": false
+  },
+  {
+   "id": "minister_魏徵_2004421920",
+   "name": "魏徵",
+   "label": "half-1",
+   "draftSha256": "19c03f74b2670174d3ab262f26cb1d5484c03e8aa9b4824d6b722fb94ca8b264",
+   "storedSha256": "19c03f74b2670174d3ab262f26cb1d5484c03e8aa9b4824d6b722fb94ca8b264",
+   "edited": false
+  },
+  {
+   "id": "minister_杜如晦_1994734054",
+   "name": "杜如晦",
+   "label": "half-1",
+   "draftSha256": "7cc1d24b96dcb52e7f27535a3fad94ccb5c9ebb107ed07ec8aba108f141810d8",
+   "storedSha256": "7cc1d24b96dcb52e7f27535a3fad94ccb5c9ebb107ed07ec8aba108f141810d8",
+   "edited": false
+  },
+  {
+   "id": "minister_張儀_2003941189",
+   "name": "張儀",
+   "label": "half-1",
+   "draftSha256": "2dc26f5c47812e0f0941229efcd931234b37d2c670bda57f9f68228856a999e7",
+   "storedSha256": "2dc26f5c47812e0f0941229efcd931234b37d2c670bda57f9f68228856a999e7",
+   "edited": false
+  },
+  {
+   "id": "minister_范文程_2001637389",
+   "name": "范文程",
+   "label": "half-1",
+   "draftSha256": "c9f8e2eb8991cf6628f141f6da0259c38e9c3d5fd1f32825bc723085419b8dad",
+   "storedSha256": "c9f8e2eb8991cf6628f141f6da0259c38e9c3d5fd1f32825bc723085419b8dad",
+   "edited": false
+  },
+  {
+   "id": "minister_狄仁傑_1997449242",
+   "name": "狄仁傑",
+   "label": "half-1",
+   "draftSha256": "bd43ccafdcd764d3a5f023a6f7cb35057613baad46966e2be77fd96a0b210ae8",
+   "storedSha256": "bd43ccafdcd764d3a5f023a6f7cb35057613baad46966e2be77fd96a0b210ae8",
+   "edited": true
+  },
+  {
+   "id": "minister_呂不韋_1989956486",
+   "name": "呂不韋",
+   "label": "half-1",
+   "draftSha256": "4765db3186bea5395459776ca949e73d282f4fd2a06ad26366aba360a50a3ea8",
+   "storedSha256": "4765db3186bea5395459776ca949e73d282f4fd2a06ad26366aba360a50a3ea8",
+   "edited": false
+  },
+  {
+   "id": "minister_徐階_2003961816",
+   "name": "徐階",
+   "label": "half-1",
+   "draftSha256": "9b604d0852ad33227db93d3e58cf402dbc236505a710ee9270039a0414d50d8a",
+   "storedSha256": "9b604d0852ad33227db93d3e58cf402dbc236505a710ee9270039a0414d50d8a",
+   "edited": false
+  },
+  {
+   "id": "minister_晏嬰_2004000155",
+   "name": "晏嬰",
+   "label": "half-1",
+   "draftSha256": "068f9dd841b3da65bed83e002bb0d0659cd70e0669e71ac7f98d728b1a662cb1",
+   "storedSha256": "068f9dd841b3da65bed83e002bb0d0659cd70e0669e71ac7f98d728b1a662cb1",
+   "edited": false
+  },
+  {
+   "id": "minister_索尼_2004181556",
+   "name": "索尼",
+   "label": "half-1",
+   "draftSha256": "17a1436eb2187cd048b4bfaaf3c985582d054a7ac36edfeb6c9fa86a6d30cc3f",
+   "storedSha256": "17a1436eb2187cd048b4bfaaf3c985582d054a7ac36edfeb6c9fa86a6d30cc3f",
+   "edited": false
+  },
+  {
+   "id": "minister_魯肅_2004431312",
+   "name": "魯肅",
+   "label": "half-1",
+   "draftSha256": "74b86175a15c3512504d4a52b9b43036281f1853e2e7f3b4ba733091aca0def9",
+   "storedSha256": "74b86175a15c3512504d4a52b9b43036281f1853e2e7f3b4ba733091aca0def9",
+   "edited": false
+  },
+  {
+   "id": "minister_宋璟_2003921230",
+   "name": "宋璟",
+   "label": "half-1",
+   "draftSha256": "79d039c4569a4ddef5826bc29d457aae1cf53b5cc7fa7917737464da2c353c77",
+   "storedSha256": "79d039c4569a4ddef5826bc29d457aae1cf53b5cc7fa7917737464da2c353c77",
+   "edited": false
+  },
+  {
+   "id": "minister_呂蒙正_1990378002",
+   "name": "呂蒙正",
+   "label": "half-1",
+   "draftSha256": "4b2db8732733369a8c9f3544820a7093c555203f4e6ae878c4b040524876eec9",
+   "storedSha256": "4b2db8732733369a8c9f3544820a7093c555203f4e6ae878c4b040524876eec9",
+   "edited": false
+  },
+  {
+   "id": "minister_徐溥_2003951599",
+   "name": "徐溥",
+   "label": "half-1",
+   "draftSha256": "685acc2a726c20f4aa8e812dc952777a02e958f195bdfa149aed6ddc1cf9cf5b",
+   "storedSha256": "685acc2a726c20f4aa8e812dc952777a02e958f195bdfa149aed6ddc1cf9cf5b",
+   "edited": false
+  },
+  {
+   "id": "minister_宋子文_1991841128",
+   "name": "宋子文",
+   "label": "half-1",
+   "draftSha256": "0e635c110ad71c36cb7137c1ff54f0300e682d8353d8b84d7161babb6681215a",
+   "storedSha256": "0e635c110ad71c36cb7137c1ff54f0300e682d8353d8b84d7161babb6681215a",
+   "edited": false
+  },
+  {
+   "id": "minister_劉穆之_1989864820",
+   "name": "劉穆之",
+   "label": "half-1",
+   "draftSha256": "4ac5e38a05b29afa3dab9bba6057169d123c33dd4951142f880076592ee0c0e1",
+   "storedSha256": "4ac5e38a05b29afa3dab9bba6057169d123c33dd4951142f880076592ee0c0e1",
+   "edited": false
+  },
+  {
+   "id": "minister_周昌_2003860862",
+   "name": "周昌",
+   "label": "half-1",
+   "draftSha256": "3133ab55e2887550303d9f84ab80e7458513b2a5cc87c92c6492e0564feec6e8",
+   "storedSha256": "3133ab55e2887550303d9f84ab80e7458513b2a5cc87c92c6492e0564feec6e8",
+   "edited": false
+  },
+  {
+   "id": "minister_李宗仁(名臣)_157633929",
+   "name": "李宗仁(名臣)",
+   "label": "half-1",
+   "draftSha256": "d77190e9f7280b86ff247d181a1be168631f4f7e9f11f7effe765a1f5fe1768f",
+   "storedSha256": "d77190e9f7280b86ff247d181a1be168631f4f7e9f11f7effe765a1f5fe1768f",
+   "edited": false
+  },
+  {
+   "id": "minister_脫脫_2004223034",
+   "name": "脫脫",
+   "label": "half-1",
+   "draftSha256": "441ccc6ead69ad00a57d365aaf0be17c207d2a6534207c8f7b155e15dbe24d34",
+   "storedSha256": "441ccc6ead69ad00a57d365aaf0be17c207d2a6534207c8f7b155e15dbe24d34",
+   "edited": false
+  },
+  {
+   "id": "minister_韓熙載_2006858761",
+   "name": "韓熙載",
+   "label": "half-1",
+   "draftSha256": "f875b15cc8d22c1021799ea18fc6c191e2fa3733047e307fcb9e7bb0369d1274",
+   "storedSha256": "f875b15cc8d22c1021799ea18fc6c191e2fa3733047e307fcb9e7bb0369d1274",
+   "edited": false
+  },
+  {
+   "id": "minister_殷浩_2004047724",
+   "name": "殷浩",
+   "label": "half-1",
+   "draftSha256": "ed05adc798841aeca6389bbc90172747438a63b22dfdd2ddd8b994530dbdcf53",
+   "storedSha256": "ed05adc798841aeca6389bbc90172747438a63b22dfdd2ddd8b994530dbdcf53",
+   "edited": false
+  },
+  {
+   "id": "minister_陳演_2004387291",
+   "name": "陳演",
+   "label": "half-1",
+   "draftSha256": "e2ecc6289bfee82dc1e5c9b5a63210b56e33e0667b9838ba7139134693ab91ce",
+   "storedSha256": "e2ecc6289bfee82dc1e5c9b5a63210b56e33e0667b9838ba7139134693ab91ce",
+   "edited": false
+  },
+  {
+   "id": "minister_董卓_2004236842",
+   "name": "董卓",
+   "label": "half-1",
+   "draftSha256": "521ab93e2ad422d31eed8c4ece521f12a9d184fb2f7eab8ee3588cb6e75a5069",
+   "storedSha256": "521ab93e2ad422d31eed8c4ece521f12a9d184fb2f7eab8ee3588cb6e75a5069",
+   "edited": false
+  },
+  {
+   "id": "general_史思明",
+   "name": "史思明",
+   "label": "half-1",
+   "draftSha256": "961ae99eb45b515d17119487867a95788e3a8a7d76229275ca2b52f84101f20c",
+   "storedSha256": "961ae99eb45b515d17119487867a95788e3a8a7d76229275ca2b52f84101f20c",
+   "edited": false
+  },
+  {
+   "id": "emperor_唐代宗",
+   "name": "唐代宗",
+   "label": "half-1",
+   "draftSha256": "b808c4d009a2ca1ff7f7898f8819dfb2562e3bade465566992443b0d27664026",
+   "storedSha256": "b808c4d009a2ca1ff7f7898f8819dfb2562e3bade465566992443b0d27664026",
+   "edited": false
+  },
+  {
+   "id": "general_段韶",
+   "name": "段韶",
+   "label": "half-1",
+   "draftSha256": "33109dba9e5bedfcf8946357dd5e4f68269a99d52ba36deb3235cfe60f77379a",
+   "storedSha256": "33109dba9e5bedfcf8946357dd5e4f68269a99d52ba36deb3235cfe60f77379a",
+   "edited": false
+  },
+  {
+   "id": "general_高長恭",
+   "name": "高長恭",
+   "label": "half-1",
+   "draftSha256": "6e83bf1e48223cf4581d3df8a5b87ed2c7c5179f9bef3b8b53077eab26bda3ea",
+   "storedSha256": "6e83bf1e48223cf4581d3df8a5b87ed2c7c5179f9bef3b8b53077eab26bda3ea",
+   "edited": true
+  },
+  {
+   "id": "general_李虎",
+   "name": "李虎",
+   "label": "half-1",
+   "draftSha256": "2afe3434c7ad7d14b71995a5009906771420e82ea35a3faf4b3c5000cc0c70e0",
+   "storedSha256": "2afe3434c7ad7d14b71995a5009906771420e82ea35a3faf4b3c5000cc0c70e0",
+   "edited": false
+  },
+  {
+   "id": "minister_孫運璿",
+   "name": "孫運璿",
+   "label": "half-1",
+   "draftSha256": "c145b95de9bc74c43a9de187c4c96f4d796ff3239f4053f10b6e2bf2856caba0",
+   "storedSha256": "c145b95de9bc74c43a9de187c4c96f4d796ff3239f4053f10b6e2bf2856caba0",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢昭帝",
+   "name": "漢昭帝",
+   "label": "half-1",
+   "draftSha256": "cdf66bc96720c7500790b057baf5ad2e1fa1640264b21bba959e78fbb0c33364",
+   "storedSha256": "cdf66bc96720c7500790b057baf5ad2e1fa1640264b21bba959e78fbb0c33364",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢章帝",
+   "name": "漢章帝",
+   "label": "half-1",
+   "draftSha256": "673d098f541fdc318b027e5b5ca70f1b70c48cf113218fabf61d60404bb32b50",
+   "storedSha256": "673d098f541fdc318b027e5b5ca70f1b70c48cf113218fabf61d60404bb32b50",
+   "edited": true
+  },
+  {
+   "id": "minister_曹爽",
+   "name": "曹爽",
+   "label": "half-1",
+   "draftSha256": "4d8e36b0c45ba65afbcc84765d7524f8fcb8527a3acd13397b27ccbf513b08d3",
+   "storedSha256": "4d8e36b0c45ba65afbcc84765d7524f8fcb8527a3acd13397b27ccbf513b08d3",
+   "edited": false
+  },
+  {
+   "id": "minister_賈充",
+   "name": "賈充",
+   "label": "half-1",
+   "draftSha256": "f4c71c15423ba5617c2b70458590dcd75d83235910ce1ca5b4ddcb789e08e64f",
+   "storedSha256": "f4c71c15423ba5617c2b70458590dcd75d83235910ce1ca5b4ddcb789e08e64f",
+   "edited": true
+  },
+  {
+   "id": "emperor_符堅",
+   "name": "符堅",
+   "label": "half-1",
+   "draftSha256": "55b730edf49c792d982c577e279140883a8afdb8215069db60ca9c4d18940766",
+   "storedSha256": "55b730edf49c792d982c577e279140883a8afdb8215069db60ca9c4d18940766",
+   "edited": false
+  },
+  {
+   "id": "general_慕容垂",
+   "name": "慕容垂",
+   "label": "half-1",
+   "draftSha256": "4e2604c67e70fccf008f2277f53286c132972a6b5f666f6be6bbc546ccbb2002",
+   "storedSha256": "4e2604c67e70fccf008f2277f53286c132972a6b5f666f6be6bbc546ccbb2002",
+   "edited": false
+  },
+  {
+   "id": "general_羅士信",
+   "name": "羅士信",
+   "label": "half-1",
+   "draftSha256": "c5fb0d198c833757334a56b00ea7d06dcb574483ed2c57e2ea84f015ab83ee2f",
+   "storedSha256": "c5fb0d198c833757334a56b00ea7d06dcb574483ed2c57e2ea84f015ab83ee2f",
+   "edited": false
+  },
+  {
+   "id": "general_尉遲恭",
+   "name": "尉遲恭",
+   "label": "half-1",
+   "draftSha256": "924bad999c3de3b3b7dd1ed769e43c17c17a9244bff073470907f6eacac74838",
+   "storedSha256": "924bad999c3de3b3b7dd1ed769e43c17c17a9244bff073470907f6eacac74838",
+   "edited": false
+  },
+  {
+   "id": "general_李密",
+   "name": "李密",
+   "label": "half-1",
+   "draftSha256": "68c7666f27282541061f13de98cfcbbf202070a8c46d47e3eff92d553fe5a128",
+   "storedSha256": "68c7666f27282541061f13de98cfcbbf202070a8c46d47e3eff92d553fe5a128",
+   "edited": false
+  },
+  {
+   "id": "emperor_蕭銑",
+   "name": "蕭銑",
+   "label": "half-1",
+   "draftSha256": "3e4ec948408ede76dbd152bce3edf367f30088034a9a8ca3d2118452030ff655",
+   "storedSha256": "3e4ec948408ede76dbd152bce3edf367f30088034a9a8ca3d2118452030ff655",
+   "edited": true
+  },
+  {
+   "id": "emperor_蕭道成",
+   "name": "蕭道成",
+   "label": "half-1",
+   "draftSha256": "d1ac08cca01eb10787df30678dbeffa206d11ebc0173b58c82ed8ab04b710f34",
+   "storedSha256": "d1ac08cca01eb10787df30678dbeffa206d11ebc0173b58c82ed8ab04b710f34",
+   "edited": false
+  },
+  {
+   "id": "minister_丁謂",
+   "name": "丁謂",
+   "label": "half-1",
+   "draftSha256": "8fd394117f610958909aee655a746117082bba068cd55e87cd878d34fc3a8849",
+   "storedSha256": "8fd394117f610958909aee655a746117082bba068cd55e87cd878d34fc3a8849",
+   "edited": false
+  },
+  {
+   "id": "emperor_陳蒨",
+   "name": "陳蒨",
+   "label": "half-1",
+   "draftSha256": "28b4e882494beb0cdd88715917c3648be78fe3008f2ce5e08a9adc81125c7bb1",
+   "storedSha256": "28b4e882494beb0cdd88715917c3648be78fe3008f2ce5e08a9adc81125c7bb1",
+   "edited": false
+  },
+  {
+   "id": "emperor_陳叔寶",
+   "name": "陳叔寶",
+   "label": "half-1",
+   "draftSha256": "5e9622829b7abecf84b3ab96ade994a29cca5eece71445d6319e458df8389d98",
+   "storedSha256": "5e9622829b7abecf84b3ab96ade994a29cca5eece71445d6319e458df8389d98",
+   "edited": false
+  },
+  {
+   "id": "general_韋叡",
+   "name": "韋叡",
+   "label": "half-1",
+   "draftSha256": "f9bfeaa812fd5c59bf3c6ded061cb6d65de466c6f954c9b6346d41644973935e",
+   "storedSha256": "f9bfeaa812fd5c59bf3c6ded061cb6d65de466c6f954c9b6346d41644973935e",
+   "edited": false
+  },
+  {
+   "id": "minister_高澄",
+   "name": "高澄",
+   "label": "half-1",
+   "draftSha256": "d68169eb9558395e463aefdcf15961d9ee342a6be8dacfd20ba23baf92c62f9d",
+   "storedSha256": "d68169eb9558395e463aefdcf15961d9ee342a6be8dacfd20ba23baf92c62f9d",
+   "edited": false
+  },
+  {
+   "id": "emperor_司馬炎",
+   "name": "司馬炎",
+   "label": "half-1",
+   "draftSha256": "171fb3a5474714c590898ef93ed32f4a89632e267a61dd6f8ee804ed348effaf",
+   "storedSha256": "171fb3a5474714c590898ef93ed32f4a89632e267a61dd6f8ee804ed348effaf",
+   "edited": false
+  },
+  {
+   "id": "emperor_宇文贇",
+   "name": "宇文贇",
+   "label": "half-1",
+   "draftSha256": "4e611612ddbd5a0dad344d72ee7a3a6c55a1a60a5baf1d37d4b4b38ea871a8cb",
+   "storedSha256": "4e611612ddbd5a0dad344d72ee7a3a6c55a1a60a5baf1d37d4b4b38ea871a8cb",
+   "edited": false
+  },
+  {
+   "id": "emperor_唐睿宗",
+   "name": "唐睿宗",
+   "label": "half-1",
+   "draftSha256": "594205dc44793e54d0339bc4c9af603abdf9916849d38fb3dc507ef06d74d1bc",
+   "storedSha256": "594205dc44793e54d0339bc4c9af603abdf9916849d38fb3dc507ef06d74d1bc",
+   "edited": false
+  },
+  {
+   "id": "emperor_耶律阿保機",
+   "name": "耶律阿保機",
+   "label": "half-1",
+   "draftSha256": "5bf1e23921529f642686ef82866ad2b93e9175f707e679be81e539405ebced23",
+   "storedSha256": "5bf1e23921529f642686ef82866ad2b93e9175f707e679be81e539405ebced23",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋英宗",
+   "name": "宋英宗",
+   "label": "half-1",
+   "draftSha256": "f7b45dff531fe1879e530e8ce963ccdd1ede8e82f9fcff99ade44b70c5e48f31",
+   "storedSha256": "f7b45dff531fe1879e530e8ce963ccdd1ede8e82f9fcff99ade44b70c5e48f31",
+   "edited": true
+  },
+  {
+   "id": "minister_高太后",
+   "name": "高太后",
+   "label": "half-1",
+   "draftSha256": "4bbcc6d93c09452cfd0c81c2314b2873b33765bad580096bf28a912b0a2f3086",
+   "storedSha256": "4bbcc6d93c09452cfd0c81c2314b2873b33765bad580096bf28a912b0a2f3086",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋光宗（趙惇)",
+   "name": "宋光宗（趙惇)",
+   "label": "half-1",
+   "draftSha256": "0726029dce8da3f59eb412bbf1d036c61c1058bfc2d234f044d217436dfe4fb3",
+   "storedSha256": "0726029dce8da3f59eb412bbf1d036c61c1058bfc2d234f044d217436dfe4fb3",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋理宗",
+   "name": "宋理宗",
+   "label": "half-1",
+   "draftSha256": "1a0412f51da5043a6dff4dcff0487c8d59479d4d3c5f29cae7f7251c1407666a",
+   "storedSha256": "1a0412f51da5043a6dff4dcff0487c8d59479d4d3c5f29cae7f7251c1407666a",
+   "edited": false
+  },
+  {
+   "id": "minister_文天祥",
+   "name": "文天祥",
+   "label": "half-1",
+   "draftSha256": "6b0d8027f460bea0db468145078c06ff121a0d9310a30c2a9e280626f80759da",
+   "storedSha256": "6b0d8027f460bea0db468145078c06ff121a0d9310a30c2a9e280626f80759da",
+   "edited": false
+  },
+  {
+   "id": "emperor_耶律文殊奴",
+   "name": "耶律文殊奴",
+   "label": "half-1",
+   "draftSha256": "ac293af8f9cd41ba3d1421bf901412f80d94962411d87abde75a76297a72cfc1",
+   "storedSha256": "ac293af8f9cd41ba3d1421bf901412f80d94962411d87abde75a76297a72cfc1",
+   "edited": false
+  },
+  {
+   "id": "emperor_遼道宗(耶律弘基）",
+   "name": "遼道宗(耶律弘基）",
+   "label": "half-1",
+   "draftSha256": "cf8de524cceb5365d3b574216abf7d6b7d50d145b5368a4774e47e1448dcb784",
+   "storedSha256": "cf8de524cceb5365d3b574216abf7d6b7d50d145b5368a4774e47e1448dcb784",
+   "edited": false
+  },
+  {
+   "id": "emperor_李德明",
+   "name": "李德明",
+   "label": "half-1",
+   "draftSha256": "9c1c156f7706c7cd8ae1c179ef2e2cef2862dedd5b2c81f8b99a504c97d01215",
+   "storedSha256": "9c1c156f7706c7cd8ae1c179ef2e2cef2862dedd5b2c81f8b99a504c97d01215",
+   "edited": false
+  },
+  {
+   "id": "emperor_李乾順",
+   "name": "李乾順",
+   "label": "half-1",
+   "draftSha256": "e2ce02da6442c8635aae0e57d720550d73e7482cab4003791a092a36fac4ce8b",
+   "storedSha256": "e2ce02da6442c8635aae0e57d720550d73e7482cab4003791a092a36fac4ce8b",
+   "edited": false
+  },
+  {
+   "id": "emperor_完顏雍",
+   "name": "完顏雍",
+   "label": "half-1",
+   "draftSha256": "550bd699b294885003a8c94fd64b130277f659f11abeb5db63a6bce3fb7e31e1",
+   "storedSha256": "550bd699b294885003a8c94fd64b130277f659f11abeb5db63a6bce3fb7e31e1",
+   "edited": false
+  },
+  {
+   "id": "emperor_完顏亶",
+   "name": "完顏亶",
+   "label": "half-1",
+   "draftSha256": "b28b55db62e7b5febf3b21d89b9bcf2873e82c2f5ba364fce2ccd1bf92bfe784",
+   "storedSha256": "b28b55db62e7b5febf3b21d89b9bcf2873e82c2f5ba364fce2ccd1bf92bfe784",
+   "edited": true
+  },
+  {
+   "id": "minister_高士廉",
+   "name": "高士廉",
+   "label": "half-1",
+   "draftSha256": "602f23318d70ee7e30f3402b5cbcfcc5fe662b0a3e104f26f07075298b0263f3",
+   "storedSha256": "602f23318d70ee7e30f3402b5cbcfcc5fe662b0a3e104f26f07075298b0263f3",
+   "edited": false
+  },
+  {
+   "id": "general_李道宗",
+   "name": "李道宗",
+   "label": "half-1",
+   "draftSha256": "3af35d4849665b0cce39510e4927575e79cdc3a7964030d2791ce24b8076c924",
+   "storedSha256": "3af35d4849665b0cce39510e4927575e79cdc3a7964030d2791ce24b8076c924",
+   "edited": false
+  },
+  {
+   "id": "general_孫可望",
+   "name": "孫可望",
+   "label": "half-1",
+   "draftSha256": "93076812a755057b6bdf12e62237ff2da4ae92268e65e198a86e104ae57b2bc5",
+   "storedSha256": "93076812a755057b6bdf12e62237ff2da4ae92268e65e198a86e104ae57b2bc5",
+   "edited": false
+  },
+  {
+   "id": "emperor_元成宗",
+   "name": "元成宗",
+   "label": "half-1",
+   "draftSha256": "c4b974c8d51da7fdf154212a75a7a687e2fe41eee0ba8cc8818cacde6e79e112",
+   "storedSha256": "c4b974c8d51da7fdf154212a75a7a687e2fe41eee0ba8cc8818cacde6e79e112",
+   "edited": false
+  },
+  {
+   "id": "minister_蘇轍",
+   "name": "蘇轍",
+   "label": "half-1",
+   "draftSha256": "3faaf65ef7000deabec99f58bcdf00cf947879087422104e70ca7271a12238d3",
+   "storedSha256": "3faaf65ef7000deabec99f58bcdf00cf947879087422104e70ca7271a12238d3",
+   "edited": false
+  },
+  {
+   "id": "minister_楊一清",
+   "name": "楊一清",
+   "label": "half-1",
+   "draftSha256": "db21dc79722d1a62b65f51e7022eb7d48d08831c765a57265d1b2ebd29c1601f",
+   "storedSha256": "db21dc79722d1a62b65f51e7022eb7d48d08831c765a57265d1b2ebd29c1601f",
+   "edited": false
+  },
+  {
+   "id": "minister_夏言",
+   "name": "夏言",
+   "label": "half-1",
+   "draftSha256": "7f6e0558566757badf0b998e8eb9ab0f4be17a590f17432c34607fa996d63c15",
+   "storedSha256": "7f6e0558566757badf0b998e8eb9ab0f4be17a590f17432c34607fa996d63c15",
+   "edited": false
+  },
+  {
+   "id": "minister_姚廣孝",
+   "name": "姚廣孝",
+   "label": "half-1",
+   "draftSha256": "c712f03255148e3b29d34a85e9430c1d2362ff329b6952d2bba9a0d89401b291",
+   "storedSha256": "c712f03255148e3b29d34a85e9430c1d2362ff329b6952d2bba9a0d89401b291",
+   "edited": false
+  },
+  {
+   "id": "minister_胡宗憲",
+   "name": "胡宗憲",
+   "label": "half-1",
+   "draftSha256": "93a1aed8b90d515455b48a24ce00cb95e8755fb826f7107b3fea364a8225f216",
+   "storedSha256": "93a1aed8b90d515455b48a24ce00cb95e8755fb826f7107b3fea364a8225f216",
+   "edited": false
+  },
+  {
+   "id": "general_李道玄",
+   "name": "李道玄",
+   "label": "half-1",
+   "draftSha256": "aa988ae6262b39ca1c3ac32feb9a914c5852f4ab907a07f353157757c93f236b",
+   "storedSha256": "aa988ae6262b39ca1c3ac32feb9a914c5852f4ab907a07f353157757c93f236b",
+   "edited": false
+  },
+  {
+   "id": "general_王玄策",
+   "name": "王玄策",
+   "label": "half-1",
+   "draftSha256": "901549b4e5a71e9bac1254d891242a98bf4b9b95110fef9805c44489e860d99f",
+   "storedSha256": "901549b4e5a71e9bac1254d891242a98bf4b9b95110fef9805c44489e860d99f",
+   "edited": false
+  },
+  {
+   "id": "general_徐晃",
+   "name": "徐晃",
+   "label": "half-1",
+   "draftSha256": "0ac50b3f3c3d47455fc3768ea77b7ded56908a8d231776dd82a9410342381fb6",
+   "storedSha256": "0ac50b3f3c3d47455fc3768ea77b7ded56908a8d231776dd82a9410342381fb6",
+   "edited": false
+  },
+  {
+   "id": "general_王耀武_908536922",
+   "name": "王耀武",
+   "label": "half-1",
+   "draftSha256": "005d7843c78b4302150f768636f8ed70c9d08d991d49b5836d9bfdc45aa05cd1",
+   "storedSha256": "005d7843c78b4302150f768636f8ed70c9d08d991d49b5836d9bfdc45aa05cd1",
+   "edited": false
+  },
+  {
+   "id": "general_陳誠_306681156",
+   "name": "陳誠",
+   "label": "half-1",
+   "draftSha256": "91586292d98df1db43383f03434566ccded3c9d93ca3c59ab9daff1e071528cf",
+   "storedSha256": "91586292d98df1db43383f03434566ccded3c9d93ca3c59ab9daff1e071528cf",
+   "edited": false
+  },
+  {
+   "id": "general_胡宗南_911522666",
+   "name": "胡宗南",
+   "label": "half-1",
+   "draftSha256": "5f0afdaaf581bbdc0edbd3b8c42ed13d077d223471ddd95937a858f7d9949863",
+   "storedSha256": "5f0afdaaf581bbdc0edbd3b8c42ed13d077d223471ddd95937a858f7d9949863",
+   "edited": false
+  },
+  {
+   "id": "general_傅作義_899539771",
+   "name": "傅作義",
+   "label": "half-1",
+   "draftSha256": "00ae53d107ca5d4aeaffd0c8f843b21d7b06532172880655080f80be686f86b4",
+   "storedSha256": "00ae53d107ca5d4aeaffd0c8f843b21d7b06532172880655080f80be686f86b4",
+   "edited": false
+  },
+  {
+   "id": "general_閻錫山_917095882",
+   "name": "閻錫山",
+   "label": "half-1",
+   "draftSha256": "9f48ad530f5e0a5467a16bd1bda431ba4c6b3ff5d6ff85d9190e292695f6a322",
+   "storedSha256": "9f48ad530f5e0a5467a16bd1bda431ba4c6b3ff5d6ff85d9190e292695f6a322",
+   "edited": false
+  },
+  {
+   "id": "general_吳佩孚_900436141",
+   "name": "吳佩孚",
+   "label": "half-1",
+   "draftSha256": "0440eb459fbba13d0d34bee15d35b5b92cb39da4251bb364c2b13249507e1e9a",
+   "storedSha256": "0440eb459fbba13d0d34bee15d35b5b92cb39da4251bb364c2b13249507e1e9a",
+   "edited": true
+  },
+  {
+   "id": "general_陳炯明_917001499",
+   "name": "陳炯明",
+   "label": "half-1",
+   "draftSha256": "2b3755e9d075f8ea895c3ea4404231329d4469ea1acc4ec772377cfa40da7985",
+   "storedSha256": "2b3755e9d075f8ea895c3ea4404231329d4469ea1acc4ec772377cfa40da7985",
+   "edited": false
+  },
+  {
+   "id": "general_龍且_306737886",
+   "name": "龍且",
+   "label": "half-1",
+   "draftSha256": "ef905722278549812a02a40f9c3258f97ddd633edcd8c62e8bef8181bb3a9ff0",
+   "storedSha256": "ef905722278549812a02a40f9c3258f97ddd633edcd8c62e8bef8181bb3a9ff0",
+   "edited": false
+  },
+  {
+   "id": "general_范增_306514098",
+   "name": "范增",
+   "label": "half-1",
+   "draftSha256": "88822f19ad956127579abba15c743b59bf47a9a852e3685ad212e607d9b3bf8e",
+   "storedSha256": "88822f19ad956127579abba15c743b59bf47a9a852e3685ad212e607d9b3bf8e",
+   "edited": false
+  },
+  {
+   "id": "general_漢惠帝_907201544",
+   "name": "漢惠帝",
+   "label": "half-1",
+   "draftSha256": "46d0b61b9afbb387695918cc7592982f1b12efc94cd579b2ef1689afa1859374",
+   "storedSha256": "46d0b61b9afbb387695918cc7592982f1b12efc94cd579b2ef1689afa1859374",
+   "edited": false
+  },
+  {
+   "id": "general_呂釋之_900974027",
+   "name": "呂釋之",
+   "label": "half-1",
+   "draftSha256": "05f347f086d6a30e3453c0fcd148213b158455644c9542ef772bfe85c2c2f825",
+   "storedSha256": "05f347f086d6a30e3453c0fcd148213b158455644c9542ef772bfe85c2c2f825",
+   "edited": true
+  },
+  {
+   "id": "general_灌嬰_306366235",
+   "name": "灌嬰",
+   "label": "half-1",
+   "draftSha256": "170abee63ea51d1bad372ac14bab89b29a3dda0c1fde356887c66d3b33e7fae8",
+   "storedSha256": "170abee63ea51d1bad372ac14bab89b29a3dda0c1fde356887c66d3b33e7fae8",
+   "edited": false
+  },
+  {
+   "id": "general_范蠡_306526261",
+   "name": "范蠡",
+   "label": "half-1",
+   "draftSha256": "90d881b5ed62501ec659508ab6d6ce3c3c405e61448c388183a88b8b289aa6ba",
+   "storedSha256": "90d881b5ed62501ec659508ab6d6ce3c3c405e61448c388183a88b8b289aa6ba",
+   "edited": false
+  },
+  {
+   "id": "emperor_越王勾踐_159901082",
+   "name": "越王勾踐",
+   "label": "half-1",
+   "draftSha256": "1712dabe91e15fa5d63fae2c6d75125a746a3560e7f4dfa0b933c9170c42f039",
+   "storedSha256": "1712dabe91e15fa5d63fae2c6d75125a746a3560e7f4dfa0b933c9170c42f039",
+   "edited": false
+  },
+  {
+   "id": "minister_孔子_2003913046",
+   "name": "孔子",
+   "label": "half-1",
+   "draftSha256": "c62c9da508ada9e55c9377bde3be19e871276c78a87c138904e0c180ea29ef74",
+   "storedSha256": "c62c9da508ada9e55c9377bde3be19e871276c78a87c138904e0c180ea29ef74",
+   "edited": false
+  },
+  {
+   "id": "minister_老子_2004204105",
+   "name": "老子",
+   "label": "half-1",
+   "draftSha256": "49c2af2a728381572e7c7877350a16fb80830b28811378db0a6c633f556dff20",
+   "storedSha256": "49c2af2a728381572e7c7877350a16fb80830b28811378db0a6c633f556dff20",
+   "edited": true
+  },
+  {
+   "id": "minister_韓非_2004408517",
+   "name": "韓非",
+   "label": "half-1",
+   "draftSha256": "33bc186040aa01e9b5dfbb96dbf69fa1755e451689ad6aef75aec68b55a4d2c1",
+   "storedSha256": "33bc186040aa01e9b5dfbb96dbf69fa1755e451689ad6aef75aec68b55a4d2c1",
+   "edited": false
+  },
+  {
+   "id": "emperor_齊威王_267765299",
+   "name": "齊威王",
+   "label": "half-1",
+   "draftSha256": "d23be2bab3f400cbe71625fa54f366cf038cab50adadaccbcf876b1486193995",
+   "storedSha256": "d23be2bab3f400cbe71625fa54f366cf038cab50adadaccbcf876b1486193995",
+   "edited": false
+  },
+  {
+   "id": "general_李廣_306295820",
+   "name": "李廣",
+   "label": "half-1",
+   "draftSha256": "1030b145c10d98a162f9dceda9169947f8099ff7779aba12ef642f2669b4e883",
+   "storedSha256": "1030b145c10d98a162f9dceda9169947f8099ff7779aba12ef642f2669b4e883",
+   "edited": false
+  },
+  {
+   "id": "minister_平原君_1992490613",
+   "name": "平原君",
+   "label": "half-1",
+   "draftSha256": "bcc78d1085988ff6c34a33f7ed99b3a2a565774d9f88e6c26a6bf86656de884f",
+   "storedSha256": "bcc78d1085988ff6c34a33f7ed99b3a2a565774d9f88e6c26a6bf86656de884f",
+   "edited": false
+  },
+  {
+   "id": "minister_春申君_1994650259",
+   "name": "春申君",
+   "label": "half-1",
+   "draftSha256": "8426bbb342354a93f8323ed45a49bfdbcf27ae07e2312ee5ba705168787c941d",
+   "storedSha256": "8426bbb342354a93f8323ed45a49bfdbcf27ae07e2312ee5ba705168787c941d",
+   "edited": false
+  },
+  {
+   "id": "general_蒙武_306531492",
+   "name": "蒙武",
+   "label": "half-1",
+   "draftSha256": "634ba8d1b0da608402a3d41c6d6f1d77b9c62b76f8b7f06b323c26e93c1fff40",
+   "storedSha256": "634ba8d1b0da608402a3d41c6d6f1d77b9c62b76f8b7f06b323c26e93c1fff40",
+   "edited": false
+  },
+  {
+   "id": "general_項梁_306684883",
+   "name": "項梁",
+   "label": "half-1",
+   "draftSha256": "1990653b58b6f437c46d03dfc6b015cef90a695e1309e4f5b2ce67e85ec6067b",
+   "storedSha256": "1990653b58b6f437c46d03dfc6b015cef90a695e1309e4f5b2ce67e85ec6067b",
+   "edited": false
+  },
+  {
+   "id": "minister_百里奚_1998900338",
+   "name": "百里奚",
+   "label": "half-1",
+   "draftSha256": "b12a199883d8003e07034de864d1c609dd6004f0a8beed0bcc7e848f8c102483",
+   "storedSha256": "b12a199883d8003e07034de864d1c609dd6004f0a8beed0bcc7e848f8c102483",
+   "edited": false
+  },
+  {
+   "id": "minister_墨子_2003891842",
+   "name": "墨子",
+   "label": "half-1",
+   "draftSha256": "4440e8a3dba07c4b0a774bb9e1f7559e39eb3452f2321bda829eb95082bdd04d",
+   "storedSha256": "4440e8a3dba07c4b0a774bb9e1f7559e39eb3452f2321bda829eb95082bdd04d",
+   "edited": false
+  },
+  {
+   "id": "minister_蘇秦_2004259737",
+   "name": "蘇秦",
+   "label": "half-1",
+   "draftSha256": "d6d1f7462a64e45b065165d38a6b1a061211b4f26a0b9ca781890f1d440a4e5e",
+   "storedSha256": "d6d1f7462a64e45b065165d38a6b1a061211b4f26a0b9ca781890f1d440a4e5e",
+   "edited": false
+  },
+  {
+   "id": "minister_姜子牙_1991430219",
+   "name": "姜子牙",
+   "label": "half-1",
+   "draftSha256": "a6505d866f37de58cf57dd6880c673f216195e46ad391636eefd1cb7bd8c60ec",
+   "storedSha256": "a6505d866f37de58cf57dd6880c673f216195e46ad391636eefd1cb7bd8c60ec",
+   "edited": false
+  },
+  {
+   "id": "minister_周公旦_1990006984",
+   "name": "周公旦",
+   "label": "half-1",
+   "draftSha256": "9e8cbf1c07f7dc3c4cd10f2efa135bce6f42246c722e4f8d7006975908acbda6",
+   "storedSha256": "9e8cbf1c07f7dc3c4cd10f2efa135bce6f42246c722e4f8d7006975908acbda6",
+   "edited": false
+  },
+  {
+   "id": "emperor_周武王_286049626",
+   "name": "周武王",
+   "label": "half-1",
+   "draftSha256": "4daa2a55978bb2fefb91e4c99822aa798f849c0e4e4b0d367c8d64db40e1d2c3",
+   "storedSha256": "4daa2a55978bb2fefb91e4c99822aa798f849c0e4e4b0d367c8d64db40e1d2c3",
+   "edited": false
+  },
+  {
+   "id": "emperor_周成王_286123716",
+   "name": "周成王",
+   "label": "half-1",
+   "draftSha256": "2c070c18cf89610ee981a5781f604f3c7374af6fe0649e9a5b3ab93b44467064",
+   "storedSha256": "2c070c18cf89610ee981a5781f604f3c7374af6fe0649e9a5b3ab93b44467064",
+   "edited": false
+  },
+  {
+   "id": "minister_伊尹_2003815753",
+   "name": "伊尹",
+   "label": "half-1",
+   "draftSha256": "1fede06694a24156c70cb61a86ae9ba8df3761e32c99a3a1cdec8ef44ec75270",
+   "storedSha256": "1fede06694a24156c70cb61a86ae9ba8df3761e32c99a3a1cdec8ef44ec75270",
+   "edited": false
+  },
+  {
+   "id": "emperor_太甲_1671756081",
+   "name": "太甲",
+   "label": "half-1",
+   "draftSha256": "f16d9ba1d0e2b02a06b01ccd1b4dcb79f7c2ec118be7be3b5c82c023421e395e",
+   "storedSha256": "f16d9ba1d0e2b02a06b01ccd1b4dcb79f7c2ec118be7be3b5c82c023421e395e",
+   "edited": false
+  },
+  {
+   "id": "minister_伯夷_2003816130",
+   "name": "伯夷",
+   "label": "half-1",
+   "draftSha256": "0b05aa8a3f304fcbdd26eb1eea1163b7ab323b4f9bd1b73286d851fff4fe8092",
+   "storedSha256": "0b05aa8a3f304fcbdd26eb1eea1163b7ab323b4f9bd1b73286d851fff4fe8092",
+   "edited": false
+  },
+  {
+   "id": "minister_酈食其_2005544997",
+   "name": "酈食其",
+   "label": "half-1",
+   "draftSha256": "02a11fc5c466426564d6a0e7710cf03e8305f8ea30b0cbc7f7e04b32d839879b",
+   "storedSha256": "02a11fc5c466426564d6a0e7710cf03e8305f8ea30b0cbc7f7e04b32d839879b",
+   "edited": false
+  },
+  {
+   "id": "minister_曹錕_2004019734",
+   "name": "曹錕",
+   "label": "half-1",
+   "draftSha256": "1afed7e894948dcb87db17a8db32fc623cdc74dc129487c9c9c8f6d3894efe5a",
+   "storedSha256": "1afed7e894948dcb87db17a8db32fc623cdc74dc129487c9c9c8f6d3894efe5a",
+   "edited": false
+  },
+  {
+   "id": "minister_晁錯_2004014056",
+   "name": "晁錯",
+   "label": "half-1",
+   "draftSha256": "c712b9e34a9e262d093131d08200eb438b9a6777078aa9d1b04e9ae5d7229d9c",
+   "storedSha256": "c712b9e34a9e262d093131d08200eb438b9a6777078aa9d1b04e9ae5d7229d9c",
+   "edited": false
+  },
+  {
+   "id": "minister_劉統勳_1989891153",
+   "name": "劉統勳",
+   "label": "half-1",
+   "draftSha256": "8f266281e6883152fae428a7bc325910e3bce592169b6e2ef48bb4500a87d005",
+   "storedSha256": "8f266281e6883152fae428a7bc325910e3bce592169b6e2ef48bb4500a87d005",
+   "edited": false
+  },
+  {
+   "id": "general_呂文德_900627195",
+   "name": "呂文德",
+   "label": "half-1",
+   "draftSha256": "5b250915c83070ae43972261a162c9fe076fe1752a10473edf4cffee033694e2",
+   "storedSha256": "5b250915c83070ae43972261a162c9fe076fe1752a10473edf4cffee033694e2",
+   "edited": false
+  },
+  {
+   "id": "minister_朱標_2004010978",
+   "name": "朱標",
+   "label": "half-1",
+   "draftSha256": "566eac47889bde073b0fba717a764e0bfb6df45350e16332768cbd2bbe43876a",
+   "storedSha256": "566eac47889bde073b0fba717a764e0bfb6df45350e16332768cbd2bbe43876a",
+   "edited": false
+  },
+  {
+   "id": "general_周勃_306142738",
+   "name": "周勃",
+   "label": "half-1",
+   "draftSha256": "d65697e392c0f28f5019d8ff1dd3278aa49e4206fe36e79e1b16a29740084138",
+   "storedSha256": "d65697e392c0f28f5019d8ff1dd3278aa49e4206fe36e79e1b16a29740084138",
+   "edited": false
+  },
+  {
+   "id": "general_司馬攸_900971309",
+   "name": "司馬攸",
+   "label": "half-1",
+   "draftSha256": "face7d0c8e23166df5d5d54f27df54919677e5301021be51eb704e4e998f64bb",
+   "storedSha256": "face7d0c8e23166df5d5d54f27df54919677e5301021be51eb704e4e998f64bb",
+   "edited": false
+  },
+  {
+   "id": "general_李嗣源_905192708",
+   "name": "李嗣源",
+   "label": "half-1",
+   "draftSha256": "b6e9185cdd3162eba2705defeddb521cf3a07c70905183bca9ec752211735b23",
+   "storedSha256": "b6e9185cdd3162eba2705defeddb521cf3a07c70905183bca9ec752211735b23",
+   "edited": false
+  },
+  {
+   "id": "general_郭榮_306628888",
+   "name": "郭榮",
+   "label": "half-1",
+   "draftSha256": "1cf5bcb291cbf9a9a3737fc3ba2391a561b5e29fd1e237e6d492aea2733d5ce9",
+   "storedSha256": "1cf5bcb291cbf9a9a3737fc3ba2391a561b5e29fd1e237e6d492aea2733d5ce9",
+   "edited": false
+  },
+  {
+   "id": "general_李煜_306300549",
+   "name": "李煜",
+   "label": "half-1",
+   "draftSha256": "11d6061a2f209a0c941eda7d95171752d84583f56dee6f9cacd5103f55bcc766",
+   "storedSha256": "11d6061a2f209a0c941eda7d95171752d84583f56dee6f9cacd5103f55bcc766",
+   "edited": true
+  },
+  {
+   "id": "general_李存勗_905228918",
+   "name": "李存勗",
+   "label": "half-1",
+   "draftSha256": "fe1dd15aa4b1dfde857670ae28ad123707cdf5b7049368c9c7f637d53499c4e7",
+   "storedSha256": "fe1dd15aa4b1dfde857670ae28ad123707cdf5b7049368c9c7f637d53499c4e7",
+   "edited": false
+  },
+  {
+   "id": "minister_宰嚭_2003914711",
+   "name": "宰嚭",
+   "label": "half-1",
+   "draftSha256": "31a17f56d82a5497ac42fb21c5df39d3cf82d9bc00ce4ff11a10da785e5e1791",
+   "storedSha256": "31a17f56d82a5497ac42fb21c5df39d3cf82d9bc00ce4ff11a10da785e5e1791",
+   "edited": false
+  },
+  {
+   "id": "minister_靳尚_2004390369",
+   "name": "靳尚",
+   "label": "half-1",
+   "draftSha256": "10dcb738142f0d7ca223af4ebdd8b6629a8e4b081fda86517babf7e8e956789f",
+   "storedSha256": "10dcb738142f0d7ca223af4ebdd8b6629a8e4b081fda86517babf7e8e956789f",
+   "edited": false
+  },
+  {
+   "id": "minister_奉陽君_1991750829",
+   "name": "奉陽君",
+   "label": "half-1",
+   "draftSha256": "024f064093a7f099644c8f6dc9a49e1898420a8406d8a876a4c47c103d5072fc",
+   "storedSha256": "024f064093a7f099644c8f6dc9a49e1898420a8406d8a876a4c47c103d5072fc",
+   "edited": false
+  },
+  {
+   "id": "general_龐煖_306747005",
+   "name": "龐煖",
+   "label": "half-1",
+   "draftSha256": "f61dc7011a27d3d8b3964ba4dcaa254ab00bae9c0388a7f853afd2b7f7650215",
+   "storedSha256": "f61dc7011a27d3d8b3964ba4dcaa254ab00bae9c0388a7f853afd2b7f7650215",
+   "edited": false
+  },
+  {
+   "id": "minister_魏齊_2004438197",
+   "name": "魏齊",
+   "label": "half-1",
+   "draftSha256": "d80cb069a2233e6151a4413c1c84d0fb6b89e62dbceb9c868e16397d4b2e2acd",
+   "storedSha256": "d80cb069a2233e6151a4413c1c84d0fb6b89e62dbceb9c868e16397d4b2e2acd",
+   "edited": false
+  },
+  {
+   "id": "minister_蒙毅_2004244774",
+   "name": "蒙毅",
+   "label": "half-1",
+   "draftSha256": "00be65d5332581782d2bd201c2f7072a4888d30581a2eaca1604ff0e7032709c",
+   "storedSha256": "00be65d5332581782d2bd201c2f7072a4888d30581a2eaca1604ff0e7032709c",
+   "edited": true
+  },
+  {
+   "id": "general_任囂_306100702",
+   "name": "任囂",
+   "label": "half-1",
+   "draftSha256": "fef5e439dc9d3a983f2b37910770a30ec9a35409452600dcb4c749f45e90a28d",
+   "storedSha256": "fef5e439dc9d3a983f2b37910770a30ec9a35409452600dcb4c749f45e90a28d",
+   "edited": false
+  },
+  {
+   "id": "minister_王綰_2004114015",
+   "name": "王綰",
+   "label": "half-1",
+   "draftSha256": "90201280d84dac125c087113ee8517ef3be267568ab03687600f40edb099736a",
+   "storedSha256": "90201280d84dac125c087113ee8517ef3be267568ab03687600f40edb099736a",
+   "edited": false
+  },
+  {
+   "id": "minister_鄭國_2004339288",
+   "name": "鄭國",
+   "label": "half-1",
+   "draftSha256": "bc79226bba1ae6db85eb0a9707c0ec44a1aa1134a2b7be227a87157c8d2b972b",
+   "storedSha256": "bc79226bba1ae6db85eb0a9707c0ec44a1aa1134a2b7be227a87157c8d2b972b",
+   "edited": false
+  },
+  {
+   "id": "minister_劉濞_2003848527",
+   "name": "劉濞",
+   "label": "half-1",
+   "draftSha256": "c83bf1d997e2a1c7aac09b6f0ddac209c7b306b5e62f796fec7afb3f017b7797",
+   "storedSha256": "c83bf1d997e2a1c7aac09b6f0ddac209c7b306b5e62f796fec7afb3f017b7797",
+   "edited": false
+  },
+  {
+   "id": "minister_東方朔_1994851346",
+   "name": "東方朔",
+   "label": "half-1",
+   "draftSha256": "573fb5baa2bc8dce332df5e1a227fb612558b1d3b8fe95e66e9e5f7edfb1feba",
+   "storedSha256": "573fb5baa2bc8dce332df5e1a227fb612558b1d3b8fe95e66e9e5f7edfb1feba",
+   "edited": false
+  },
+  {
+   "id": "minister_張釋之_1993168955",
+   "name": "張釋之",
+   "label": "half-1",
+   "draftSha256": "142f067d582479be0a896be5175de5d8a6630e1773a360cced9d5f073974b026",
+   "storedSha256": "142f067d582479be0a896be5175de5d8a6630e1773a360cced9d5f073974b026",
+   "edited": false
+  },
+  {
+   "id": "minister_公孫弘_1989350367",
+   "name": "公孫弘",
+   "label": "half-1",
+   "draftSha256": "3a91d1fc024e26f0219d6546cd8158b9c5f4645b52a161778950ba644f6eef56",
+   "storedSha256": "3a91d1fc024e26f0219d6546cd8158b9c5f4645b52a161778950ba644f6eef56",
+   "edited": false
+  },
+  {
+   "id": "general_鄧禹_306634793",
+   "name": "鄧禹",
+   "label": "half-1",
+   "draftSha256": "8ba34ad211848e256daf4cf5aa652146c4e88cc7b190d5c965fa7dcc125e6246",
+   "storedSha256": "8ba34ad211848e256daf4cf5aa652146c4e88cc7b190d5c965fa7dcc125e6246",
+   "edited": false
+  },
+  {
+   "id": "general_何進_306118196",
+   "name": "何進",
+   "label": "half-1",
+   "draftSha256": "9c84a91c8e6ae8c654452306a341e6fcfd5cdc97e783a0b2e59f6eddde48fab0",
+   "storedSha256": "9c84a91c8e6ae8c654452306a341e6fcfd5cdc97e783a0b2e59f6eddde48fab0",
+   "edited": false
+  },
+  {
+   "id": "general_盧植_306422205",
+   "name": "盧植",
+   "label": "half-1",
+   "draftSha256": "3b6adc81f13c4ab278e21d57cf52b4f56d4a64662e839d90316ae8ea19808c60",
+   "storedSha256": "3b6adc81f13c4ab278e21d57cf52b4f56d4a64662e839d90316ae8ea19808c60",
+   "edited": false
+  },
+  {
+   "id": "general_竇憲_306451074",
+   "name": "竇憲",
+   "label": "half-1",
+   "draftSha256": "ad697bba1d009b0d3d482195f80b0d5a1eb15bb487145a74ea4876bc82e4ea23",
+   "storedSha256": "ad697bba1d009b0d3d482195f80b0d5a1eb15bb487145a74ea4876bc82e4ea23",
+   "edited": false
+  },
+  {
+   "id": "minister_李膺_2004017926",
+   "name": "李膺",
+   "label": "half-1",
+   "draftSha256": "09ef080fbe912771ccd356aae5033f6fa013cc0bf7aec3167f66e2b20471bdc4",
+   "storedSha256": "09ef080fbe912771ccd356aae5033f6fa013cc0bf7aec3167f66e2b20471bdc4",
+   "edited": false
+  },
+  {
+   "id": "minister_王允_2004102640",
+   "name": "王允",
+   "label": "half-1",
+   "draftSha256": "7a42995ddfd117745b1b20bda986d62ae25edffddd62e4487cd0418164ccf84f",
+   "storedSha256": "7a42995ddfd117745b1b20bda986d62ae25edffddd62e4487cd0418164ccf84f",
+   "edited": false
+  },
+  {
+   "id": "general_祖大壽_909649077",
+   "name": "祖大壽",
+   "label": "half-1",
+   "draftSha256": "338218e02737a8af307982f9c0d5da3910863394626ac6dc217490ae7559894e",
+   "storedSha256": "338218e02737a8af307982f9c0d5da3910863394626ac6dc217490ae7559894e",
+   "edited": false
+  },
+  {
+   "id": "general_郭淮_306629976",
+   "name": "郭淮",
+   "label": "half-1",
+   "draftSha256": "52e6c90d4cdae7f44a44e50309db0b3a8dd7e98a2f739b0e9f5dfe7b25e903a6",
+   "storedSha256": "52e6c90d4cdae7f44a44e50309db0b3a8dd7e98a2f739b0e9f5dfe7b25e903a6",
+   "edited": false
+  },
+  {
+   "id": "minister_楊駿_2004039887",
+   "name": "楊駿",
+   "label": "half-1",
+   "draftSha256": "a333ab6cfa1a4564d5bd47264ef9c0a34efe684ec62ac053929a602c09ff08b1",
+   "storedSha256": "a333ab6cfa1a4564d5bd47264ef9c0a34efe684ec62ac053929a602c09ff08b1",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬瑋_1990476413",
+   "name": "司馬瑋",
+   "label": "half-1",
+   "draftSha256": "3a39b68ee2c60985f1cbca04d65ad3e8faec4ff78d78da2136507e5f3e74d229",
+   "storedSha256": "3a39b68ee2c60985f1cbca04d65ad3e8faec4ff78d78da2136507e5f3e74d229",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬倫_1990467165",
+   "name": "司馬倫",
+   "label": "half-1",
+   "draftSha256": "1d03a95331cbf154bdcf8d0b610b0406acf173d30037b5bcd59bcc7e9ab7263c",
+   "storedSha256": "1d03a95331cbf154bdcf8d0b610b0406acf173d30037b5bcd59bcc7e9ab7263c",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬顒_1990485636",
+   "name": "司馬顒",
+   "label": "half-1",
+   "draftSha256": "7233b403d303054361f18df6c43b338728a7c9f85f513ff54a2708bd8e2f32b0",
+   "storedSha256": "7233b403d303054361f18df6c43b338728a7c9f85f513ff54a2708bd8e2f32b0",
+   "edited": false
+  },
+  {
+   "id": "emperor_劉淵_1671810541",
+   "name": "劉淵",
+   "label": "half-1",
+   "draftSha256": "253bafeb4d6214e3897afa073908b5d5b2a9551fab9f582b68dcfe95bef38c20",
+   "storedSha256": "253bafeb4d6214e3897afa073908b5d5b2a9551fab9f582b68dcfe95bef38c20",
+   "edited": false
+  },
+  {
+   "id": "minister_張賓_2003956504",
+   "name": "張賓",
+   "label": "half-1",
+   "draftSha256": "5261a221c501029c0d35d7a3f43bf4820cb003ca84a4b632be54e2923b249b8f",
+   "storedSha256": "5261a221c501029c0d35d7a3f43bf4820cb003ca84a4b632be54e2923b249b8f",
+   "edited": false
+  },
+  {
+   "id": "minister_張軌_2003957009",
+   "name": "張軌",
+   "label": "half-1",
+   "draftSha256": "3d524ea0323a843d4547527959e904fd3bc60b2bde6ef3cbb12086eb6708c8a1",
+   "storedSha256": "3d524ea0323a843d4547527959e904fd3bc60b2bde6ef3cbb12086eb6708c8a1",
+   "edited": false
+  },
+  {
+   "id": "general_祖逖_306451511",
+   "name": "祖逖",
+   "label": "half-1",
+   "draftSha256": "3dea967016e4df98523b06fb1ad46b2dc2f57332ae433eca07b28ef3d3f5047b",
+   "storedSha256": "3dea967016e4df98523b06fb1ad46b2dc2f57332ae433eca07b28ef3d3f5047b",
+   "edited": false
+  },
+  {
+   "id": "general_王濬_306397304",
+   "name": "王濬",
+   "label": "half-1",
+   "draftSha256": "93e3193cb3330d072d42d169c97f878b0b196cfae1fbcb37374467410fca5c30",
+   "storedSha256": "93e3193cb3330d072d42d169c97f878b0b196cfae1fbcb37374467410fca5c30",
+   "edited": false
+  },
+  {
+   "id": "general_元天穆_899798761",
+   "name": "元天穆",
+   "label": "half-1",
+   "draftSha256": "a86491102c171f417453c9f480a681029c6a0370fc70fdfe9f6c30a5c146121d",
+   "storedSha256": "a86491102c171f417453c9f480a681029c6a0370fc70fdfe9f6c30a5c146121d",
+   "edited": false
+  },
+  {
+   "id": "minister_周顗_2003873737",
+   "name": "周顗",
+   "label": "half-1",
+   "draftSha256": "9cd8a945701f47b73a4d74db202f3e87375559072c04eadb25e884f66c7434e4",
+   "storedSha256": "9cd8a945701f47b73a4d74db202f3e87375559072c04eadb25e884f66c7434e4",
+   "edited": false
+  },
+  {
+   "id": "emperor_劉義隆_286340193",
+   "name": "劉義隆",
+   "label": "half-1",
+   "draftSha256": "141f61db44fe566b9f190d247139b35d46083a2474b2d97ccbdcd9da5ef82ceb",
+   "storedSha256": "141f61db44fe566b9f190d247139b35d46083a2474b2d97ccbdcd9da5ef82ceb",
+   "edited": false
+  },
+  {
+   "id": "general_賀拔岳_914502984",
+   "name": "賀拔岳",
+   "label": "half-1",
+   "draftSha256": "6c2b3ef07d994c60c018d432f1b18be4c62a27dd5873f647b50e54d9fc0bfc85",
+   "storedSha256": "6c2b3ef07d994c60c018d432f1b18be4c62a27dd5873f647b50e54d9fc0bfc85",
+   "edited": false
+  },
+  {
+   "id": "minister_張春橋_1992829729",
+   "name": "張春橋",
+   "label": "half-1",
+   "draftSha256": "192d3deb1861cafcd2f33d00d772c5313a850df4187c435725a62b7bcf185554",
+   "storedSha256": "192d3deb1861cafcd2f33d00d772c5313a850df4187c435725a62b7bcf185554",
+   "edited": false
+  },
+  {
+   "id": "minister_王洪文_1997887182",
+   "name": "王洪文",
+   "label": "half-1",
+   "draftSha256": "ff0bc77e136391e0d1315e918db4be3087d876f14b67a6d2f015955a0f6f0d48",
+   "storedSha256": "ff0bc77e136391e0d1315e918db4be3087d876f14b67a6d2f015955a0f6f0d48",
+   "edited": false
+  },
+  {
+   "id": "minister_江澤民_1996144114",
+   "name": "江澤民",
+   "label": "half-1",
+   "draftSha256": "8adea6acfa5af6cf90c8bc90e34836a239bcfdb04bfc47481c52639cd5879bdc",
+   "storedSha256": "8adea6acfa5af6cf90c8bc90e34836a239bcfdb04bfc47481c52639cd5879bdc",
+   "edited": false
+  },
+  {
+   "id": "minister_薄熙來_2002338295",
+   "name": "薄熙來",
+   "label": "half-1",
+   "draftSha256": "31c317710d86d4a1a70b926cff7c379092516226151f9e7373d1b033b58887cb",
+   "storedSha256": "31c317710d86d4a1a70b926cff7c379092516226151f9e7373d1b033b58887cb",
+   "edited": false
+  },
+  {
+   "id": "minister_盧杞_2004134961",
+   "name": "盧杞",
+   "label": "half-1",
+   "draftSha256": "c327c19c2435a7abaef62f906df06c7f3686ae03a7598400973a69c47abeaee5",
+   "storedSha256": "c327c19c2435a7abaef62f906df06c7f3686ae03a7598400973a69c47abeaee5",
+   "edited": false
+  },
+  {
+   "id": "minister_來俊臣_1988799941",
+   "name": "來俊臣",
+   "label": "half-1",
+   "draftSha256": "0c16dea86962d73d1abffeba207a2f67ac6f7e73331767b64b7c2f7d281403c9",
+   "storedSha256": "0c16dea86962d73d1abffeba207a2f67ac6f7e73331767b64b7c2f7d281403c9",
+   "edited": false
+  },
+  {
+   "id": "general_朮赤_306306733",
+   "name": "朮赤",
+   "label": "half-1",
+   "draftSha256": "562706e485e418a1bbf1ffa920640833a7901c0863d4a05fa93614fc7fa9e8eb",
+   "storedSha256": "562706e485e418a1bbf1ffa920640833a7901c0863d4a05fa93614fc7fa9e8eb",
+   "edited": false
+  },
+  {
+   "id": "general_察合台_902358320",
+   "name": "察合台",
+   "label": "half-1",
+   "draftSha256": "ac57890f58cedef5c4b4141767c00eeae34a25ffcfb95391caf81930d985e376",
+   "storedSha256": "ac57890f58cedef5c4b4141767c00eeae34a25ffcfb95391caf81930d985e376",
+   "edited": false
+  },
+  {
+   "id": "general_王汗_306396387",
+   "name": "王汗",
+   "label": "half-1",
+   "draftSha256": "200368ea8ff1891da91f5923387d71c2b50a37dfc1f47753ce398f39db86b5a6",
+   "storedSha256": "200368ea8ff1891da91f5923387d71c2b50a37dfc1f47753ce398f39db86b5a6",
+   "edited": false
+  },
+  {
+   "id": "minister_失吉忽圖忽_2008197294",
+   "name": "失吉忽圖忽",
+   "label": "half-1",
+   "draftSha256": "76d08cfbdd7b2ee32f957dec3f09a6a11391283a9db3c45cb895287b729402e1",
+   "storedSha256": "76d08cfbdd7b2ee32f957dec3f09a6a11391283a9db3c45cb895287b729402e1",
+   "edited": false
+  },
+  {
+   "id": "general_旭烈兀_905059406",
+   "name": "旭烈兀",
+   "label": "half-1",
+   "draftSha256": "682593c9b603eb0ec0541a80f7c17e08d59cf19e458e0b340aeb07a3ffcf9c97",
+   "storedSha256": "682593c9b603eb0ec0541a80f7c17e08d59cf19e458e0b340aeb07a3ffcf9c97",
+   "edited": false
+  },
+  {
+   "id": "emperor_李安全_281534938",
+   "name": "李安全",
+   "label": "half-1",
+   "draftSha256": "98b2731e92bf6a91bf56e36c5691597156345dc0fca9da36822a89fc549703ea",
+   "storedSha256": "98b2731e92bf6a91bf56e36c5691597156345dc0fca9da36822a89fc549703ea",
+   "edited": false
+  },
+  {
+   "id": "emperor_李德旺_281496502",
+   "name": "李德旺",
+   "label": "half-1",
+   "draftSha256": "0c93407cad5a37e3e0a959dc3371074a0ea24ba16ccfc0c54dcc8ed981b32451",
+   "storedSha256": "0c93407cad5a37e3e0a959dc3371074a0ea24ba16ccfc0c54dcc8ed981b32451",
+   "edited": false
+  },
+  {
+   "id": "general_完顏承裕_2077187920",
+   "name": "完顏承裕",
+   "label": "half-1",
+   "draftSha256": "f8def3f4ec11d4a0f08783b191df79934ecedc22cabaca8ec313ea5747d0c293",
+   "storedSha256": "f8def3f4ec11d4a0f08783b191df79934ecedc22cabaca8ec313ea5747d0c293",
+   "edited": false
+  },
+  {
+   "id": "emperor_貴由_1671347068",
+   "name": "貴由",
+   "label": "half-1",
+   "draftSha256": "48f852ff5404f91c1a5176c014b9793949156c03108cf39985167da198b81160",
+   "storedSha256": "48f852ff5404f91c1a5176c014b9793949156c03108cf39985167da198b81160",
+   "edited": false
+  },
+  {
+   "id": "general_兀良哈台_2133746318",
+   "name": "兀良哈台",
+   "label": "half-1",
+   "draftSha256": "408ab2eb700be661bb5f3a9b9ab4db712aad6b7adf3af0b9dc6949306ac9d926",
+   "storedSha256": "408ab2eb700be661bb5f3a9b9ab4db712aad6b7adf3af0b9dc6949306ac9d926",
+   "edited": false
+  },
+  {
+   "id": "minister_劉秉忠_1989865446",
+   "name": "劉秉忠",
+   "label": "half-1",
+   "draftSha256": "34fc191f99cf6b1e60e83f1a186710723374cfc9d7f8f35e5259c1333ac5e7da",
+   "storedSha256": "34fc191f99cf6b1e60e83f1a186710723374cfc9d7f8f35e5259c1333ac5e7da",
+   "edited": false
+  },
+  {
+   "id": "general_張弘範_903277002",
+   "name": "張弘範",
+   "label": "half-1",
+   "draftSha256": "6a942de4764b725d74c5d362eb80f24188745a8852002414ab4cff11219f8de7",
+   "storedSha256": "6a942de4764b725d74c5d362eb80f24188745a8852002414ab4cff11219f8de7",
+   "edited": false
+  },
+  {
+   "id": "minister_趙普_2004314831",
+   "name": "趙普",
+   "label": "half-1",
+   "draftSha256": "fd2749325355b46522658c9d4df1314444ba18f8b3d52ec4fff8bfd01c5c1ec5",
+   "storedSha256": "fd2749325355b46522658c9d4df1314444ba18f8b3d52ec4fff8bfd01c5c1ec5",
+   "edited": false
+  },
+  {
+   "id": "minister_王繼恩_1998023326",
+   "name": "王繼恩",
+   "label": "half-1",
+   "draftSha256": "80bc916b21e1a1de0b409a7422214509fc420f1612d53ace8866869c14d2ebf2",
+   "storedSha256": "80bc916b21e1a1de0b409a7422214509fc420f1612d53ace8866869c14d2ebf2",
+   "edited": false
+  },
+  {
+   "id": "minister_王旦_2004107925",
+   "name": "王旦",
+   "label": "half-1",
+   "draftSha256": "c579975dd349051778869b6829af3de9019024c61af4fc549bd758807758cce5",
+   "storedSha256": "c579975dd349051778869b6829af3de9019024c61af4fc549bd758807758cce5",
+   "edited": false
+  },
+  {
+   "id": "minister_鄭俠_2004337453",
+   "name": "鄭俠",
+   "label": "half-1",
+   "draftSha256": "055c87aaf3431c85c7e7fb84e447a419f1851f8155ec313640347ac6df682d8a",
+   "storedSha256": "055c87aaf3431c85c7e7fb84e447a419f1851f8155ec313640347ac6df682d8a",
+   "edited": false
+  },
+  {
+   "id": "minister_李綱_2004016893",
+   "name": "李綱",
+   "label": "half-1",
+   "draftSha256": "e0df3689e9917eff734cb15e88de19e25287ae6df162f494b2bec8a8bcfab5a0",
+   "storedSha256": "e0df3689e9917eff734cb15e88de19e25287ae6df162f494b2bec8a8bcfab5a0",
+   "edited": false
+  },
+  {
+   "id": "general_趙弘殷_914685729",
+   "name": "趙弘殷",
+   "label": "half-1",
+   "draftSha256": "949e4175d9651abdb237f5275b1406511ff84d356a9ca5ebe4760327cbe22202",
+   "storedSha256": "949e4175d9651abdb237f5275b1406511ff84d356a9ca5ebe4760327cbe22202",
+   "edited": false
+  },
+  {
+   "id": "general_張俊_306227692",
+   "name": "張俊",
+   "label": "half-1",
+   "draftSha256": "97c4532590c5c24451d81ca678d0346dcdcc4c66d967eb09655ffd3e12582055",
+   "storedSha256": "97c4532590c5c24451d81ca678d0346dcdcc4c66d967eb09655ffd3e12582055",
+   "edited": false
+  },
+  {
+   "id": "general_邵宏淵_915423204",
+   "name": "邵宏淵",
+   "label": "half-1",
+   "draftSha256": "f3a9dd848afa6ff3879c65bc28f75c2a29264320c1ef3b1dbd7e09efb5530b58",
+   "storedSha256": "f3a9dd848afa6ff3879c65bc28f75c2a29264320c1ef3b1dbd7e09efb5530b58",
+   "edited": false
+  },
+  {
+   "id": "general_吳玠_306149508",
+   "name": "吳玠",
+   "label": "half-1",
+   "draftSha256": "b1e35cfdafbd84598607e78a2d1cf556269c98927a500b0fa6df3fb55eec16a7",
+   "storedSha256": "b1e35cfdafbd84598607e78a2d1cf556269c98927a500b0fa6df3fb55eec16a7",
+   "edited": false
+  },
+  {
+   "id": "general_吳璘_306149756",
+   "name": "吳璘",
+   "label": "half-1",
+   "draftSha256": "06b69eff76fc5857bbfd9fd20c275d9620e318be7aef3500a6cbff6899a6a56b",
+   "storedSha256": "06b69eff76fc5857bbfd9fd20c275d9620e318be7aef3500a6cbff6899a6a56b",
+   "edited": false
+  },
+  {
+   "id": "general_阿朮_306670470",
+   "name": "阿朮",
+   "label": "half-1",
+   "draftSha256": "7fa9f6dbffa7c1e7cc78ae2b5afbe6a233a635eb66131878178eee2759d85a02",
+   "storedSha256": "7fa9f6dbffa7c1e7cc78ae2b5afbe6a233a635eb66131878178eee2759d85a02",
+   "edited": false
+  },
+  {
+   "id": "minister_史天澤_1989957491",
+   "name": "史天澤",
+   "label": "half-1",
+   "draftSha256": "b03d23b948a96611b43f689f1920b8023fd086bd0c742fd61b938eafc74ec88c",
+   "storedSha256": "b03d23b948a96611b43f689f1920b8023fd086bd0c742fd61b938eafc74ec88c",
+   "edited": false
+  },
+  {
+   "id": "general_徐輝祖_903744914",
+   "name": "徐輝祖",
+   "label": "half-1",
+   "draftSha256": "5e77a429c8df73f6ad1bdcebfa000a523905ec7387733f926305211dce054c80",
+   "storedSha256": "5e77a429c8df73f6ad1bdcebfa000a523905ec7387733f926305211dce054c80",
+   "edited": false
+  },
+  {
+   "id": "general_湯和_306349748",
+   "name": "湯和",
+   "label": "half-1",
+   "draftSha256": "a1f1864c816810bf66028aae061ff4fb014af1a1bb082ecaa27cbcc7e37597eb",
+   "storedSha256": "a1f1864c816810bf66028aae061ff4fb014af1a1bb082ecaa27cbcc7e37597eb",
+   "edited": false
+  },
+  {
+   "id": "minister_李善長_1994700967",
+   "name": "李善長",
+   "label": "half-1",
+   "draftSha256": "bc359e44d704ac43dd4fbebcb9a77df44103430fd96edb7dfd1e9fb7cac85be5",
+   "storedSha256": "bc359e44d704ac43dd4fbebcb9a77df44103430fd96edb7dfd1e9fb7cac85be5",
+   "edited": true
+  },
+  {
+   "id": "general_唐勝宗_900675987",
+   "name": "唐勝宗",
+   "label": "half-1",
+   "draftSha256": "c6f5e0ec1e339f6eba19c4f6c6c828a7eb384c3210e8c18ac33e655ab451237f",
+   "storedSha256": "c6f5e0ec1e339f6eba19c4f6c6c828a7eb384c3210e8c18ac33e655ab451237f",
+   "edited": true
+  },
+  {
+   "id": "general_耿炳文_911539164",
+   "name": "耿炳文",
+   "label": "half-1",
+   "draftSha256": "9b0dbcc0c260c28ec579bd59c5f372263d10cc8b9fd3e8557cf4637352b72cf4",
+   "storedSha256": "9b0dbcc0c260c28ec579bd59c5f372263d10cc8b9fd3e8557cf4637352b72cf4",
+   "edited": false
+  },
+  {
+   "id": "general_盛庸_306419188",
+   "name": "盛庸",
+   "label": "half-1",
+   "draftSha256": "e07ebb991ddb9773542af4e6c51816a0203d45df8af7a4f7440bdff7769341ab",
+   "storedSha256": "e07ebb991ddb9773542af4e6c51816a0203d45df8af7a4f7440bdff7769341ab",
+   "edited": false
+  },
+  {
+   "id": "general_張玉_306236843",
+   "name": "張玉",
+   "label": "half-1",
+   "draftSha256": "6ecbea67eb0f5715cfbf49738ff3acd5fa0b300917da0c1650dce6785c155433",
+   "storedSha256": "6ecbea67eb0f5715cfbf49738ff3acd5fa0b300917da0c1650dce6785c155433",
+   "edited": false
+  },
+  {
+   "id": "general_張輔_306243894",
+   "name": "張輔",
+   "label": "half-1",
+   "draftSha256": "4c04bf228818ea45a76fcc597789206910e45c6024a35562c3fde23226de7199",
+   "storedSha256": "4c04bf228818ea45a76fcc597789206910e45c6024a35562c3fde23226de7199",
+   "edited": false
+  },
+  {
+   "id": "minister_黃子澄_2008380573",
+   "name": "黃子澄",
+   "label": "half-1",
+   "draftSha256": "8091d6ff65372bc53c391dac81d557a3b0deb9c4b140625454f4c854f0a7d4a2",
+   "storedSha256": "8091d6ff65372bc53c391dac81d557a3b0deb9c4b140625454f4c854f0a7d4a2",
+   "edited": false
+  },
+  {
+   "id": "minister_楊榮_2004027518",
+   "name": "楊榮",
+   "label": "half-1",
+   "draftSha256": "ea7799ede1be7b952fd168b9cf34a261ada3e649721d1fbcaef7180ff509116f",
+   "storedSha256": "ea7799ede1be7b952fd168b9cf34a261ada3e649721d1fbcaef7180ff509116f",
+   "edited": true
+  },
+  {
+   "id": "emperor_明仁宗_281941283",
+   "name": "明仁宗",
+   "label": "half-1",
+   "draftSha256": "d456acb5bc298cdb4bd4338b24cffd888b12734d98cf3b178369216cef9f898c",
+   "storedSha256": "d456acb5bc298cdb4bd4338b24cffd888b12734d98cf3b178369216cef9f898c",
+   "edited": false
+  },
+  {
+   "id": "emperor_明憲宗_281790964",
+   "name": "明憲宗",
+   "label": "half-1",
+   "draftSha256": "82632039ba42a039aa2c9f6ca7ddcad8efd39e3ba224cbf592c9e4a7cdadb05f",
+   "storedSha256": "82632039ba42a039aa2c9f6ca7ddcad8efd39e3ba224cbf592c9e4a7cdadb05f",
+   "edited": false
+  },
+  {
+   "id": "emperor_明武宗_281713960",
+   "name": "明武宗",
+   "label": "half-1",
+   "draftSha256": "c4f8aae38a6b7243e99de2bb226c6c0d2f50096ee0ddcfa9d0d8a5b6f3417822",
+   "storedSha256": "c4f8aae38a6b7243e99de2bb226c6c0d2f50096ee0ddcfa9d0d8a5b6f3417822",
+   "edited": false
+  },
+  {
+   "id": "emperor_明穆宗_281595912",
+   "name": "明穆宗",
+   "label": "half-1",
+   "draftSha256": "46ee20c2929b6c2f37c365685bcbf2987bf6acfaed5529c0846d60c639826678",
+   "storedSha256": "46ee20c2929b6c2f37c365685bcbf2987bf6acfaed5529c0846d60c639826678",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋度宗_284401195",
+   "name": "宋度宗",
+   "label": "half-1",
+   "draftSha256": "8f065ef9d97c4545aff198dce3b455d9fb40add2c4cca7693b6acb7d0067a4cb",
+   "storedSha256": "8f065ef9d97c4545aff198dce3b455d9fb40add2c4cca7693b6acb7d0067a4cb",
+   "edited": false
+  },
+  {
+   "id": "emperor_溥儀帝_279809573",
+   "name": "溥儀帝",
+   "label": "half-1",
+   "draftSha256": "bf0a214afe1ae305b14abc1f2026c665ad6356dfb0a34212f987b0fdb063ad0d",
+   "storedSha256": "bf0a214afe1ae305b14abc1f2026c665ad6356dfb0a34212f987b0fdb063ad0d",
+   "edited": false
+  },
+  {
+   "id": "emperor_皇太極_277802581",
+   "name": "皇太極",
+   "label": "half-1",
+   "draftSha256": "e077dc8609ab9011d7acb5ac7cd10f5996b77541ecd4b51c0501167fa574bfcb",
+   "storedSha256": "e077dc8609ab9011d7acb5ac7cd10f5996b77541ecd4b51c0501167fa574bfcb",
+   "edited": false
+  },
+  {
+   "id": "general_杜松_306298457",
+   "name": "杜松",
+   "label": "half-1",
+   "draftSha256": "89979cff40881374d56a61dfed42ee62bdf88b859e7f5c766382ed60bd06ca9e",
+   "storedSha256": "89979cff40881374d56a61dfed42ee62bdf88b859e7f5c766382ed60bd06ca9e",
+   "edited": false
+  },
+  {
+   "id": "general_孔有德_902378571",
+   "name": "孔有德",
+   "label": "half-1",
+   "draftSha256": "37d556b5c1d13d689916e1c19344aace606e0035d85f52a0ed51e8e3b20c36ea",
+   "storedSha256": "37d556b5c1d13d689916e1c19344aace606e0035d85f52a0ed51e8e3b20c36ea",
+   "edited": false
+  },
+  {
+   "id": "minister_永琪_2004053452",
+   "name": "永琪",
+   "label": "half-1",
+   "draftSha256": "b408b9677f6affb91e8cac3e669f57ec9479b01fd076f291a095c7de61671c92",
+   "storedSha256": "b408b9677f6affb91e8cac3e669f57ec9479b01fd076f291a095c7de61671c92",
+   "edited": false
+  },
+  {
+   "id": "general_傅恆_306115352",
+   "name": "傅恆",
+   "label": "half-1",
+   "draftSha256": "4d166d72970971c24c4a11ac031ff946c9327a4d4f033659c092d3a05bdc1d1f",
+   "storedSha256": "4d166d72970971c24c4a11ac031ff946c9327a4d4f033659c092d3a05bdc1d1f",
+   "edited": false
+  },
+  {
+   "id": "general_程不識_909747807",
+   "name": "程不識",
+   "label": "half-1",
+   "draftSha256": "9ab60c2e379d1bbc859062ea7618b61ca6a623b7dccede293edc7bce52b9baf7",
+   "storedSha256": "9ab60c2e379d1bbc859062ea7618b61ca6a623b7dccede293edc7bce52b9baf7",
+   "edited": false
+  },
+  {
+   "id": "minister_諸葛恪_2003833037",
+   "name": "諸葛恪",
+   "label": "half-1",
+   "draftSha256": "0cf7d5b334cebfbb2e97e75899b40c1d51870f037be58212d19a741f81beb8ea",
+   "storedSha256": "0cf7d5b334cebfbb2e97e75899b40c1d51870f037be58212d19a741f81beb8ea",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬孚_1990470028",
+   "name": "司馬孚",
+   "label": "half-1",
+   "draftSha256": "e85ed93d3dacefb0e22774976a91116bc569a30b846058eb52222b92532c8233",
+   "storedSha256": "e85ed93d3dacefb0e22774976a91116bc569a30b846058eb52222b92532c8233",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬亮_1990466784",
+   "name": "司馬亮",
+   "label": "half-1",
+   "draftSha256": "567d17f5c72154c2efa8174e1a3cb8688f698c3e86b8fa4c18fa60e3c1c23d71",
+   "storedSha256": "567d17f5c72154c2efa8174e1a3cb8688f698c3e86b8fa4c18fa60e3c1c23d71",
+   "edited": false
+  },
+  {
+   "id": "general_羊祜_306494921",
+   "name": "羊祜",
+   "label": "half-1",
+   "draftSha256": "305cf2ec901fe4645ce7d66ab390314fa951bc98f8dbaf21ca645d37cec9fb78",
+   "storedSha256": "305cf2ec901fe4645ce7d66ab390314fa951bc98f8dbaf21ca645d37cec9fb78",
+   "edited": true
+  },
+  {
+   "id": "minister_王陵_2004120356",
+   "name": "王陵",
+   "label": "half-1",
+   "draftSha256": "306069ee79917811ca0d87433ea1f254223091c707e9a4278ede07ebb2798165",
+   "storedSha256": "306069ee79917811ca0d87433ea1f254223091c707e9a4278ede07ebb2798165",
+   "edited": false
+  },
+  {
+   "id": "minister_王景_2004108062",
+   "name": "王景",
+   "label": "half-1",
+   "draftSha256": "5292e1ce84b833185f33f5129f294ce470a334f4cd2a237e527a016346557277",
+   "storedSha256": "5292e1ce84b833185f33f5129f294ce470a334f4cd2a237e527a016346557277",
+   "edited": false
+  },
+  {
+   "id": "general_斛律金_904860330",
+   "name": "斛律金",
+   "label": "half-1",
+   "draftSha256": "f92404cc2ee7498847e0fa7e972c2d9207c8caf04e30e2ffe164df19dc2b7de9",
+   "storedSha256": "f92404cc2ee7498847e0fa7e972c2d9207c8caf04e30e2ffe164df19dc2b7de9",
+   "edited": false
+  },
+  {
+   "id": "emperor_高殷_1671237274",
+   "name": "高殷",
+   "label": "half-1",
+   "draftSha256": "3c0f443d98d8e24348faa47973442d17e96afadcd8588b4cbf4e49b3a7bf0514",
+   "storedSha256": "3c0f443d98d8e24348faa47973442d17e96afadcd8588b4cbf4e49b3a7bf0514",
+   "edited": false
+  },
+  {
+   "id": "general_高延宗_917939298",
+   "name": "高延宗",
+   "label": "half-1",
+   "draftSha256": "aed4ade6b60d4edf5083e90be3fe14c040a475421f44f00f8666c38d727a2470",
+   "storedSha256": "aed4ade6b60d4edf5083e90be3fe14c040a475421f44f00f8666c38d727a2470",
+   "edited": false
+  },
+  {
+   "id": "emperor_齊後主_267730862",
+   "name": "齊後主",
+   "label": "half-1",
+   "draftSha256": "9ec1b6a59e2d149ac41f4b595bbdb89607bb49ccdaa9b54abd59493b13981607",
+   "storedSha256": "9ec1b6a59e2d149ac41f4b595bbdb89607bb49ccdaa9b54abd59493b13981607",
+   "edited": false
+  },
+  {
+   "id": "emperor_元善見_286991261",
+   "name": "元善見",
+   "label": "half-1",
+   "draftSha256": "1ad98a2cd2e7f95bac3b373094eb2dad8bf07fced3706e1c437cf63fa542b004",
+   "storedSha256": "1ad98a2cd2e7f95bac3b373094eb2dad8bf07fced3706e1c437cf63fa542b004",
+   "edited": false
+  },
+  {
+   "id": "emperor_魏宣武帝_259214450",
+   "name": "魏宣武帝",
+   "label": "half-1",
+   "draftSha256": "3a0d3ea8997ba4d19875da5d27d347a42f6e00ae470c0cf676eebc1cd3427a6d",
+   "storedSha256": "3a0d3ea8997ba4d19875da5d27d347a42f6e00ae470c0cf676eebc1cd3427a6d",
+   "edited": false
+  },
+  {
+   "id": "emperor_魏孝明帝_259104772",
+   "name": "魏孝明帝",
+   "label": "half-1",
+   "draftSha256": "9a945317c4ee6a5f314400a4706944992dac926d7fa4bbf8ae6250e5471e9d28",
+   "storedSha256": "9a945317c4ee6a5f314400a4706944992dac926d7fa4bbf8ae6250e5471e9d28",
+   "edited": false
+  },
+  {
+   "id": "general_陳餘_306684860",
+   "name": "陳餘",
+   "label": "half-1",
+   "draftSha256": "214eb8c08b7a78e9dcb1143c1cedc782f9187bbce44a4833b3edfe80f70b8d75",
+   "storedSha256": "214eb8c08b7a78e9dcb1143c1cedc782f9187bbce44a4833b3edfe80f70b8d75",
+   "edited": false
+  },
+  {
+   "id": "general_范仲淹_911953843",
+   "name": "范仲淹",
+   "label": "half-1",
+   "draftSha256": "2db648c43d0463d714b52370728ce49d385ec0d61b8ee57c705b840812d2b850",
+   "storedSha256": "2db648c43d0463d714b52370728ce49d385ec0d61b8ee57c705b840812d2b850",
+   "edited": false
+  },
+  {
+   "id": "general_公孫瓚_899854692",
+   "name": "公孫瓚",
+   "label": "half-1",
+   "draftSha256": "aad8d9e9503513002e9758de531227e407d28282ff8ee217a5901ef65ea44d58",
+   "storedSha256": "aad8d9e9503513002e9758de531227e407d28282ff8ee217a5901ef65ea44d58",
+   "edited": false
+  },
+  {
+   "id": "emperor_隋文帝_269831014",
+   "name": "隋文帝",
+   "label": "half-2",
+   "draftSha256": "d78ac387e0e754b8290fd1c20eb5b840c99e313cc52262222027970fc5034f39",
+   "storedSha256": "d78ac387e0e754b8290fd1c20eb5b840c99e313cc52262222027970fc5034f39",
+   "edited": false
+  },
+  {
+   "id": "emperor_秦孝公_276961938",
+   "name": "秦孝公",
+   "label": "half-2",
+   "draftSha256": "c2699fe3967fa35b2c23835fe3c0f962020991f7d9afc7711f96949d5e3bb5f8",
+   "storedSha256": "c2699fe3967fa35b2c23835fe3c0f962020991f7d9afc7711f96949d5e3bb5f8",
+   "edited": false
+  },
+  {
+   "id": "emperor_元世祖_287054372",
+   "name": "元世祖",
+   "label": "half-2",
+   "draftSha256": "5f6f11394b8da5fc6ea8a4ee4195d0f5713562eb998c034ec88444f66f672293",
+   "storedSha256": "5f6f11394b8da5fc6ea8a4ee4195d0f5713562eb998c034ec88444f66f672293",
+   "edited": false
+  },
+  {
+   "id": "emperor_北周文帝_293386962",
+   "name": "北周文帝",
+   "label": "half-2",
+   "draftSha256": "c4d76d790b8d705702ee372af1f8e01302c07535fc624f76a97db7fa2863b411",
+   "storedSha256": "c4d76d790b8d705702ee372af1f8e01302c07535fc624f76a97db7fa2863b411",
+   "edited": false
+  },
+  {
+   "id": "emperor_晉文公_281706457",
+   "name": "晉文公",
+   "label": "half-2",
+   "draftSha256": "e912110a3c79c858024b4dde51fade49c88187b29faa873405b54aed4f974fc7",
+   "storedSha256": "e912110a3c79c858024b4dde51fade49c88187b29faa873405b54aed4f974fc7",
+   "edited": false
+  },
+  {
+   "id": "emperor_楚莊王_280705164",
+   "name": "楚莊王",
+   "label": "half-2",
+   "draftSha256": "23de94bd1cad7952c823c46a9dca0a35c0f5e026d82e6f94f716411a674c4c88",
+   "storedSha256": "23de94bd1cad7952c823c46a9dca0a35c0f5e026d82e6f94f716411a674c4c88",
+   "edited": false
+  },
+  {
+   "id": "emperor_燕昭王_278851860",
+   "name": "燕昭王",
+   "label": "half-2",
+   "draftSha256": "9bcca1a06861be7c747b05c35e61e22f53f1f6cbac53ed0d641a1ad7fb6582af",
+   "storedSha256": "9bcca1a06861be7c747b05c35e61e22f53f1f6cbac53ed0d641a1ad7fb6582af",
+   "edited": false
+  },
+  {
+   "id": "emperor_呂后_1671803501",
+   "name": "呂后",
+   "label": "half-2",
+   "draftSha256": "52740777c4390d623801e996518343c07ef5da0713a449121bf28d45264ac092",
+   "storedSha256": "52740777c4390d623801e996518343c07ef5da0713a449121bf28d45264ac092",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢景帝_279519351",
+   "name": "漢景帝",
+   "label": "half-2",
+   "draftSha256": "1404a6d43aec86e4111752ca3897fda60f1c4b254b9db335d71391d1105afdc7",
+   "storedSha256": "1404a6d43aec86e4111752ca3897fda60f1c4b254b9db335d71391d1105afdc7",
+   "edited": false
+  },
+  {
+   "id": "emperor_唐肅宗_285726693",
+   "name": "唐肅宗",
+   "label": "half-2",
+   "draftSha256": "bcf03d6fee0c69a3307c298640d62e1af3a5a5a8402c3ca32316c875d7d2bc88",
+   "storedSha256": "bcf03d6fee0c69a3307c298640d62e1af3a5a5a8402c3ca32316c875d7d2bc88",
+   "edited": false
+  },
+  {
+   "id": "emperor_昭烈帝_281640805",
+   "name": "昭烈帝",
+   "label": "half-2",
+   "draftSha256": "51bee7358ef11519e8c7395f5a4efdce962fb7244271a88a09b8dfb34330fbd9",
+   "storedSha256": "51bee7358ef11519e8c7395f5a4efdce962fb7244271a88a09b8dfb34330fbd9",
+   "edited": false
+  },
+  {
+   "id": "emperor_秦二世_277064503",
+   "name": "秦二世",
+   "label": "half-2",
+   "draftSha256": "66c23d78b0dfd4eea9c44d2666c4387d6c07c1df1e422990f36360111777072e",
+   "storedSha256": "66c23d78b0dfd4eea9c44d2666c4387d6c07c1df1e422990f36360111777072e",
+   "edited": false
+  },
+  {
+   "id": "general_速不台_915165195",
+   "name": "速不台",
+   "label": "half-2",
+   "draftSha256": "1f7efefc29a4ff90b144b764475f4efc84fc5c76525fe11819f8604a0f78507a",
+   "storedSha256": "1f7efefc29a4ff90b144b764475f4efc84fc5c76525fe11819f8604a0f78507a",
+   "edited": false
+  },
+  {
+   "id": "general_李世民_905130162",
+   "name": "李世民",
+   "label": "half-2",
+   "draftSha256": "af9200abf615d4a690300e05825cb3f4ba81170692c72039542d7fc0b6cc1d2b",
+   "storedSha256": "af9200abf615d4a690300e05825cb3f4ba81170692c72039542d7fc0b6cc1d2b",
+   "edited": false
+  },
+  {
+   "id": "general_劉邦_306143732",
+   "name": "劉邦",
+   "label": "half-2",
+   "draftSha256": "575f521d0284f1b37a0dbad2560138421a3de2c3d33f28ddcd09d807eb572feb",
+   "storedSha256": "575f521d0284f1b37a0dbad2560138421a3de2c3d33f28ddcd09d807eb572feb",
+   "edited": false
+  },
+  {
+   "id": "general_劉裕_306141731",
+   "name": "劉裕",
+   "label": "half-2",
+   "draftSha256": "5c5538c9393592221749a645fa53e2d276a60cb748ed244d3b44f36fa292c54b",
+   "storedSha256": "5c5538c9393592221749a645fa53e2d276a60cb748ed244d3b44f36fa292c54b",
+   "edited": false
+  },
+  {
+   "id": "general_努爾哈赤_2140562023",
+   "name": "努爾哈赤",
+   "label": "half-2",
+   "draftSha256": "2a28c1d76304d0407a5ea99629104838b28c9b4a5f6c554fabf84e65ec4c14e5",
+   "storedSha256": "2a28c1d76304d0407a5ea99629104838b28c9b4a5f6c554fabf84e65ec4c14e5",
+   "edited": false
+  },
+  {
+   "id": "general_多爾袞_901930211",
+   "name": "多爾袞",
+   "label": "half-2",
+   "draftSha256": "6d4d9bbdea728151c206f95baeea2521f16d58eb4f505bfa58eb4a8f0ea9ac27",
+   "storedSha256": "6d4d9bbdea728151c206f95baeea2521f16d58eb4f505bfa58eb4a8f0ea9ac27",
+   "edited": false
+  },
+  {
+   "id": "general_李牧_306300816",
+   "name": "李牧",
+   "label": "half-2",
+   "draftSha256": "9468e9a1903c46a99ceb18d12be6fc5b4d9ab34cfb34e7de2d190579aafab59b",
+   "storedSha256": "9468e9a1903c46a99ceb18d12be6fc5b4d9ab34cfb34e7de2d190579aafab59b",
+   "edited": false
+  },
+  {
+   "id": "general_陸遜_306682779",
+   "name": "陸遜",
+   "label": "half-2",
+   "draftSha256": "9dda62e4b16940cac7da99b259d6b74deaacef94a956bc37487b4e8c769297c6",
+   "storedSha256": "9dda62e4b16940cac7da99b259d6b74deaacef94a956bc37487b4e8c769297c6",
+   "edited": false
+  },
+  {
+   "id": "general_拓跋珪_904535483",
+   "name": "拓跋珪",
+   "label": "half-2",
+   "draftSha256": "01e161192b4d7fd491f6bc5b23dfe998ec3041ef485addb2761bf736c109cd9d",
+   "storedSha256": "01e161192b4d7fd491f6bc5b23dfe998ec3041ef485addb2761bf736c109cd9d",
+   "edited": false
+  },
+  {
+   "id": "general_鄧艾_306637038",
+   "name": "鄧艾",
+   "label": "half-2",
+   "draftSha256": "8c7ec6e7daeb1d2c2f9514634fec826169f730184724c5f285f68c9524035258",
+   "storedSha256": "8c7ec6e7daeb1d2c2f9514634fec826169f730184724c5f285f68c9524035258",
+   "edited": false
+  },
+  {
+   "id": "general_馬援_306696831",
+   "name": "馬援",
+   "label": "half-2",
+   "draftSha256": "c27a68eb930ded33b7dba996a7383c808462a708f74fb63d7201b0943b4ba4ff",
+   "storedSha256": "c27a68eb930ded33b7dba996a7383c808462a708f74fb63d7201b0943b4ba4ff",
+   "edited": false
+  },
+  {
+   "id": "general_藍玉_306543123",
+   "name": "藍玉",
+   "label": "half-2",
+   "draftSha256": "b39adb6551c3180db7b71c0675ac9e32e4e6b25bf1be926c5bb826075549a2c4",
+   "storedSha256": "b39adb6551c3180db7b71c0675ac9e32e4e6b25bf1be926c5bb826075549a2c4",
+   "edited": false
+  },
+  {
+   "id": "general_孫立人_902553123",
+   "name": "孫立人",
+   "label": "half-2",
+   "draftSha256": "b2cd7d980e8eceb1de91a00332d0bc6711213c5d98aeac9e980f66ecb626c812",
+   "storedSha256": "b2cd7d980e8eceb1de91a00332d0bc6711213c5d98aeac9e980f66ecb626c812",
+   "edited": false
+  },
+  {
+   "id": "general_施琅_306288799",
+   "name": "施琅",
+   "label": "half-2",
+   "draftSha256": "b1d7ffb686004ac5d88ec6a3c0b9d840e28b9d599dd09af5bc52a46c41fc25df",
+   "storedSha256": "b1d7ffb686004ac5d88ec6a3c0b9d840e28b9d599dd09af5bc52a46c41fc25df",
+   "edited": false
+  },
+  {
+   "id": "general_張巡_306231299",
+   "name": "張巡",
+   "label": "half-2",
+   "draftSha256": "68923be644e1e29b2e1035544c47b89501aa98b9ff5db5195e903dd0b21f0c13",
+   "storedSha256": "68923be644e1e29b2e1035544c47b89501aa98b9ff5db5195e903dd0b21f0c13",
+   "edited": false
+  },
+  {
+   "id": "general_俞大猷_899453815",
+   "name": "俞大猷",
+   "label": "half-2",
+   "draftSha256": "33a9c79b92edd896e16d80b4d6206fb6b50b30eda7ebe139f382039c50ec7601",
+   "storedSha256": "33a9c79b92edd896e16d80b4d6206fb6b50b30eda7ebe139f382039c50ec7601",
+   "edited": false
+  },
+  {
+   "id": "general_張遼_306244254",
+   "name": "張遼",
+   "label": "half-2",
+   "draftSha256": "8420d6847960410cd11eb724c894ed218d068c0df8b8cd0ca36debe1963ac6d4",
+   "storedSha256": "8420d6847960410cd11eb724c894ed218d068c0df8b8cd0ca36debe1963ac6d4",
+   "edited": false
+  },
+  {
+   "id": "general_韓世忠_917063622",
+   "name": "韓世忠",
+   "label": "half-2",
+   "draftSha256": "cc77640323b7f9be0f52a60082172ce0734786f856a710be85e7be8350224a25",
+   "storedSha256": "cc77640323b7f9be0f52a60082172ce0734786f856a710be85e7be8350224a25",
+   "edited": false
+  },
+  {
+   "id": "general_魏延_306708542",
+   "name": "魏延",
+   "label": "half-2",
+   "draftSha256": "7ba9284dacdab53f50e6bd2e73476100cf9d66accea76888be89a3525b417a74",
+   "storedSha256": "7ba9284dacdab53f50e6bd2e73476100cf9d66accea76888be89a3525b417a74",
+   "edited": false
+  },
+  {
+   "id": "general_張靈甫_903721217",
+   "name": "張靈甫",
+   "label": "half-2",
+   "draftSha256": "934c934abab6aa747df263e926b7d87d9042efc0b40e21716b56538a773d13dd",
+   "storedSha256": "934c934abab6aa747df263e926b7d87d9042efc0b40e21716b56538a773d13dd",
+   "edited": false
+  },
+  {
+   "id": "general_皇甫嵩_909181582",
+   "name": "皇甫嵩",
+   "label": "half-2",
+   "draftSha256": "91a16ed3a63c9c4709276a7110710da76754baafbad8d617778bc2b8a5b4b142",
+   "storedSha256": "91a16ed3a63c9c4709276a7110710da76754baafbad8d617778bc2b8a5b4b142",
+   "edited": false
+  },
+  {
+   "id": "general_張郃_306244325",
+   "name": "張郃",
+   "label": "half-2",
+   "draftSha256": "673e00371e7b2bd9b4ecce606be4f3fd7c6197dc4837b1e6e43ba33dba0ae288",
+   "storedSha256": "673e00371e7b2bd9b4ecce606be4f3fd7c6197dc4837b1e6e43ba33dba0ae288",
+   "edited": false
+  },
+  {
+   "id": "general_年羹堯_903341363",
+   "name": "年羹堯",
+   "label": "half-2",
+   "draftSha256": "f39c00b8fdce9b7597180be9f7b1610dc410c2360166d57017e436e27bbfdb45",
+   "storedSha256": "f39c00b8fdce9b7597180be9f7b1610dc410c2360166d57017e436e27bbfdb45",
+   "edited": false
+  },
+  {
+   "id": "general_唐生智_900950644",
+   "name": "唐生智",
+   "label": "half-2",
+   "draftSha256": "fb468962d5f5ac999a665d73ca9a469dac004b119af4334c6530b17f5c47aa6e",
+   "storedSha256": "fb468962d5f5ac999a665d73ca9a469dac004b119af4334c6530b17f5c47aa6e",
+   "edited": false
+  },
+  {
+   "id": "general_李信_306291978",
+   "name": "李信",
+   "label": "half-2",
+   "draftSha256": "369b0d4bd00ad98ac621f9a7085f3a9f2cd53ef4ae560883497559a914b33c1c",
+   "storedSha256": "369b0d4bd00ad98ac621f9a7085f3a9f2cd53ef4ae560883497559a914b33c1c",
+   "edited": false
+  },
+  {
+   "id": "general_鄧世昌_915423814",
+   "name": "鄧世昌",
+   "label": "half-2",
+   "draftSha256": "483115c66a6c2e0a58026981beeab79799f59ad9e0c107af2c580f9572136716",
+   "storedSha256": "483115c66a6c2e0a58026981beeab79799f59ad9e0c107af2c580f9572136716",
+   "edited": false
+  },
+  {
+   "id": "minister_管仲_2004166219",
+   "name": "管仲",
+   "label": "half-2",
+   "draftSha256": "b7d74745c09141fff54cc0e65c65b627e98c0ffb6d14fbab67192965d2613fd3",
+   "storedSha256": "b7d74745c09141fff54cc0e65c65b627e98c0ffb6d14fbab67192965d2613fd3",
+   "edited": false
+  },
+  {
+   "id": "minister_蕭何_2004244066",
+   "name": "蕭何",
+   "label": "half-2",
+   "draftSha256": "4342a085a11cd7cd8317a7309da1f0fbd11bd56e5753903c03a9d960885a7f1a",
+   "storedSha256": "4342a085a11cd7cd8317a7309da1f0fbd11bd56e5753903c03a9d960885a7f1a",
+   "edited": false
+  },
+  {
+   "id": "minister_張居正_1992751641",
+   "name": "張居正",
+   "label": "half-2",
+   "draftSha256": "304e4092864246fdc94bd1544e812cb18f23ebc394e0bb9df7b67fe1ff226ea0",
+   "storedSha256": "304e4092864246fdc94bd1544e812cb18f23ebc394e0bb9df7b67fe1ff226ea0",
+   "edited": false
+  },
+  {
+   "id": "minister_房玄齡_1993697090",
+   "name": "房玄齡",
+   "label": "half-2",
+   "draftSha256": "eadd1fa2df7b7bea6ad5005ac017f06b6e9b77969f202c68eb2c1d2fd34c47c5",
+   "storedSha256": "eadd1fa2df7b7bea6ad5005ac017f06b6e9b77969f202c68eb2c1d2fd34c47c5",
+   "edited": false
+  },
+  {
+   "id": "minister_李鴻章(名臣)_2046785284",
+   "name": "李鴻章(名臣)",
+   "label": "half-2",
+   "draftSha256": "cddc5607f186bb3da0e9f6789e639d0c81c7634193654de341db6d14313cf9bc",
+   "storedSha256": "cddc5607f186bb3da0e9f6789e639d0c81c7634193654de341db6d14313cf9bc",
+   "edited": false
+  },
+  {
+   "id": "minister_耶律楚材_1898278501",
+   "name": "耶律楚材",
+   "label": "half-2",
+   "draftSha256": "c5dac43ea1be71c9ad4b2c00efb3e29e5f7589aa84d1e8b78b306cc3624dd7d5",
+   "storedSha256": "c5dac43ea1be71c9ad4b2c00efb3e29e5f7589aa84d1e8b78b306cc3624dd7d5",
+   "edited": false
+  },
+  {
+   "id": "minister_左宗棠(名臣)_471866176",
+   "name": "左宗棠(名臣)",
+   "label": "half-2",
+   "draftSha256": "cef148e63cecb4e8f416bb7389cb4eb6a8ef8e9416a625bf8390cb9116c3e626",
+   "storedSha256": "cef148e63cecb4e8f416bb7389cb4eb6a8ef8e9416a625bf8390cb9116c3e626",
+   "edited": false
+  },
+  {
+   "id": "minister_高熲_2004422836",
+   "name": "高熲",
+   "label": "half-2",
+   "draftSha256": "851aa34627f4387fbb639a650b8c6465e52874d69425e05bf848b19d61115321",
+   "storedSha256": "851aa34627f4387fbb639a650b8c6465e52874d69425e05bf848b19d61115321",
+   "edited": false
+  },
+  {
+   "id": "minister_李悝_2004009449",
+   "name": "李悝",
+   "label": "half-2",
+   "draftSha256": "105e05f88bb0851ff36934fdb6e8a3c49314a5dd7e097b935044c43197bebac5",
+   "storedSha256": "105e05f88bb0851ff36934fdb6e8a3c49314a5dd7e097b935044c43197bebac5",
+   "edited": false
+  },
+  {
+   "id": "minister_長孫無忌_2059416313",
+   "name": "長孫無忌",
+   "label": "half-2",
+   "draftSha256": "82f4d66a824ecd72c42d1ae13212961fa77c4a0b8d121dfaa92be1ff214c20b9",
+   "storedSha256": "82f4d66a824ecd72c42d1ae13212961fa77c4a0b8d121dfaa92be1ff214c20b9",
+   "edited": false
+  },
+  {
+   "id": "minister_陳平_2004383034",
+   "name": "陳平",
+   "label": "half-2",
+   "draftSha256": "4f25892c047123173598a23e60cfb4fe577bda9ebbecb758f2feffb4a15683a9",
+   "storedSha256": "4f25892c047123173598a23e60cfb4fe577bda9ebbecb758f2feffb4a15683a9",
+   "edited": false
+  },
+  {
+   "id": "minister_寇準_2003921545",
+   "name": "寇準",
+   "label": "half-2",
+   "draftSha256": "dd7ae70fe3a293f98a8307d29ca456b60cf246cd09ff25596a681e09f538bee7",
+   "storedSha256": "dd7ae70fe3a293f98a8307d29ca456b60cf246cd09ff25596a681e09f538bee7",
+   "edited": false
+  },
+  {
+   "id": "minister_王導_2004105405",
+   "name": "王導",
+   "label": "half-2",
+   "draftSha256": "f1009251c1a4f3b2e4dfd4f3117bd736b8ba46d1cf372686e8e53030406082ef",
+   "storedSha256": "f1009251c1a4f3b2e4dfd4f3117bd736b8ba46d1cf372686e8e53030406082ef",
+   "edited": false
+  },
+  {
+   "id": "minister_范雎_2004243205",
+   "name": "范雎",
+   "label": "half-2",
+   "draftSha256": "5ed1881f2b3665468a3107fb93d71d09e101c4040a83741dab4cbb48d3a9f3b4",
+   "storedSha256": "5ed1881f2b3665468a3107fb93d71d09e101c4040a83741dab4cbb48d3a9f3b4",
+   "edited": false
+  },
+  {
+   "id": "minister_楊素(名臣)_285282875",
+   "name": "楊素(名臣)",
+   "label": "half-2",
+   "draftSha256": "c0389fe1506655a00f80ab518eb1cb532dc7e31867c0f43e741964da40af9d53",
+   "storedSha256": "c0389fe1506655a00f80ab518eb1cb532dc7e31867c0f43e741964da40af9d53",
+   "edited": false
+  },
+  {
+   "id": "minister_陸遜(名臣)_950011657",
+   "name": "陸遜(名臣)",
+   "label": "half-2",
+   "draftSha256": "02ed0b911f863eacef58d77bbcb7c8156e54bf046025cb81894d96f0e6acf589",
+   "storedSha256": "02ed0b911f863eacef58d77bbcb7c8156e54bf046025cb81894d96f0e6acf589",
+   "edited": false
+  },
+  {
+   "id": "minister_曹參_2004003524",
+   "name": "曹參",
+   "label": "half-2",
+   "draftSha256": "4cd632f610ff5199bf8da91f7d1ab7deff920fec2c8842b47edc569c70ad89eb",
+   "storedSha256": "4cd632f610ff5199bf8da91f7d1ab7deff920fec2c8842b47edc569c70ad89eb",
+   "edited": false
+  },
+  {
+   "id": "minister_包拯_2003849060",
+   "name": "包拯",
+   "label": "half-2",
+   "draftSha256": "43470fd8fb71a59bf9cb5c190d8e97ad5fde7eb222684041d87dadb5d66c2aa1",
+   "storedSha256": "43470fd8fb71a59bf9cb5c190d8e97ad5fde7eb222684041d87dadb5d66c2aa1",
+   "edited": false
+  },
+  {
+   "id": "minister_李賢_2004020782",
+   "name": "李賢",
+   "label": "half-2",
+   "draftSha256": "226993a127c4e6ee4022a2273b3468d6edaa51ecfd2eef37ea7380ddd1885bb1",
+   "storedSha256": "226993a127c4e6ee4022a2273b3468d6edaa51ecfd2eef37ea7380ddd1885bb1",
+   "edited": false
+  },
+  {
+   "id": "minister_高拱_2004419059",
+   "name": "高拱",
+   "label": "half-2",
+   "draftSha256": "20ff0852cca75686763e738b7af023d27c80ee734f5ce202f8aae0d06336c817",
+   "storedSha256": "20ff0852cca75686763e738b7af023d27c80ee734f5ce202f8aae0d06336c817",
+   "edited": false
+  },
+  {
+   "id": "minister_胡耀邦_2001328557",
+   "name": "胡耀邦",
+   "label": "half-2",
+   "draftSha256": "075f3111c1b13dce1cd9603a3581d19345e40c0cea04a4c9bc4f779fc8f582b2",
+   "storedSha256": "075f3111c1b13dce1cd9603a3581d19345e40c0cea04a4c9bc4f779fc8f582b2",
+   "edited": false
+  },
+  {
+   "id": "minister_賈魯_2004321921",
+   "name": "賈魯",
+   "label": "half-2",
+   "draftSha256": "bb47c13c385b503ef0d039a9c230fb52247ca6b710779cd22c5a29cf869bad19",
+   "storedSha256": "bb47c13c385b503ef0d039a9c230fb52247ca6b710779cd22c5a29cf869bad19",
+   "edited": false
+  },
+  {
+   "id": "minister_方孝孺_1994343324",
+   "name": "方孝孺",
+   "label": "half-2",
+   "draftSha256": "6ba3f6472edc92359fed4d2f0bef7f3c215a34feba17942566bf7e1dfeeec2a4",
+   "storedSha256": "6ba3f6472edc92359fed4d2f0bef7f3c215a34feba17942566bf7e1dfeeec2a4",
+   "edited": false
+  },
+  {
+   "id": "minister_陸賈_2004395050",
+   "name": "陸賈",
+   "label": "half-2",
+   "draftSha256": "35f4708d9af7f8cd5a5c1731f98b651977a546565e9c82a5bdd5f8c5ace92df6",
+   "storedSha256": "35f4708d9af7f8cd5a5c1731f98b651977a546565e9c82a5bdd5f8c5ace92df6",
+   "edited": false
+  },
+  {
+   "id": "minister_隰朋_2004387125",
+   "name": "隰朋",
+   "label": "half-2",
+   "draftSha256": "9463f9ab1a975f08d1aa3f62d7fa99401eecbb0b4bf5566db62096b6f5b22e5d",
+   "storedSha256": "9463f9ab1a975f08d1aa3f62d7fa99401eecbb0b4bf5566db62096b6f5b22e5d",
+   "edited": false
+  },
+  {
+   "id": "minister_阿合馬_2006238601",
+   "name": "阿合馬",
+   "label": "half-2",
+   "draftSha256": "6a150d3bfccade71559e7f21c918078acd637b45975dd8829f80eb24673cab3b",
+   "storedSha256": "6a150d3bfccade71559e7f21c918078acd637b45975dd8829f80eb24673cab3b",
+   "edited": false
+  },
+  {
+   "id": "minister_王僧辯_1997673689",
+   "name": "王僧辯",
+   "label": "half-2",
+   "draftSha256": "b427cf2a4bc3c70bbe8ed3c0fd5863d932861432f60933940f68376e1f9f49d2",
+   "storedSha256": "b427cf2a4bc3c70bbe8ed3c0fd5863d932861432f60933940f68376e1f9f49d2",
+   "edited": false
+  },
+  {
+   "id": "minister_楊國忠_1995187557",
+   "name": "楊國忠",
+   "label": "half-2",
+   "draftSha256": "f1e9aa2966e01616b77e1eb5188a1a85ee70b616abe901b91185cdc3c06a75ac",
+   "storedSha256": "f1e9aa2966e01616b77e1eb5188a1a85ee70b616abe901b91185cdc3c06a75ac",
+   "edited": false
+  },
+  {
+   "id": "minister_賈似道_2003869637",
+   "name": "賈似道",
+   "label": "half-2",
+   "draftSha256": "c359709cd9440bcd9779a97abd45355bb748ec43facdd1da4f6e28c95be5a3c0",
+   "storedSha256": "c359709cd9440bcd9779a97abd45355bb748ec43facdd1da4f6e28c95be5a3c0",
+   "edited": false
+  },
+  {
+   "id": "minister_蔡京_2004241541",
+   "name": "蔡京",
+   "label": "half-2",
+   "draftSha256": "fe0e3c2e7e2083fb82d4844b293482afbbd780329cb1e92b42563718909b376e",
+   "storedSha256": "fe0e3c2e7e2083fb82d4844b293482afbbd780329cb1e92b42563718909b376e",
+   "edited": false
+  },
+  {
+   "id": "minister_魏藻德_2007865617",
+   "name": "魏藻德",
+   "label": "half-2",
+   "draftSha256": "aa3292103a7f162d221f487c3f4912ff72c2f14cad1d9a18b5c38196700f5e21",
+   "storedSha256": "aa3292103a7f162d221f487c3f4912ff72c2f14cad1d9a18b5c38196700f5e21",
+   "edited": false
+  },
+  {
+   "id": "general_安祿山",
+   "name": "安祿山",
+   "label": "half-2",
+   "draftSha256": "235fee3bfb382a53f4b0c9fd777e762a27f8b7caae6e3125c669d71107831a6a",
+   "storedSha256": "235fee3bfb382a53f4b0c9fd777e762a27f8b7caae6e3125c669d71107831a6a",
+   "edited": false
+  },
+  {
+   "id": "general_李嗣業",
+   "name": "李嗣業",
+   "label": "half-2",
+   "draftSha256": "b4639a9d9924a65b9b2b77e425696dc0a1ba039407c97912991bcab8b5d340c1",
+   "storedSha256": "b4639a9d9924a65b9b2b77e425696dc0a1ba039407c97912991bcab8b5d340c1",
+   "edited": false
+  },
+  {
+   "id": "minister_李泌",
+   "name": "李泌",
+   "label": "half-2",
+   "draftSha256": "91ff9ec035d923a3152b4ad4dfce86f1ca0eb6f71394a42e6196248017c424dd",
+   "storedSha256": "91ff9ec035d923a3152b4ad4dfce86f1ca0eb6f71394a42e6196248017c424dd",
+   "edited": false
+  },
+  {
+   "id": "general_楊忠",
+   "name": "楊忠",
+   "label": "half-2",
+   "draftSha256": "6225bcd0ef16a15bdcbb66cc0304eed7c70da5711e0a9923fa54d6bef61d14c6",
+   "storedSha256": "6225bcd0ef16a15bdcbb66cc0304eed7c70da5711e0a9923fa54d6bef61d14c6",
+   "edited": false
+  },
+  {
+   "id": "general_斛律光",
+   "name": "斛律光",
+   "label": "half-2",
+   "draftSha256": "38ceddd66916d9dcff7ef934543224313094fbedf255eb961d336483392fbe1d",
+   "storedSha256": "38ceddd66916d9dcff7ef934543224313094fbedf255eb961d336483392fbe1d",
+   "edited": false
+  },
+  {
+   "id": "general_獨孤信",
+   "name": "獨孤信",
+   "label": "half-2",
+   "draftSha256": "a00cab397825507cec9d2dc384fd06a447cc703a51aad11656898b19664447f5",
+   "storedSha256": "a00cab397825507cec9d2dc384fd06a447cc703a51aad11656898b19664447f5",
+   "edited": false
+  },
+  {
+   "id": "general_侯景",
+   "name": "侯景",
+   "label": "half-2",
+   "draftSha256": "8afce0b597cf56b0e29ef170119d8afc9c834e395aad8da4fc01e9c91dc67484",
+   "storedSha256": "8afce0b597cf56b0e29ef170119d8afc9c834e395aad8da4fc01e9c91dc67484",
+   "edited": false
+  },
+  {
+   "id": "emperor_陳霸先",
+   "name": "陳霸先",
+   "label": "half-2",
+   "draftSha256": "77939086a9c1dcc3bc31e0bc69a6b591567910e33367d64d7f1e1e83124a4c7f",
+   "storedSha256": "77939086a9c1dcc3bc31e0bc69a6b591567910e33367d64d7f1e1e83124a4c7f",
+   "edited": false
+  },
+  {
+   "id": "emperor_順治帝（福臨)",
+   "name": "順治帝（福臨)",
+   "label": "half-2",
+   "draftSha256": "163d878f3dba56422f867793ccae59ae6bbbfe9024ddf8b8bf8be6fce33dd9c4",
+   "storedSha256": "163d878f3dba56422f867793ccae59ae6bbbfe9024ddf8b8bf8be6fce33dd9c4",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢成帝",
+   "name": "漢成帝",
+   "label": "half-2",
+   "draftSha256": "d7836938b5317bf7d2c96324d6cfc17547a6ae20873b93567e78f338b3cf8745",
+   "storedSha256": "d7836938b5317bf7d2c96324d6cfc17547a6ae20873b93567e78f338b3cf8745",
+   "edited": false
+  },
+  {
+   "id": "emperor_漢和帝",
+   "name": "漢和帝",
+   "label": "half-2",
+   "draftSha256": "62b48a5fc087df3b57363153afd9f64ec72d567f132019e06ab5c9bc511a6e9c",
+   "storedSha256": "62b48a5fc087df3b57363153afd9f64ec72d567f132019e06ab5c9bc511a6e9c",
+   "edited": false
+  },
+  {
+   "id": "minister_梁冀",
+   "name": "梁冀",
+   "label": "half-2",
+   "draftSha256": "6c5acf719399d4e8b248ca86e5e8d21757b95821e8a7cceb5e1c8d11b0a29bf6",
+   "storedSha256": "6c5acf719399d4e8b248ca86e5e8d21757b95821e8a7cceb5e1c8d11b0a29bf6",
+   "edited": false
+  },
+  {
+   "id": "emperor_曹芳",
+   "name": "曹芳",
+   "label": "half-2",
+   "draftSha256": "7d4d738888e69f8f0ade54b1e01963b9f1ac6ee977203400d98692f64a82f45f",
+   "storedSha256": "7d4d738888e69f8f0ade54b1e01963b9f1ac6ee977203400d98692f64a82f45f",
+   "edited": false
+  },
+  {
+   "id": "emperor_劉禪",
+   "name": "劉禪",
+   "label": "half-2",
+   "draftSha256": "3f1fb2f0d25493b186ff69c99328b6c409166f5f57e2d49248151b57998a0401",
+   "storedSha256": "3f1fb2f0d25493b186ff69c99328b6c409166f5f57e2d49248151b57998a0401",
+   "edited": false
+  },
+  {
+   "id": "minister_王猛",
+   "name": "王猛",
+   "label": "half-2",
+   "draftSha256": "3b8994b32b17eb69c8327c1ec344e0d6b05065d3f3666c5b21d53a7bfea7cdb5",
+   "storedSha256": "3b8994b32b17eb69c8327c1ec344e0d6b05065d3f3666c5b21d53a7bfea7cdb5",
+   "edited": false
+  },
+  {
+   "id": "general_王世充",
+   "name": "王世充",
+   "label": "half-2",
+   "draftSha256": "cbbd120e56d746a27cdbebdf25c4aab6d69252522b72ed8e44e21d1ed1500b92",
+   "storedSha256": "cbbd120e56d746a27cdbebdf25c4aab6d69252522b72ed8e44e21d1ed1500b92",
+   "edited": false
+  },
+  {
+   "id": "general_竇建德",
+   "name": "竇建德",
+   "label": "half-2",
+   "draftSha256": "d9b9dbf3b5102765bf2cc35e968eca16418d3ec26a9329c8832d2b53397534dc",
+   "storedSha256": "d9b9dbf3b5102765bf2cc35e968eca16418d3ec26a9329c8832d2b53397534dc",
+   "edited": false
+  },
+  {
+   "id": "general_李神通",
+   "name": "李神通",
+   "label": "half-2",
+   "draftSha256": "a936d69c9b1192d74b880731d7fcc483a4d0f19bbfc499914240995c6edc6867",
+   "storedSha256": "a936d69c9b1192d74b880731d7fcc483a4d0f19bbfc499914240995c6edc6867",
+   "edited": false
+  },
+  {
+   "id": "general_單雄信",
+   "name": "單雄信",
+   "label": "half-2",
+   "draftSha256": "28524828277990f269227017a85e481f7ed8b1e7f9aa23a2ef9eb5e6a857e7bb",
+   "storedSha256": "28524828277990f269227017a85e481f7ed8b1e7f9aa23a2ef9eb5e6a857e7bb",
+   "edited": false
+  },
+  {
+   "id": "general_薛舉",
+   "name": "薛舉",
+   "label": "half-2",
+   "draftSha256": "0cc6591a0ac719660d4182fadc4f1582454c33bccf1284bdafbdb9d8b41e4404",
+   "storedSha256": "0cc6591a0ac719660d4182fadc4f1582454c33bccf1284bdafbdb9d8b41e4404",
+   "edited": false
+  },
+  {
+   "id": "general_李孝恭",
+   "name": "李孝恭",
+   "label": "half-2",
+   "draftSha256": "d41c776e9ccd4167c09d667d926fd98f3c4f9a520faf51e464418644344492eb",
+   "storedSha256": "d41c776e9ccd4167c09d667d926fd98f3c4f9a520faf51e464418644344492eb",
+   "edited": false
+  },
+  {
+   "id": "minister_劉文靜",
+   "name": "劉文靜",
+   "label": "half-2",
+   "draftSha256": "dc83909e5f1b6046ac4b9e50193b1e8d023e3f4c41bd85bc446cd9fa1b49dfc8",
+   "storedSha256": "dc83909e5f1b6046ac4b9e50193b1e8d023e3f4c41bd85bc446cd9fa1b49dfc8",
+   "edited": false
+  },
+  {
+   "id": "emperor_蕭賾",
+   "name": "蕭賾",
+   "label": "half-2",
+   "draftSha256": "792947df78c24eea806880d6720b8cad0f101068d0c0cf0f0121aa786904c009",
+   "storedSha256": "792947df78c24eea806880d6720b8cad0f101068d0c0cf0f0121aa786904c009",
+   "edited": false
+  },
+  {
+   "id": "emperor_蕭詧",
+   "name": "蕭詧",
+   "label": "half-2",
+   "draftSha256": "b32d654b5ce8044795e6e0b8fa4e9ff8101e90617ac63abfe6e532e53e73e782",
+   "storedSha256": "b32d654b5ce8044795e6e0b8fa4e9ff8101e90617ac63abfe6e532e53e73e782",
+   "edited": false
+  },
+  {
+   "id": "minister_蕭統",
+   "name": "蕭統",
+   "label": "half-2",
+   "draftSha256": "06c7b7590e01fb9d3a13b6634cc6970b86f8e72e35dd2150c9fd30e4a6def24b",
+   "storedSha256": "06c7b7590e01fb9d3a13b6634cc6970b86f8e72e35dd2150c9fd30e4a6def24b",
+   "edited": false
+  },
+  {
+   "id": "emperor_陳頊",
+   "name": "陳頊",
+   "label": "half-2",
+   "draftSha256": "8be78cc055cf8dbaca9e8a5f1676d62039679526dd69470470cf08c77419d5aa",
+   "storedSha256": "8be78cc055cf8dbaca9e8a5f1676d62039679526dd69470470cf08c77419d5aa",
+   "edited": false
+  },
+  {
+   "id": "emperor_元恪",
+   "name": "元恪",
+   "label": "half-2",
+   "draftSha256": "335e3d2465dd9f21362c3fc6be4d4df4696a908bbae3c7a3f86687951fc87828",
+   "storedSha256": "335e3d2465dd9f21362c3fc6be4d4df4696a908bbae3c7a3f86687951fc87828",
+   "edited": false
+  },
+  {
+   "id": "emperor_高洋",
+   "name": "高洋",
+   "label": "half-2",
+   "draftSha256": "ade470007fde1739d09114c4e24569d84b27a5de645661b23d012a5def2e8efe",
+   "storedSha256": "ade470007fde1739d09114c4e24569d84b27a5de645661b23d012a5def2e8efe",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬師",
+   "name": "司馬師",
+   "label": "half-2",
+   "draftSha256": "1d1420d3093e02dd979159e016bc350db9adcf9e8c31e1ed4af3bef32404ea89",
+   "storedSha256": "1d1420d3093e02dd979159e016bc350db9adcf9e8c31e1ed4af3bef32404ea89",
+   "edited": false
+  },
+  {
+   "id": "general_鍾會",
+   "name": "鍾會",
+   "label": "half-2",
+   "draftSha256": "50a33aed37604c8c7ea4f8524768c25459f967b238321896d84468bc87c7eea6",
+   "storedSha256": "50a33aed37604c8c7ea4f8524768c25459f967b238321896d84468bc87c7eea6",
+   "edited": false
+  },
+  {
+   "id": "minister_賈南風",
+   "name": "賈南風",
+   "label": "half-2",
+   "draftSha256": "843ef404820057ccfead33bd30ba79712be1f4f5580b046ca061af56b8bec231",
+   "storedSha256": "843ef404820057ccfead33bd30ba79712be1f4f5580b046ca061af56b8bec231",
+   "edited": false
+  },
+  {
+   "id": "general_宇文憲",
+   "name": "宇文憲",
+   "label": "half-2",
+   "draftSha256": "28fa08170c5994bd0c26742b1e73dcd68c489dbb1772e4bc6dbcefd624bc6928",
+   "storedSha256": "28fa08170c5994bd0c26742b1e73dcd68c489dbb1772e4bc6dbcefd624bc6928",
+   "edited": false
+  },
+  {
+   "id": "minister_太平公主",
+   "name": "太平公主",
+   "label": "half-2",
+   "draftSha256": "57971c0be9da3118436aff0675cd41f11f3bc7aa9bb37f302c15e5cd50ff3f94",
+   "storedSha256": "57971c0be9da3118436aff0675cd41f11f3bc7aa9bb37f302c15e5cd50ff3f94",
+   "edited": false
+  },
+  {
+   "id": "minister_張九齡",
+   "name": "張九齡",
+   "label": "half-2",
+   "draftSha256": "23a9047a5c3ebb214e30d407c2c19d339910aeb362b3ca67acfe8e62a9952b90",
+   "storedSha256": "23a9047a5c3ebb214e30d407c2c19d339910aeb362b3ca67acfe8e62a9952b90",
+   "edited": false
+  },
+  {
+   "id": "emperor_耶律德光",
+   "name": "耶律德光",
+   "label": "half-2",
+   "draftSha256": "1c7c84314ee5a73be7256e1a1021b5e587c9cdb2acb948ac931967cac95e5207",
+   "storedSha256": "1c7c84314ee5a73be7256e1a1021b5e587c9cdb2acb948ac931967cac95e5207",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋哲宗",
+   "name": "宋哲宗",
+   "label": "half-2",
+   "draftSha256": "b83562215be21a8e674434c40889f492271e2d9d45ededcb077bdea3fff52d6b",
+   "storedSha256": "b83562215be21a8e674434c40889f492271e2d9d45ededcb077bdea3fff52d6b",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋徽宗（趙佶）",
+   "name": "宋徽宗（趙佶）",
+   "label": "half-2",
+   "draftSha256": "8775b7c50f4f2548486d80199beb91045e43f63b6a3cc53c20b0da5ba1553102",
+   "storedSha256": "8775b7c50f4f2548486d80199beb91045e43f63b6a3cc53c20b0da5ba1553102",
+   "edited": false
+  },
+  {
+   "id": "minister_韓侂冑",
+   "name": "韓侂冑",
+   "label": "half-2",
+   "draftSha256": "8d6f4bf497747e183576eb1b49b684369c270b367c1b4ec27bdedf3db00adc92",
+   "storedSha256": "8d6f4bf497747e183576eb1b49b684369c270b367c1b4ec27bdedf3db00adc92",
+   "edited": false
+  },
+  {
+   "id": "minister_史彌遠",
+   "name": "史彌遠",
+   "label": "half-2",
+   "draftSha256": "abb8f54e7167988b36e8f603b4616beb47cdbce39ffed770c00412c8557862c0",
+   "storedSha256": "abb8f54e7167988b36e8f603b4616beb47cdbce39ffed770c00412c8557862c0",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋度宗（趙禥）",
+   "name": "宋度宗（趙禥）",
+   "label": "half-2",
+   "draftSha256": "89d0f4a7e1960f27df5f9715d39a9e7e2ca123555ae3dbee567fb819f51d1848",
+   "storedSha256": "89d0f4a7e1960f27df5f9715d39a9e7e2ca123555ae3dbee567fb819f51d1848",
+   "edited": false
+  },
+  {
+   "id": "emperor_李繼遷",
+   "name": "李繼遷",
+   "label": "half-2",
+   "draftSha256": "b0aac06158372571891a6966567e8fd709287add202dac5792952813f1656505",
+   "storedSha256": "b0aac06158372571891a6966567e8fd709287add202dac5792952813f1656505",
+   "edited": false
+  },
+  {
+   "id": "emperor_蕭燕燕",
+   "name": "蕭燕燕",
+   "label": "half-2",
+   "draftSha256": "b03839ca1e3e707f77aaf1fdb5f4b5c084ae95a73a0d97a65286997640bc305c",
+   "storedSha256": "b03839ca1e3e707f77aaf1fdb5f4b5c084ae95a73a0d97a65286997640bc305c",
+   "edited": false
+  },
+  {
+   "id": "emperor_遼興宗(耶律宗真)",
+   "name": "遼興宗(耶律宗真)",
+   "label": "half-2",
+   "draftSha256": "43005db94ac49e2f3a6a9307c76316395b0bc8a9cb0f2dbe2ef950e0c9fffb43",
+   "storedSha256": "43005db94ac49e2f3a6a9307c76316395b0bc8a9cb0f2dbe2ef950e0c9fffb43",
+   "edited": false
+  },
+  {
+   "id": "emperor_天祚帝(耶律延禧)",
+   "name": "天祚帝(耶律延禧)",
+   "label": "half-2",
+   "draftSha256": "4143634811eed18ea9df12c3958b0053a713a5889f90a462aa15a8c310ffd8ae",
+   "storedSha256": "4143634811eed18ea9df12c3958b0053a713a5889f90a462aa15a8c310ffd8ae",
+   "edited": false
+  },
+  {
+   "id": "emperor_李元昊",
+   "name": "李元昊",
+   "label": "half-2",
+   "draftSha256": "680930875297e127885bb985cb22df937c4a5ce9370397547e264007205229c9",
+   "storedSha256": "680930875297e127885bb985cb22df937c4a5ce9370397547e264007205229c9",
+   "edited": false
+  },
+  {
+   "id": "emperor_李仁孝",
+   "name": "李仁孝",
+   "label": "half-2",
+   "draftSha256": "b75ee07e0ddd31102cda1e83644e1fc529966c13486a55ffb0fd5d02253f5a1b",
+   "storedSha256": "b75ee07e0ddd31102cda1e83644e1fc529966c13486a55ffb0fd5d02253f5a1b",
+   "edited": false
+  },
+  {
+   "id": "emperor_海陵王完顏亮",
+   "name": "海陵王完顏亮",
+   "label": "half-2",
+   "draftSha256": "90b9664736e7c8f48ffc473baf1008c26be6789f0e23e43dadf89b165017c4ff",
+   "storedSha256": "90b9664736e7c8f48ffc473baf1008c26be6789f0e23e43dadf89b165017c4ff",
+   "edited": false
+  },
+  {
+   "id": "emperor_完顔吳乞買",
+   "name": "完顔吳乞買",
+   "label": "half-2",
+   "draftSha256": "f786a907b2cee78c9d4e21c381d5e401dac63e7d563d432003cb58df585f79bf",
+   "storedSha256": "f786a907b2cee78c9d4e21c381d5e401dac63e7d563d432003cb58df585f79bf",
+   "edited": false
+  },
+  {
+   "id": "emperor_完顏璟",
+   "name": "完顏璟",
+   "label": "half-2",
+   "draftSha256": "1794f1a5733f6d634cf229046e3b228ba37b817e419e6699d7ad4afec54c9988",
+   "storedSha256": "1794f1a5733f6d634cf229046e3b228ba37b817e419e6699d7ad4afec54c9988",
+   "edited": false
+  },
+  {
+   "id": "general_薛萬徹",
+   "name": "薛萬徹",
+   "label": "half-2",
+   "draftSha256": "639a8c8ff614029edd33db24695777f3d4ce45d5bfc5dab071b9a65af931ffb2",
+   "storedSha256": "639a8c8ff614029edd33db24695777f3d4ce45d5bfc5dab071b9a65af931ffb2",
+   "edited": false
+  },
+  {
+   "id": "general_陳友諒",
+   "name": "陳友諒",
+   "label": "half-2",
+   "draftSha256": "c1e5e3d2cdd747dbab593bd6d954e071b7e0fb8f3ac5261a17ae51e6975860bb",
+   "storedSha256": "c1e5e3d2cdd747dbab593bd6d954e071b7e0fb8f3ac5261a17ae51e6975860bb",
+   "edited": false
+  },
+  {
+   "id": "general_張士誠",
+   "name": "張士誠",
+   "label": "half-2",
+   "draftSha256": "989232239b6a307b823903033ab64deace9471348b4dceca9764137d31d6ccca",
+   "storedSha256": "989232239b6a307b823903033ab64deace9471348b4dceca9764137d31d6ccca",
+   "edited": false
+  },
+  {
+   "id": "general_福康安",
+   "name": "福康安",
+   "label": "half-2",
+   "draftSha256": "af2b3dd50423032b8b1fc39c4dd479f4f6a62edb450eeb494c13ad23162822eb",
+   "storedSha256": "af2b3dd50423032b8b1fc39c4dd479f4f6a62edb450eeb494c13ad23162822eb",
+   "edited": false
+  },
+  {
+   "id": "minister_蘇軾",
+   "name": "蘇軾",
+   "label": "half-2",
+   "draftSha256": "0010935146656eb3d84512aa2eb7db761c265152101e45e9ea6e6c58b2a93c7c",
+   "storedSha256": "0010935146656eb3d84512aa2eb7db761c265152101e45e9ea6e6c58b2a93c7c",
+   "edited": false
+  },
+  {
+   "id": "minister_韓愈",
+   "name": "韓愈",
+   "label": "half-2",
+   "draftSha256": "02ed32d6c3688bf63602c7fc24d63ddb28f4cd28a06b2415ba421d7498aeaec0",
+   "storedSha256": "02ed32d6c3688bf63602c7fc24d63ddb28f4cd28a06b2415ba421d7498aeaec0",
+   "edited": false
+  },
+  {
+   "id": "minister_李東陽",
+   "name": "李東陽",
+   "label": "half-2",
+   "draftSha256": "ea98cda5bb02b1b697a94675ea9d8b9f51ec47010fc1040698233cf0e60f94ec",
+   "storedSha256": "ea98cda5bb02b1b697a94675ea9d8b9f51ec47010fc1040698233cf0e60f94ec",
+   "edited": false
+  },
+  {
+   "id": "minister_張聰",
+   "name": "張聰",
+   "label": "half-2",
+   "draftSha256": "c58a83f1a01ef5ce343c0f12fd4293034a98f62c300eea5017e40fb7e21b8373",
+   "storedSha256": "c58a83f1a01ef5ce343c0f12fd4293034a98f62c300eea5017e40fb7e21b8373",
+   "edited": false
+  },
+  {
+   "id": "minister_楊繼盛",
+   "name": "楊繼盛",
+   "label": "half-2",
+   "draftSha256": "df1c2d650c3dbad127b17af6a32e2e8a180673c9ae3f306c442be694655209aa",
+   "storedSha256": "df1c2d650c3dbad127b17af6a32e2e8a180673c9ae3f306c442be694655209aa",
+   "edited": false
+  },
+  {
+   "id": "emperor_明代宗",
+   "name": "明代宗",
+   "label": "half-2",
+   "draftSha256": "505c0290accd373bc382eb1aede3a1c4a921a2b851356fe44414901ad317d815",
+   "storedSha256": "505c0290accd373bc382eb1aede3a1c4a921a2b851356fe44414901ad317d815",
+   "edited": false
+  },
+  {
+   "id": "general_趙充國",
+   "name": "趙充國",
+   "label": "half-2",
+   "draftSha256": "6370be52f553e5ab600ad21bce42feef769a4a6bd4b8c61735cd4f6427c1a310",
+   "storedSha256": "6370be52f553e5ab600ad21bce42feef769a4a6bd4b8c61735cd4f6427c1a310",
+   "edited": false
+  },
+  {
+   "id": "minister_劉晏",
+   "name": "劉晏",
+   "label": "half-2",
+   "draftSha256": "4e0db560585c4850f547af056b58122746fe38c22a1667db8bab98669828035d",
+   "storedSha256": "4e0db560585c4850f547af056b58122746fe38c22a1667db8bab98669828035d",
+   "edited": false
+  },
+  {
+   "id": "general_高仙芝",
+   "name": "高仙芝",
+   "label": "half-2",
+   "draftSha256": "fece5c4a554ce4faf27457345a0ad8459abfd2985cf23981542a2b9f5d2a3357",
+   "storedSha256": "fece5c4a554ce4faf27457345a0ad8459abfd2985cf23981542a2b9f5d2a3357",
+   "edited": false
+  },
+  {
+   "id": "general_陳湯",
+   "name": "陳湯",
+   "label": "half-2",
+   "draftSha256": "3d99549747f7829138aa91f017a1550b3658ec0446a982b8571f627c9ce303cc",
+   "storedSha256": "3d99549747f7829138aa91f017a1550b3658ec0446a982b8571f627c9ce303cc",
+   "edited": false
+  },
+  {
+   "id": "general_曹仁_1774215752260",
+   "name": "曹仁",
+   "label": "half-2",
+   "draftSha256": "7dfaf2ef6f339e8ebe6dc16b10312e3e022d10e03b934f2e183044d5f9af5244",
+   "storedSha256": "7dfaf2ef6f339e8ebe6dc16b10312e3e022d10e03b934f2e183044d5f9af5244",
+   "edited": false
+  },
+  {
+   "id": "general_趙括_306600746",
+   "name": "趙括",
+   "label": "half-2",
+   "draftSha256": "ee9412bb2ac85ee3b0ecf5f279aa51a94df83faa68f9ce564d193290a227b5f4",
+   "storedSha256": "ee9412bb2ac85ee3b0ecf5f279aa51a94df83faa68f9ce564d193290a227b5f4",
+   "edited": false
+  },
+  {
+   "id": "general_杜聿明_905542132",
+   "name": "杜聿明",
+   "label": "half-2",
+   "draftSha256": "ede3ff3702b1462a3a27b4b78ef969425d22f0c959a6970d9010a1067b5f088d",
+   "storedSha256": "ede3ff3702b1462a3a27b4b78ef969425d22f0c959a6970d9010a1067b5f088d",
+   "edited": false
+  },
+  {
+   "id": "minister_陳誠_2004394343",
+   "name": "陳誠",
+   "label": "half-2",
+   "draftSha256": "f34c84c72b434f01c95c29e95faa7583595352b19299f5a8e8b953ecfe7fd255",
+   "storedSha256": "f34c84c72b434f01c95c29e95faa7583595352b19299f5a8e8b953ecfe7fd255",
+   "edited": false
+  },
+  {
+   "id": "general_張學良_903249941",
+   "name": "張學良",
+   "label": "half-2",
+   "draftSha256": "29b86a04cca95e9fd611399e6ab29be79840af25fc2195f3e1c0d2ec2f38b48a",
+   "storedSha256": "29b86a04cca95e9fd611399e6ab29be79840af25fc2195f3e1c0d2ec2f38b48a",
+   "edited": false
+  },
+  {
+   "id": "minister_傅作義_1989041016",
+   "name": "傅作義",
+   "label": "half-2",
+   "draftSha256": "8bc2303448b42f8e671e301fd5c157504ab2b926ca1c378862fba9d421cc3203",
+   "storedSha256": "8bc2303448b42f8e671e301fd5c157504ab2b926ca1c378862fba9d421cc3203",
+   "edited": false
+  },
+  {
+   "id": "general_張作霖_903159128",
+   "name": "張作霖",
+   "label": "half-2",
+   "draftSha256": "a6fdb385f75d4bf8708b913615b680cf69dce2c0e446799cb038d1a11fc38b38",
+   "storedSha256": "a6fdb385f75d4bf8708b913615b680cf69dce2c0e446799cb038d1a11fc38b38",
+   "edited": false
+  },
+  {
+   "id": "minister_閻錫山_2006597127",
+   "name": "閻錫山",
+   "label": "half-2",
+   "draftSha256": "fe955e216a6599acbb0128c83702d2419154d25bcfbbbe20125e2cc98d7127fd",
+   "storedSha256": "fe955e216a6599acbb0128c83702d2419154d25bcfbbbe20125e2cc98d7127fd",
+   "edited": false
+  },
+  {
+   "id": "minister_陳炯明_2006502744",
+   "name": "陳炯明",
+   "label": "half-2",
+   "draftSha256": "d80b63734be5c26dc6cd9fbf30505ed277102a0c4e2ca1fdb720e3a1a05eacbe",
+   "storedSha256": "d80b63734be5c26dc6cd9fbf30505ed277102a0c4e2ca1fdb720e3a1a05eacbe",
+   "edited": false
+  },
+  {
+   "id": "general_彭越_306245236",
+   "name": "彭越",
+   "label": "half-2",
+   "draftSha256": "8ff6a61bfe8034983506cea63e0b7ef70797d60d7dc8d1c4f62b864ede1a6ae6",
+   "storedSha256": "8ff6a61bfe8034983506cea63e0b7ef70797d60d7dc8d1c4f62b864ede1a6ae6",
+   "edited": false
+  },
+  {
+   "id": "general_英布_306514921",
+   "name": "英布",
+   "label": "half-2",
+   "draftSha256": "303e693ed47ee034690d3e13c3d352e8e9b7149757d03343df0e44367536d249",
+   "storedSha256": "303e693ed47ee034690d3e13c3d352e8e9b7149757d03343df0e44367536d249",
+   "edited": false
+  },
+  {
+   "id": "general_張耳_306240085",
+   "name": "張耳",
+   "label": "half-2",
+   "draftSha256": "1ca4b540c229e706e84b96a913aafbbb1f2e67316b1fab67a279d9c487a316e1",
+   "storedSha256": "1ca4b540c229e706e84b96a913aafbbb1f2e67316b1fab67a279d9c487a316e1",
+   "edited": false
+  },
+  {
+   "id": "general_項伯_306678401",
+   "name": "項伯",
+   "label": "half-2",
+   "draftSha256": "85f7f6c7e2dd256ca2e12cbd5490499add69078a17b775aa2e85a4dfc668a4d7",
+   "storedSha256": "85f7f6c7e2dd256ca2e12cbd5490499add69078a17b775aa2e85a4dfc668a4d7",
+   "edited": false
+  },
+  {
+   "id": "general_呂澤_306148953",
+   "name": "呂澤",
+   "label": "half-2",
+   "draftSha256": "d52ca62879606966817e6665a817406ec92963127f3c98e098e892a4889b19c5",
+   "storedSha256": "d52ca62879606966817e6665a817406ec92963127f3c98e098e892a4889b19c5",
+   "edited": false
+  },
+  {
+   "id": "general_蒯通_306541570",
+   "name": "蒯通",
+   "label": "half-2",
+   "draftSha256": "5e61b4c24e4e9bda9f0f78a85e99f18f1b417d0dba0fb6cd7c8e6c67db7df292",
+   "storedSha256": "5e61b4c24e4e9bda9f0f78a85e99f18f1b417d0dba0fb6cd7c8e6c67db7df292",
+   "edited": false
+  },
+  {
+   "id": "general_子嬰_306199703",
+   "name": "子嬰",
+   "label": "half-2",
+   "draftSha256": "732a2b5bf40bfff965d7df21c3a04af7fea13c8c1e6b4881a4dafdd3c87f8c99",
+   "storedSha256": "732a2b5bf40bfff965d7df21c3a04af7fea13c8c1e6b4881a4dafdd3c87f8c99",
+   "edited": false
+  },
+  {
+   "id": "general_呂產_306150359",
+   "name": "呂產",
+   "label": "half-2",
+   "draftSha256": "fe8c336c3a90b6c3d380f9bc8f4126d271a8904e86cc18275329e85c450e513c",
+   "storedSha256": "fe8c336c3a90b6c3d380f9bc8f4126d271a8904e86cc18275329e85c450e513c",
+   "edited": false
+  },
+  {
+   "id": "emperor_吳王闔閭_276868648",
+   "name": "吳王闔閭",
+   "label": "half-2",
+   "draftSha256": "44bece60e674c99e267a561608d613895aa1d2fa394519b1914728bc0b8e112d",
+   "storedSha256": "44bece60e674c99e267a561608d613895aa1d2fa394519b1914728bc0b8e112d",
+   "edited": false
+  },
+  {
+   "id": "minister_鮑叔牙_2007535804",
+   "name": "鮑叔牙",
+   "label": "half-2",
+   "draftSha256": "3f864f70970d82bbedb4c500529224190b2a6ab719ef64599cef1e1575af8aed",
+   "storedSha256": "3f864f70970d82bbedb4c500529224190b2a6ab719ef64599cef1e1575af8aed",
+   "edited": false
+  },
+  {
+   "id": "emperor_秦穆公_276716635",
+   "name": "秦穆公",
+   "label": "half-2",
+   "draftSha256": "2fb7af069d122ede30a6d6fb795da99e2a28327f9de1798f95350d192f621137",
+   "storedSha256": "2fb7af069d122ede30a6d6fb795da99e2a28327f9de1798f95350d192f621137",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋襄公_284065588",
+   "name": "宋襄公",
+   "label": "half-2",
+   "draftSha256": "6e9d313fb963495a58b2a750786c34e889e224b028f24c3c518dfc1cf5027ecc",
+   "storedSha256": "6e9d313fb963495a58b2a750786c34e889e224b028f24c3c518dfc1cf5027ecc",
+   "edited": false
+  },
+  {
+   "id": "minister_屈原_2003918641",
+   "name": "屈原",
+   "label": "half-2",
+   "draftSha256": "674bcee1735097a6f0b755c41ca3317b8ca88dbc7f5b355257e374872afbb32f",
+   "storedSha256": "674bcee1735097a6f0b755c41ca3317b8ca88dbc7f5b355257e374872afbb32f",
+   "edited": false
+  },
+  {
+   "id": "emperor_吳王夫差_277364318",
+   "name": "吳王夫差",
+   "label": "half-2",
+   "draftSha256": "71b2d3203b973f858266e279f532335c37cb7d2bc20c6a920e40515c8e5d9455",
+   "storedSha256": "71b2d3203b973f858266e279f532335c37cb7d2bc20c6a920e40515c8e5d9455",
+   "edited": false
+  },
+  {
+   "id": "emperor_鄭莊公_270916504",
+   "name": "鄭莊公",
+   "label": "half-2",
+   "draftSha256": "47623f75b8c9cdba2b64d100bcc9a7ad7f93d5e4d89a95940224ae97feeb2368",
+   "storedSha256": "47623f75b8c9cdba2b64d100bcc9a7ad7f93d5e4d89a95940224ae97feeb2368",
+   "edited": false
+  },
+  {
+   "id": "emperor_楚悼王_280981374",
+   "name": "楚悼王",
+   "label": "half-2",
+   "draftSha256": "df772bcd26568aeda423accb91e965e527184c2b70f40c0681665d9a0dbdb9a2",
+   "storedSha256": "df772bcd26568aeda423accb91e965e527184c2b70f40c0681665d9a0dbdb9a2",
+   "edited": false
+  },
+  {
+   "id": "minister_孟嘗君_1991752937",
+   "name": "孟嘗君",
+   "label": "half-2",
+   "draftSha256": "eb3c8bd8b499410ec240f77a33036f4b853562121660af5559a81190350d9342",
+   "storedSha256": "eb3c8bd8b499410ec240f77a33036f4b853562121660af5559a81190350d9342",
+   "edited": false
+  },
+  {
+   "id": "minister_信陵君_1989436493",
+   "name": "信陵君",
+   "label": "half-2",
+   "draftSha256": "4301eda30e91a80e49ed57201e52598a15285eee9525f6b68fce40b9eea3dbd5",
+   "storedSha256": "4301eda30e91a80e49ed57201e52598a15285eee9525f6b68fce40b9eea3dbd5",
+   "edited": false
+  },
+  {
+   "id": "general_趙奢_306598304",
+   "name": "趙奢",
+   "label": "half-2",
+   "draftSha256": "c9f49205b3ed5bc102f0b6eae4e1375a8f03e31de1cf925c4de91980a2604eef",
+   "storedSha256": "c9f49205b3ed5bc102f0b6eae4e1375a8f03e31de1cf925c4de91980a2604eef",
+   "edited": false
+  },
+  {
+   "id": "general_蒙驁_306543487",
+   "name": "蒙驁",
+   "label": "half-2",
+   "draftSha256": "da65a11fd7f1454d69a193e6f3446a9a9b635a8d4fbf40a2ff2fd5ea3849f66a",
+   "storedSha256": "da65a11fd7f1454d69a193e6f3446a9a9b635a8d4fbf40a2ff2fd5ea3849f66a",
+   "edited": false
+  },
+  {
+   "id": "general_項燕_306687271",
+   "name": "項燕",
+   "label": "half-2",
+   "draftSha256": "a195476080d76ce9ee79c67e0cf24907662b16cc951630d14ad7c5896a7b4f08",
+   "storedSha256": "a195476080d76ce9ee79c67e0cf24907662b16cc951630d14ad7c5896a7b4f08",
+   "edited": false
+  },
+  {
+   "id": "general_樂毅_306320570",
+   "name": "樂毅",
+   "label": "half-2",
+   "draftSha256": "6b422b6b6eef50c9f8d03984fd7614cc0bcf8f9038224a0647f0361cbef462ca",
+   "storedSha256": "6b422b6b6eef50c9f8d03984fd7614cc0bcf8f9038224a0647f0361cbef462ca",
+   "edited": false
+  },
+  {
+   "id": "minister_魏冉_2004418292",
+   "name": "魏冉",
+   "label": "half-2",
+   "draftSha256": "e4cc3e8e44a425370c2ff89a7e8becfcbc4c34f24afd7b28954ba559e84deda8",
+   "storedSha256": "e4cc3e8e44a425370c2ff89a7e8becfcbc4c34f24afd7b28954ba559e84deda8",
+   "edited": false
+  },
+  {
+   "id": "minister_藺相如_2002496874",
+   "name": "藺相如",
+   "label": "half-2",
+   "draftSha256": "b07e0e1af60ed9ff1c18115c061db4e1dafe2d79bbbaf264653d865dada453ed",
+   "storedSha256": "b07e0e1af60ed9ff1c18115c061db4e1dafe2d79bbbaf264653d865dada453ed",
+   "edited": false
+  },
+  {
+   "id": "minister_文種_2004001889",
+   "name": "文種",
+   "label": "half-2",
+   "draftSha256": "7f895e3e465c9f862728a4b00e15ea7cab13ef1f8ec8c70c8e3eff71995ca1b9",
+   "storedSha256": "7f895e3e465c9f862728a4b00e15ea7cab13ef1f8ec8c70c8e3eff71995ca1b9",
+   "edited": false
+  },
+  {
+   "id": "minister_公孫衍_1989360916",
+   "name": "公孫衍",
+   "label": "half-2",
+   "draftSha256": "ce47cbb2c29d71f336ee66d50cff44212eb919662a8f3d101bfa9e3a4bd5ee1e",
+   "storedSha256": "ce47cbb2c29d71f336ee66d50cff44212eb919662a8f3d101bfa9e3a4bd5ee1e",
+   "edited": false
+  },
+  {
+   "id": "emperor_帝辛_1671710043",
+   "name": "帝辛",
+   "label": "half-2",
+   "draftSha256": "b86f3bd643b76b7c70e446b1797c5ff8e8a9f97d6126f04b8965a4a039d72956",
+   "storedSha256": "b86f3bd643b76b7c70e446b1797c5ff8e8a9f97d6126f04b8965a4a039d72956",
+   "edited": false
+  },
+  {
+   "id": "general_婦好_306192014",
+   "name": "婦好",
+   "label": "half-2",
+   "draftSha256": "766d1a34cfe9014a52aa59986364923ab4e96d24f434295d6b5e9e0174aa2159",
+   "storedSha256": "766d1a34cfe9014a52aa59986364923ab4e96d24f434295d6b5e9e0174aa2159",
+   "edited": false
+  },
+  {
+   "id": "emperor_周幽王_286152081",
+   "name": "周幽王",
+   "label": "half-2",
+   "draftSha256": "8d9ef0a07fbda4265ff3515b42026244f6fdfcd71a417754ec8de0e36fbfe9de",
+   "storedSha256": "8d9ef0a07fbda4265ff3515b42026244f6fdfcd71a417754ec8de0e36fbfe9de",
+   "edited": false
+  },
+  {
+   "id": "emperor_周文王_286096219",
+   "name": "周文王",
+   "label": "half-2",
+   "draftSha256": "00cbdab52b96641c8eab8736255a611144a74055bff8bfbf6bdede6030f8ddf0",
+   "storedSha256": "00cbdab52b96641c8eab8736255a611144a74055bff8bfbf6bdede6030f8ddf0",
+   "edited": false
+  },
+  {
+   "id": "emperor_商湯_1671788688",
+   "name": "商湯",
+   "label": "half-2",
+   "draftSha256": "5830d668de4ebcf07e55a834e948651a194d1ccc53f6e97b0497412b30466580",
+   "storedSha256": "5830d668de4ebcf07e55a834e948651a194d1ccc53f6e97b0497412b30466580",
+   "edited": false
+  },
+  {
+   "id": "minister_仲虺_2003825826",
+   "name": "仲虺",
+   "label": "half-2",
+   "draftSha256": "2e185071d72e7d97a7aab59007ea7054e1b4e76b090fdfaa61685597d52a7156",
+   "storedSha256": "2e185071d72e7d97a7aab59007ea7054e1b4e76b090fdfaa61685597d52a7156",
+   "edited": false
+  },
+  {
+   "id": "minister_比干_2004044792",
+   "name": "比干",
+   "label": "half-2",
+   "draftSha256": "b23e9e278d777a49f8de292e087569794115b9966ecb0b500d89bcec902ad52e",
+   "storedSha256": "b23e9e278d777a49f8de292e087569794115b9966ecb0b500d89bcec902ad52e",
+   "edited": false
+  },
+  {
+   "id": "general_南宮适_900335572",
+   "name": "南宮适",
+   "label": "half-2",
+   "draftSha256": "3599ee85bdb5c5256c5a781defba7dde886b29287aec876cded934d64ff95deb",
+   "storedSha256": "3599ee85bdb5c5256c5a781defba7dde886b29287aec876cded934d64ff95deb",
+   "edited": false
+  },
+  {
+   "id": "general_鍾離眜_916581537",
+   "name": "鍾離眜",
+   "label": "half-2",
+   "draftSha256": "d0cde5097c1d69b32b8682813b8cee86e75231bef297778cd8f0eec31eea4701",
+   "storedSha256": "d0cde5097c1d69b32b8682813b8cee86e75231bef297778cd8f0eec31eea4701",
+   "edited": false
+  },
+  {
+   "id": "minister_劉少奇_1989627909",
+   "name": "劉少奇",
+   "label": "half-2",
+   "draftSha256": "d108068d28eb66eacdcba104c141a35189e54ee96b6cd75b88ce075d2ab51800",
+   "storedSha256": "d108068d28eb66eacdcba104c141a35189e54ee96b6cd75b88ce075d2ab51800",
+   "edited": false
+  },
+  {
+   "id": "minister_江青_2004063661",
+   "name": "江青",
+   "label": "half-2",
+   "draftSha256": "5e80d741ed28d196a85a9214fb4b5332596aa3ee764f8e5cff60254e539cfe4b",
+   "storedSha256": "5e80d741ed28d196a85a9214fb4b5332596aa3ee764f8e5cff60254e539cfe4b",
+   "edited": false
+  },
+  {
+   "id": "general_黃興_306744924",
+   "name": "黃興",
+   "label": "half-2",
+   "draftSha256": "41dd452c92c59a8cde0228f55c7e18c7445f7315ffdb0059ae858bb61c3b64f0",
+   "storedSha256": "41dd452c92c59a8cde0228f55c7e18c7445f7315ffdb0059ae858bb61c3b64f0",
+   "edited": false
+  },
+  {
+   "id": "minister_劉墉_2003842554",
+   "name": "劉墉",
+   "label": "half-2",
+   "draftSha256": "ab2e9ba5a3d3a2019b8b489634e7034f43ba6a6579586def00eb14f45dc88d56",
+   "storedSha256": "ab2e9ba5a3d3a2019b8b489634e7034f43ba6a6579586def00eb14f45dc88d56",
+   "edited": false
+  },
+  {
+   "id": "minister_恭親王奕訢_116003617",
+   "name": "恭親王奕訢",
+   "label": "half-2",
+   "draftSha256": "1c7db4b84f5f1f98e8de3d4db6a5684eaaa79810c69f98524af65a86a8ed2118",
+   "storedSha256": "1c7db4b84f5f1f98e8de3d4db6a5684eaaa79810c69f98524af65a86a8ed2118",
+   "edited": false
+  },
+  {
+   "id": "general_宋江_306205931",
+   "name": "宋江",
+   "label": "half-2",
+   "draftSha256": "036ecde6c322b13b16719df51fc85814e8a18d9b162427fdd1c21f96ede5edbb",
+   "storedSha256": "036ecde6c322b13b16719df51fc85814e8a18d9b162427fdd1c21f96ede5edbb",
+   "edited": false
+  },
+  {
+   "id": "general_方臘_306292214",
+   "name": "方臘",
+   "label": "half-2",
+   "draftSha256": "0cf38b75ddbeba94ce0dc4bda8a777fa9fc20f838aaaa1b509d1a0821c5f7179",
+   "storedSha256": "0cf38b75ddbeba94ce0dc4bda8a777fa9fc20f838aaaa1b509d1a0821c5f7179",
+   "edited": false
+  },
+  {
+   "id": "minister_李元吉_1994650458",
+   "name": "李元吉",
+   "label": "half-2",
+   "draftSha256": "a5199859ec35b7a6621ec5846f2402417626cd8d9454dd6082f6ceeb6a90b3b9",
+   "storedSha256": "a5199859ec35b7a6621ec5846f2402417626cd8d9454dd6082f6ceeb6a90b3b9",
+   "edited": false
+  },
+  {
+   "id": "minister_劉瑾_2003849711",
+   "name": "劉瑾",
+   "label": "half-2",
+   "draftSha256": "212628b85f775e2f2fc2c889f506d08c0f71b54a182845cb4962c929c94177ee",
+   "storedSha256": "212628b85f775e2f2fc2c889f506d08c0f71b54a182845cb4962c929c94177ee",
+   "edited": false
+  },
+  {
+   "id": "general_黃巢_306735670",
+   "name": "黃巢",
+   "label": "half-2",
+   "draftSha256": "c05631686ecc108e7e7b3ce590e3c7c00f3f63beeb899b560bc57adabe29923f",
+   "storedSha256": "c05631686ecc108e7e7b3ce590e3c7c00f3f63beeb899b560bc57adabe29923f",
+   "edited": false
+  },
+  {
+   "id": "general_朱溫_306298961",
+   "name": "朱溫",
+   "label": "half-2",
+   "draftSha256": "46508a996f8c21d6800faa05456bdfc4fb5db3e6eab9820fff5584fc0dc3bf65",
+   "storedSha256": "46508a996f8c21d6800faa05456bdfc4fb5db3e6eab9820fff5584fc0dc3bf65",
+   "edited": false
+  },
+  {
+   "id": "general_郭威_306624875",
+   "name": "郭威",
+   "label": "half-2",
+   "draftSha256": "5a694d48cd78423bd536dadb3dee0f4a5a397af07d9f40befcc04272f6f879c3",
+   "storedSha256": "5a694d48cd78423bd536dadb3dee0f4a5a397af07d9f40befcc04272f6f879c3",
+   "edited": false
+  },
+  {
+   "id": "general_楊行密_906076141",
+   "name": "楊行密",
+   "label": "half-2",
+   "draftSha256": "5fb77e1f289592da309144cbd6d09abf261cc39ecae4eb66901c43be72322cc2",
+   "storedSha256": "5fb77e1f289592da309144cbd6d09abf261cc39ecae4eb66901c43be72322cc2",
+   "edited": false
+  },
+  {
+   "id": "general_林仁肇_905210854",
+   "name": "林仁肇",
+   "label": "half-2",
+   "draftSha256": "2bd6e905aff678be43fcb2967b280c95d1a91d9e97b2bca58e684d81e749e265",
+   "storedSha256": "2bd6e905aff678be43fcb2967b280c95d1a91d9e97b2bca58e684d81e749e265",
+   "edited": false
+  },
+  {
+   "id": "general_兆惠_306121489",
+   "name": "兆惠",
+   "label": "half-2",
+   "draftSha256": "4332c6fd5fa450c1ffb60f8b46bd018b135045e213cbccccdd50a631535e05d0",
+   "storedSha256": "4332c6fd5fa450c1ffb60f8b46bd018b135045e213cbccccdd50a631535e05d0",
+   "edited": false
+  },
+  {
+   "id": "emperor_晉獻公_281595725",
+   "name": "晉獻公",
+   "label": "half-2",
+   "draftSha256": "3fa57b0e97327e406c39c90f47e0f3090302c67a4003ed0ef51c6c75d5c903b1",
+   "storedSha256": "3fa57b0e97327e406c39c90f47e0f3090302c67a4003ed0ef51c6c75d5c903b1",
+   "edited": false
+  },
+  {
+   "id": "minister_郭開_2004353304",
+   "name": "郭開",
+   "label": "half-2",
+   "draftSha256": "61c6a6f6d5926e9b6ed37a01c36429020bbd8fff0c3e83cd871b59d2f0d90605",
+   "storedSha256": "61c6a6f6d5926e9b6ed37a01c36429020bbd8fff0c3e83cd871b59d2f0d90605",
+   "edited": false
+  },
+  {
+   "id": "minister_公子昂_1989351300",
+   "name": "公子昂",
+   "label": "half-2",
+   "draftSha256": "36f7e62a5b2ac4e93fd5c60a507c665338d4ca5373e0e31262959003a543bda2",
+   "storedSha256": "36f7e62a5b2ac4e93fd5c60a507c665338d4ca5373e0e31262959003a543bda2",
+   "edited": false
+  },
+  {
+   "id": "minister_后勝_2003853161",
+   "name": "后勝",
+   "label": "half-2",
+   "draftSha256": "0139c5a50588884fa834bb11a1e8c6b65d2af53c377c7c13b1fb17718e19aa49",
+   "storedSha256": "0139c5a50588884fa834bb11a1e8c6b65d2af53c377c7c13b1fb17718e19aa49",
+   "edited": false
+  },
+  {
+   "id": "minister_龐蔥_2004465263",
+   "name": "龐蔥",
+   "label": "half-2",
+   "draftSha256": "eb60c8fd6e43fa3f0d0484ba22018448cdf6c0eda26248a554f548a4d1f1c6e4",
+   "storedSha256": "eb60c8fd6e43fa3f0d0484ba22018448cdf6c0eda26248a554f548a4d1f1c6e4",
+   "edited": false
+  },
+  {
+   "id": "general_晉鄙_306300583",
+   "name": "晉鄙",
+   "label": "half-2",
+   "draftSha256": "c8b7003a04408ebdac6c0deb43d1042afa6b9ff26a65886d719d7ec1b3a619c2",
+   "storedSha256": "c8b7003a04408ebdac6c0deb43d1042afa6b9ff26a65886d719d7ec1b3a619c2",
+   "edited": false
+  },
+  {
+   "id": "emperor_趙王遷_271907586",
+   "name": "趙王遷",
+   "label": "half-2",
+   "draftSha256": "9634cb45333074fb31fb363ba700076dce934b2271c0f1d780510c200b44f872",
+   "storedSha256": "9634cb45333074fb31fb363ba700076dce934b2271c0f1d780510c200b44f872",
+   "edited": false
+  },
+  {
+   "id": "general_屠睢_306215353",
+   "name": "屠睢",
+   "label": "half-2",
+   "draftSha256": "22998e8420369a6437fb048058d8fae1c84bf583bb2edb25c2d2076d4f522b90",
+   "storedSha256": "22998e8420369a6437fb048058d8fae1c84bf583bb2edb25c2d2076d4f522b90",
+   "edited": false
+  },
+  {
+   "id": "minister_劉據_2003845707",
+   "name": "劉據",
+   "label": "half-2",
+   "draftSha256": "a6d441e0c5d584f2c5f50d09f273bf0ee2c6411f83bdd2444accbc9f280e90bd",
+   "storedSha256": "a6d441e0c5d584f2c5f50d09f273bf0ee2c6411f83bdd2444accbc9f280e90bd",
+   "edited": false
+  },
+  {
+   "id": "general_李廣利_905256861",
+   "name": "李廣利",
+   "label": "half-2",
+   "draftSha256": "3c8d4098e69b58ce89ba1c6a4921ce946245ecc4a4a9bd7bc9f35a0d5f546193",
+   "storedSha256": "3c8d4098e69b58ce89ba1c6a4921ce946245ecc4a4a9bd7bc9f35a0d5f546193",
+   "edited": false
+  },
+  {
+   "id": "minister_馮去疾_2007071735",
+   "name": "馮去疾",
+   "label": "half-2",
+   "draftSha256": "76286cf946fad796a05baa6f77aa65fbf90911a33a82fae369d3b294bd04e0a0",
+   "storedSha256": "76286cf946fad796a05baa6f77aa65fbf90911a33a82fae369d3b294bd04e0a0",
+   "edited": false
+  },
+  {
+   "id": "minister_竇太后_1999503761",
+   "name": "竇太后",
+   "label": "half-2",
+   "draftSha256": "b7e56838056dd6e161c0929750e8115f064dbb61d5927ef092f72f593a206b1c",
+   "storedSha256": "b7e56838056dd6e161c0929750e8115f064dbb61d5927ef092f72f593a206b1c",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬遷_1990483625",
+   "name": "司馬遷",
+   "label": "half-2",
+   "draftSha256": "84a5d9a9e1f061a56914de6bad0e4567031f7c62a992f2b0ee6a29b957a47ff8",
+   "storedSha256": "84a5d9a9e1f061a56914de6bad0e4567031f7c62a992f2b0ee6a29b957a47ff8",
+   "edited": false
+  },
+  {
+   "id": "general_李陵_306310046",
+   "name": "李陵",
+   "label": "half-2",
+   "draftSha256": "e85b13ac7084e1a9d92ee117e9ff73e5564f6d1f90f67b42e1b19cc7b29143ec",
+   "storedSha256": "e85b13ac7084e1a9d92ee117e9ff73e5564f6d1f90f67b42e1b19cc7b29143ec",
+   "edited": false
+  },
+  {
+   "id": "minister_桑弘羊_1995020265",
+   "name": "桑弘羊",
+   "label": "half-2",
+   "draftSha256": "edc1c883b405cdd9968bc77c112882aa82db9dd210138c6fe0251192cf6c224b",
+   "storedSha256": "edc1c883b405cdd9968bc77c112882aa82db9dd210138c6fe0251192cf6c224b",
+   "edited": false
+  },
+  {
+   "id": "minister_賈誼_2004317646",
+   "name": "賈誼",
+   "label": "half-2",
+   "draftSha256": "8f8206eaf0f425a0c4f3762a5f2555dc4620b4a810957a91212c19b9e3d0dfc4",
+   "storedSha256": "8f8206eaf0f425a0c4f3762a5f2555dc4620b4a810957a91212c19b9e3d0dfc4",
+   "edited": false
+  },
+  {
+   "id": "minister_金日磾_2005282224",
+   "name": "金日磾",
+   "label": "half-2",
+   "draftSha256": "4247a50cd359f7b64e67ae2fc1996a91361a23005f0eefc5fde8746fbc769192",
+   "storedSha256": "4247a50cd359f7b64e67ae2fc1996a91361a23005f0eefc5fde8746fbc769192",
+   "edited": false
+  },
+  {
+   "id": "minister_王政君_1997819885",
+   "name": "王政君",
+   "label": "half-2",
+   "draftSha256": "5da75481aaa5b7ee27a54a28b99fee918c40abe3526d546954884e850287e904",
+   "storedSha256": "5da75481aaa5b7ee27a54a28b99fee918c40abe3526d546954884e850287e904",
+   "edited": false
+  },
+  {
+   "id": "minister_張讓_2003956184",
+   "name": "張讓",
+   "label": "half-2",
+   "draftSha256": "5ed16d6451f138bc9f518bf16d370c032a099605ec40882052767233f3a14b92",
+   "storedSha256": "5ed16d6451f138bc9f518bf16d370c032a099605ec40882052767233f3a14b92",
+   "edited": false
+  },
+  {
+   "id": "minister_班昭_2004111034",
+   "name": "班昭",
+   "label": "half-2",
+   "draftSha256": "c293e42354d66f3a43f7d1be47a4ea782f8479b019bd4e327ae49cc650a52f1d",
+   "storedSha256": "c293e42354d66f3a43f7d1be47a4ea782f8479b019bd4e327ae49cc650a52f1d",
+   "edited": false
+  },
+  {
+   "id": "minister_士燮_2003899709",
+   "name": "士燮",
+   "label": "half-2",
+   "draftSha256": "751478244e0fa34e889daa65f63c0065dfef4c94359fcc18ede6ec52fe381160",
+   "storedSha256": "751478244e0fa34e889daa65f63c0065dfef4c94359fcc18ede6ec52fe381160",
+   "edited": false
+  },
+  {
+   "id": "minister_陳蕃_2004392970",
+   "name": "陳蕃",
+   "label": "half-2",
+   "draftSha256": "3bf2bc0c542595687554ea2e8c6eba47c8d20e0b75cd493888ec545ee93350e0",
+   "storedSha256": "3bf2bc0c542595687554ea2e8c6eba47c8d20e0b75cd493888ec545ee93350e0",
+   "edited": false
+  },
+  {
+   "id": "minister_竇武_2004166745",
+   "name": "竇武",
+   "label": "half-2",
+   "draftSha256": "23988c785286d693d3d6347435accd319fd0414f9854e9e7d793ef7b033a0776",
+   "storedSha256": "23988c785286d693d3d6347435accd319fd0414f9854e9e7d793ef7b033a0776",
+   "edited": false
+  },
+  {
+   "id": "general_耿恭_306494149",
+   "name": "耿恭",
+   "label": "half-2",
+   "draftSha256": "f1381cf5a71cb1f2ed08436cac4f1e5c3d26388ab0343a9760f0619f0145612e",
+   "storedSha256": "f1381cf5a71cb1f2ed08436cac4f1e5c3d26388ab0343a9760f0619f0145612e",
+   "edited": false
+  },
+  {
+   "id": "general_吳襄_306155048",
+   "name": "吳襄",
+   "label": "half-2",
+   "draftSha256": "0a2619697d9c8e7c88c5bcfd64ea869dea48cdf7ac850a6f388242cfbc8d032a",
+   "storedSha256": "0a2619697d9c8e7c88c5bcfd64ea869dea48cdf7ac850a6f388242cfbc8d032a",
+   "edited": false
+  },
+  {
+   "id": "minister_法正_2004056072",
+   "name": "法正",
+   "label": "half-2",
+   "draftSha256": "2bb5065c1485519931ce88b06412aa7255ba19b7f88f86d2492b35e5e78dd4c1",
+   "storedSha256": "2bb5065c1485519931ce88b06412aa7255ba19b7f88f86d2492b35e5e78dd4c1",
+   "edited": false
+  },
+  {
+   "id": "general_廖化_306225591",
+   "name": "廖化",
+   "label": "half-2",
+   "draftSha256": "f9e9575817ed1e1e4d8c0432e1b84c0068ec124b1e0729ea242ed0e15a704645",
+   "storedSha256": "f9e9575817ed1e1e4d8c0432e1b84c0068ec124b1e0729ea242ed0e15a704645",
+   "edited": false
+  },
+  {
+   "id": "general_甘寧_306404486",
+   "name": "甘寧",
+   "label": "half-2",
+   "draftSha256": "6f3de3a8e9dba54d9ca21a4d807ae6d44246b2881ad01aa4ed9c40400cab40db",
+   "storedSha256": "6f3de3a8e9dba54d9ca21a4d807ae6d44246b2881ad01aa4ed9c40400cab40db",
+   "edited": false
+  },
+  {
+   "id": "minister_衛瓘_2004276919",
+   "name": "衛瓘",
+   "label": "half-2",
+   "draftSha256": "4cc780fd4abbad7da13d634388fbd9de6b5b8a637a20619b86ddb76ec2be56f5",
+   "storedSha256": "4cc780fd4abbad7da13d634388fbd9de6b5b8a637a20619b86ddb76ec2be56f5",
+   "edited": false
+  },
+  {
+   "id": "minister_張華_2003954228",
+   "name": "張華",
+   "label": "half-2",
+   "draftSha256": "4ddd0f116d463fbd995d358508d3bb37048075575dbc57f04c83c907a20284fa",
+   "storedSha256": "4ddd0f116d463fbd995d358508d3bb37048075575dbc57f04c83c907a20284fa",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬越_1990482876",
+   "name": "司馬越",
+   "label": "half-2",
+   "draftSha256": "fb20267abab0ce809340e11c42200e59b7a52c852a71924504aede36e7bccb2c",
+   "storedSha256": "fb20267abab0ce809340e11c42200e59b7a52c852a71924504aede36e7bccb2c",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬穎_1990477952",
+   "name": "司馬穎",
+   "label": "half-2",
+   "draftSha256": "a7aac5b031bab78dee4c6ceb9f1c861dc43da5a5fe32b4baafe2f210c001d96a",
+   "storedSha256": "a7aac5b031bab78dee4c6ceb9f1c861dc43da5a5fe32b4baafe2f210c001d96a",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬冏_1990467521",
+   "name": "司馬冏",
+   "label": "half-2",
+   "draftSha256": "529385179b8e851a895774428182a57a5a75500f6cbd0691e961950ea5c76955",
+   "storedSha256": "529385179b8e851a895774428182a57a5a75500f6cbd0691e961950ea5c76955",
+   "edited": false
+  },
+  {
+   "id": "emperor_劉聰_1671805810",
+   "name": "劉聰",
+   "label": "half-2",
+   "draftSha256": "704f435ec8055fc8a5533dc5272c7f129ddb0fc3d2fa71ec60215b017c99d1dc",
+   "storedSha256": "704f435ec8055fc8a5533dc5272c7f129ddb0fc3d2fa71ec60215b017c99d1dc",
+   "edited": false
+  },
+  {
+   "id": "general_王彌_306393048",
+   "name": "王彌",
+   "label": "half-2",
+   "draftSha256": "e20e68652ffbd7b5529233ecdc5f1c56c98e62996fbc9f69767ac2acc9269b81",
+   "storedSha256": "e20e68652ffbd7b5529233ecdc5f1c56c98e62996fbc9f69767ac2acc9269b81",
+   "edited": false
+  },
+  {
+   "id": "general_慕容廆_903765611",
+   "name": "慕容廆",
+   "label": "half-2",
+   "draftSha256": "16ae54e9950702703fed335cec84c4034e38a031afe660921e52810d2305e8a8",
+   "storedSha256": "16ae54e9950702703fed335cec84c4034e38a031afe660921e52810d2305e8a8",
+   "edited": false
+  },
+  {
+   "id": "general_劉琨_306136438",
+   "name": "劉琨",
+   "label": "half-2",
+   "draftSha256": "13d62dde83d1e74563adf6fa6f2e2df1f8d899057bdb50ddeb479a35805d22f7",
+   "storedSha256": "13d62dde83d1e74563adf6fa6f2e2df1f8d899057bdb50ddeb479a35805d22f7",
+   "edited": false
+  },
+  {
+   "id": "general_苟晞_306516502",
+   "name": "苟晞",
+   "label": "half-2",
+   "draftSha256": "062f175819bb9ad6b2ba0ef84bf33769b4cb68fd73a61c92ec0796f6e1b04ce5",
+   "storedSha256": "062f175819bb9ad6b2ba0ef84bf33769b4cb68fd73a61c92ec0796f6e1b04ce5",
+   "edited": false
+  },
+  {
+   "id": "general_陶侃_306666116",
+   "name": "陶侃",
+   "label": "half-2",
+   "draftSha256": "431ee1115bff7b5720ad5bb46d1ec07393c5d2a39981a8274ac0c5dbaa90189d",
+   "storedSha256": "431ee1115bff7b5720ad5bb46d1ec07393c5d2a39981a8274ac0c5dbaa90189d",
+   "edited": false
+  },
+  {
+   "id": "emperor_元子攸_286954556",
+   "name": "元子攸",
+   "label": "half-2",
+   "draftSha256": "21d52ea758cee898fff71ad83e8e30dd9e5179fafb679ba90b798678e7963993",
+   "storedSha256": "21d52ea758cee898fff71ad83e8e30dd9e5179fafb679ba90b798678e7963993",
+   "edited": false
+  },
+  {
+   "id": "general_王敦_306394610",
+   "name": "王敦",
+   "label": "half-2",
+   "draftSha256": "49ef11fd28a4af290c65c8ad736e91f78b98279ba1f844e9f8875e3dc91e9cd4",
+   "storedSha256": "49ef11fd28a4af290c65c8ad736e91f78b98279ba1f844e9f8875e3dc91e9cd4",
+   "edited": false
+  },
+  {
+   "id": "minister_王戎_2004106941",
+   "name": "王戎",
+   "label": "half-2",
+   "draftSha256": "6ffeaca1bbbcd3648ce2112b59a009c656bc4803b1569a7c4aba6203b9a14dea",
+   "storedSha256": "6ffeaca1bbbcd3648ce2112b59a009c656bc4803b1569a7c4aba6203b9a14dea",
+   "edited": false
+  },
+  {
+   "id": "general_檀道濟_906442901",
+   "name": "檀道濟",
+   "label": "half-2",
+   "draftSha256": "2ffe29b5554ff230205795c41576705cc9eb51120e4220a140bbe139237dde25",
+   "storedSha256": "2ffe29b5554ff230205795c41576705cc9eb51120e4220a140bbe139237dde25",
+   "edited": false
+  },
+  {
+   "id": "minister_李安世_1994730465",
+   "name": "李安世",
+   "label": "half-2",
+   "draftSha256": "5a1865751e93d571b96762156ccc2f6b18aec94375fd387712b57c2c431d3e6d",
+   "storedSha256": "5a1865751e93d571b96762156ccc2f6b18aec94375fd387712b57c2c431d3e6d",
+   "edited": false
+  },
+  {
+   "id": "minister_康生_2003946530",
+   "name": "康生",
+   "label": "half-2",
+   "draftSha256": "dfb16de71d8ed4516197a07ce5aa86c967e42c8301e0dd07d6f826a3e0b5b2c3",
+   "storedSha256": "dfb16de71d8ed4516197a07ce5aa86c967e42c8301e0dd07d6f826a3e0b5b2c3",
+   "edited": false
+  },
+  {
+   "id": "minister_姚文元_1991500892",
+   "name": "姚文元",
+   "label": "half-2",
+   "draftSha256": "8f494fa328f87a0248c6d763266ee9cf73f4425b64b1b15379b3739d03a35e3c",
+   "storedSha256": "8f494fa328f87a0248c6d763266ee9cf73f4425b64b1b15379b3739d03a35e3c",
+   "edited": false
+  },
+  {
+   "id": "general_李德（奧托·布勞恩）_5238041",
+   "name": "李德（奧托·布勞恩）",
+   "label": "half-2",
+   "draftSha256": "8469873e20e81e0323acffaa99556ddd812e17d80ac8dc9c014ec2e835375a62",
+   "storedSha256": "8469873e20e81e0323acffaa99556ddd812e17d80ac8dc9c014ec2e835375a62",
+   "edited": false
+  },
+  {
+   "id": "minister_陳伯達_2006247710",
+   "name": "陳伯達",
+   "label": "half-2",
+   "draftSha256": "97c50aae58edd5b7e655cb937a9496a2bd549ff5280b6d9f5328f075d43ee7be",
+   "storedSha256": "97c50aae58edd5b7e655cb937a9496a2bd549ff5280b6d9f5328f075d43ee7be",
+   "edited": false
+  },
+  {
+   "id": "minister_胡錦濤_2001472133",
+   "name": "胡錦濤",
+   "label": "half-2",
+   "draftSha256": "784e091e2cdb9f7323e98b91898da628653578acc83ee8bd01240c5e31f3baad",
+   "storedSha256": "784e091e2cdb9f7323e98b91898da628653578acc83ee8bd01240c5e31f3baad",
+   "edited": false
+  },
+  {
+   "id": "minister_周永康_1990217805",
+   "name": "周永康",
+   "label": "half-2",
+   "draftSha256": "0c9f08a2aa3ed3bd671dfdcef17109fba296ced6780879eb81a8564b7bb0126d",
+   "storedSha256": "0c9f08a2aa3ed3bd671dfdcef17109fba296ced6780879eb81a8564b7bb0126d",
+   "edited": false
+  },
+  {
+   "id": "minister_李輔國_1995141803",
+   "name": "李輔國",
+   "label": "half-2",
+   "draftSha256": "f4a33e884ad7714c4a15230681759297fd5341ca4e23e2704374d1b4c2b200dd",
+   "storedSha256": "f4a33e884ad7714c4a15230681759297fd5341ca4e23e2704374d1b4c2b200dd",
+   "edited": false
+  },
+  {
+   "id": "general_王離_306407278",
+   "name": "王離",
+   "label": "half-2",
+   "draftSha256": "e4653c8f28af37be03e1eec07c1de17fe7ecb3f45b5acbcf6e16167d2ee0e6f4",
+   "storedSha256": "e4653c8f28af37be03e1eec07c1de17fe7ecb3f45b5acbcf6e16167d2ee0e6f4",
+   "edited": false
+  },
+  {
+   "id": "general_拔都_306273120",
+   "name": "拔都",
+   "label": "half-2",
+   "draftSha256": "acf8e3ebbe8b1b77c68409694306853197299638e7ef61362213baf3737e80ad",
+   "storedSha256": "acf8e3ebbe8b1b77c68409694306853197299638e7ef61362213baf3737e80ad",
+   "edited": false
+  },
+  {
+   "id": "emperor_蒙哥_1671419661",
+   "name": "蒙哥",
+   "label": "half-2",
+   "draftSha256": "a2230ad8d3551bad523e319832b80ab49813c99a8b36dd5b109d2ac4c9f8bef7",
+   "storedSha256": "a2230ad8d3551bad523e319832b80ab49813c99a8b36dd5b109d2ac4c9f8bef7",
+   "edited": false
+  },
+  {
+   "id": "general_也速該_899527931",
+   "name": "也速該",
+   "label": "half-2",
+   "draftSha256": "8f75abcede24b65c9b6a41878c8f650133af8564d0104962bb636f28bc82d647",
+   "storedSha256": "8f75abcede24b65c9b6a41878c8f650133af8564d0104962bb636f28bc82d647",
+   "edited": false
+  },
+  {
+   "id": "general_札木合_905291254",
+   "name": "札木合",
+   "label": "half-2",
+   "draftSha256": "a3d45a0bb155cefb59c5a1118b795b21058e95c692e6c5ceec376a6ed5e8e634",
+   "storedSha256": "a3d45a0bb155cefb59c5a1118b795b21058e95c692e6c5ceec376a6ed5e8e634",
+   "edited": false
+  },
+  {
+   "id": "general_博爾忽_900505218",
+   "name": "博爾忽",
+   "label": "half-2",
+   "draftSha256": "451815457dc13b160c5eb255315b57def0bfdeef06401b68aafc777f28fb6990",
+   "storedSha256": "451815457dc13b160c5eb255315b57def0bfdeef06401b68aafc777f28fb6990",
+   "edited": false
+  },
+  {
+   "id": "general_拖雷_306274712",
+   "name": "拖雷",
+   "label": "half-2",
+   "draftSha256": "28068fb2c7778289707de78723520f30f226f72c4730e5572b6059116618c11f",
+   "storedSha256": "28068fb2c7778289707de78723520f30f226f72c4730e5572b6059116618c11f",
+   "edited": false
+  },
+  {
+   "id": "general_也先_306094464",
+   "name": "也先",
+   "label": "half-2",
+   "draftSha256": "04393e369df28895eeac55c4cd235fb4877f9898cd62873e27c395bc7f5deff4",
+   "storedSha256": "04393e369df28895eeac55c4cd235fb4877f9898cd62873e27c395bc7f5deff4",
+   "edited": false
+  },
+  {
+   "id": "emperor_李遵頊_281096868",
+   "name": "李遵頊",
+   "label": "half-2",
+   "draftSha256": "7ee1b531c7b310abc673e5178b41313ebf50180b8fe5c67888f5626667a36570",
+   "storedSha256": "7ee1b531c7b310abc673e5178b41313ebf50180b8fe5c67888f5626667a36570",
+   "edited": false
+  },
+  {
+   "id": "general_獨吉思忠_1912050245",
+   "name": "獨吉思忠",
+   "label": "half-2",
+   "draftSha256": "7525e5471077a844954f43cc9f0870c859a967525240f265a588cbd725347c4c",
+   "storedSha256": "7525e5471077a844954f43cc9f0870c859a967525240f265a588cbd725347c4c",
+   "edited": false
+  },
+  {
+   "id": "general_趙葵_306609331",
+   "name": "趙葵",
+   "label": "half-2",
+   "draftSha256": "bd2d1fd9663281a32b3dbd7d4f54445a106937778c3c5b738cbcbd6da09f2c6e",
+   "storedSha256": "bd2d1fd9663281a32b3dbd7d4f54445a106937778c3c5b738cbcbd6da09f2c6e",
+   "edited": false
+  },
+  {
+   "id": "general_撒里台_904988639",
+   "name": "撒里台",
+   "label": "half-2",
+   "draftSha256": "3ec5aa8b65eca856fa9f97ede56470522c0934e70a1ad98eeb1041f577eab6c2",
+   "storedSha256": "3ec5aa8b65eca856fa9f97ede56470522c0934e70a1ad98eeb1041f577eab6c2",
+   "edited": false
+  },
+  {
+   "id": "emperor_脫列哥那_57338737",
+   "name": "脫列哥那",
+   "label": "half-2",
+   "draftSha256": "b0a9d79333479b537f66c9fd5ddc912258abfb31b5f1b180ef55ea591810b11d",
+   "storedSha256": "b0a9d79333479b537f66c9fd5ddc912258abfb31b5f1b180ef55ea591810b11d",
+   "edited": false
+  },
+  {
+   "id": "general_郭侃_306622189",
+   "name": "郭侃",
+   "label": "half-2",
+   "draftSha256": "72bea4ee5c87e5f3179ef761a538315e0f7d9967a66fe7976b745a5d06dacb91",
+   "storedSha256": "72bea4ee5c87e5f3179ef761a538315e0f7d9967a66fe7976b745a5d06dacb91",
+   "edited": false
+  },
+  {
+   "id": "general_張世傑_903130969",
+   "name": "張世傑",
+   "label": "half-2",
+   "draftSha256": "e7d8606cce6ec736f1ee1436d61895795f51b8792dca49f0ca4c5e166a51edd9",
+   "storedSha256": "e7d8606cce6ec736f1ee1436d61895795f51b8792dca49f0ca4c5e166a51edd9",
+   "edited": false
+  },
+  {
+   "id": "minister_陸秀夫_2006576201",
+   "name": "陸秀夫",
+   "label": "half-2",
+   "draftSha256": "09cb0a6cf20713eb25c4341e56e3e25553805d8e0973ba5fda88b7c2730d6abf",
+   "storedSha256": "09cb0a6cf20713eb25c4341e56e3e25553805d8e0973ba5fda88b7c2730d6abf",
+   "edited": false
+  },
+  {
+   "id": "general_唆都_306163566",
+   "name": "唆都",
+   "label": "half-2",
+   "draftSha256": "bd93dd33cdbbd55b96d8b66c60cb295c6f30f24c98cdc84b61d331c94e64ba18",
+   "storedSha256": "bd93dd33cdbbd55b96d8b66c60cb295c6f30f24c98cdc84b61d331c94e64ba18",
+   "edited": false
+  },
+  {
+   "id": "minister_呂端_2003865031",
+   "name": "呂端",
+   "label": "half-2",
+   "draftSha256": "596566912f8e6f239c47151ef9fb5723ea68c871c24d9017684521162ef5b810",
+   "storedSha256": "596566912f8e6f239c47151ef9fb5723ea68c871c24d9017684521162ef5b810",
+   "edited": false
+  },
+  {
+   "id": "minister_王欽若_1997879417",
+   "name": "王欽若",
+   "label": "half-2",
+   "draftSha256": "102be9191822f31ce8b909b5c624135c19de24f09d42a12f6b72d5501bdc1fed",
+   "storedSha256": "102be9191822f31ce8b909b5c624135c19de24f09d42a12f6b72d5501bdc1fed",
+   "edited": false
+  },
+  {
+   "id": "minister_劉太后_1989603539",
+   "name": "劉太后",
+   "label": "half-2",
+   "draftSha256": "7b030d06187dc23f4e6e7f685b2a307697bcde4b02cb7b1eceadb9184399063e",
+   "storedSha256": "7b030d06187dc23f4e6e7f685b2a307697bcde4b02cb7b1eceadb9184399063e",
+   "edited": false
+  },
+  {
+   "id": "minister_韓琦_2004399501",
+   "name": "韓琦",
+   "label": "half-2",
+   "draftSha256": "3bfe9706cb23876199f41ff0389edb0454ecfcb4333334c36241e18388aa4d30",
+   "storedSha256": "3bfe9706cb23876199f41ff0389edb0454ecfcb4333334c36241e18388aa4d30",
+   "edited": false
+  },
+  {
+   "id": "minister_呂惠卿_1990088391",
+   "name": "呂惠卿",
+   "label": "half-2",
+   "draftSha256": "a3fab226254f3b268aed40d205d079bfa0e8e40ef0e13767b7c0dc4fd7e3d8db",
+   "storedSha256": "a3fab226254f3b268aed40d205d079bfa0e8e40ef0e13767b7c0dc4fd7e3d8db",
+   "edited": false
+  },
+  {
+   "id": "minister_張邦昌_1993165953",
+   "name": "張邦昌",
+   "label": "half-2",
+   "draftSha256": "d34890e81dd95c4096926862e9a3f60fbcb17db70c42d1c2ff2d71297b8dbcbe",
+   "storedSha256": "d34890e81dd95c4096926862e9a3f60fbcb17db70c42d1c2ff2d71297b8dbcbe",
+   "edited": false
+  },
+  {
+   "id": "minister_蘇洵_2004256488",
+   "name": "蘇洵",
+   "label": "half-2",
+   "draftSha256": "3bfd84930eb6198de2cf1417bd97b2c1ddfaa94320df026d9c1657120a2b4184",
+   "storedSha256": "3bfd84930eb6198de2cf1417bd97b2c1ddfaa94320df026d9c1657120a2b4184",
+   "edited": false
+  },
+  {
+   "id": "general_劉光世_900038239",
+   "name": "劉光世",
+   "label": "half-2",
+   "draftSha256": "47f73b83a73d43bb643238352b26e3d1c6cab899cda7a9f5a651ef65fad780af",
+   "storedSha256": "47f73b83a73d43bb643238352b26e3d1c6cab899cda7a9f5a651ef65fad780af",
+   "edited": false
+  },
+  {
+   "id": "general_李顯忠_905717064",
+   "name": "李顯忠",
+   "label": "half-2",
+   "draftSha256": "afb8b0766e4e100d148b93824c46da62675d909c26b0804381fb35de78b70d0d",
+   "storedSha256": "afb8b0766e4e100d148b93824c46da62675d909c26b0804381fb35de78b70d0d",
+   "edited": false
+  },
+  {
+   "id": "general_魏勝_306705445",
+   "name": "魏勝",
+   "label": "half-2",
+   "draftSha256": "ab1b0ec02eaa5d781f88f73c039a147aee142db20c9f420dbd0a0f9be3322220",
+   "storedSha256": "ab1b0ec02eaa5d781f88f73c039a147aee142db20c9f420dbd0a0f9be3322220",
+   "edited": false
+  },
+  {
+   "id": "minister_張浚_2003948447",
+   "name": "張浚",
+   "label": "half-2",
+   "draftSha256": "584caa6f1a45e3a9fcb49d578cf56f54362a1dbf50b2bd4b5f738a36f5bed4b2",
+   "storedSha256": "584caa6f1a45e3a9fcb49d578cf56f54362a1dbf50b2bd4b5f738a36f5bed4b2",
+   "edited": false
+  },
+  {
+   "id": "general_王堅_306391185",
+   "name": "王堅",
+   "label": "half-2",
+   "draftSha256": "ec22864750e035f277a8696df23232c483848509630e6fd766a631466c0a7d98",
+   "storedSha256": "ec22864750e035f277a8696df23232c483848509630e6fd766a631466c0a7d98",
+   "edited": false
+  },
+  {
+   "id": "general_呂文煥_900631721",
+   "name": "呂文煥",
+   "label": "half-2",
+   "draftSha256": "8359f4001f69e3f4eddb1d59e19fb89055bfd47f8ffbd1d226a2a1cec900670c",
+   "storedSha256": "8359f4001f69e3f4eddb1d59e19fb89055bfd47f8ffbd1d226a2a1cec900670c",
+   "edited": false
+  },
+  {
+   "id": "general_范文虎_912139283",
+   "name": "范文虎",
+   "label": "half-2",
+   "draftSha256": "5c66c4be89d4ca9fc5cff67f13f8c1a9f8537b1799bbe5632fddb835783d708f",
+   "storedSha256": "5c66c4be89d4ca9fc5cff67f13f8c1a9f8537b1799bbe5632fddb835783d708f",
+   "edited": false
+  },
+  {
+   "id": "general_馮勝_306692518",
+   "name": "馮勝",
+   "label": "half-2",
+   "draftSha256": "93dcade851d1aed6f21d9795e8c582e4b37f059543416784c6c402d675826f76",
+   "storedSha256": "93dcade851d1aed6f21d9795e8c582e4b37f059543416784c6c402d675826f76",
+   "edited": false
+  },
+  {
+   "id": "general_常茂_306232961",
+   "name": "常茂",
+   "label": "half-2",
+   "draftSha256": "053b5a74b1cbe2659decab1b24bf6c6a9950b910f5a57d3962edf377d48e1cfe",
+   "storedSha256": "053b5a74b1cbe2659decab1b24bf6c6a9950b910f5a57d3962edf377d48e1cfe",
+   "edited": false
+  },
+  {
+   "id": "general_鄧愈_306628472",
+   "name": "鄧愈",
+   "label": "half-2",
+   "draftSha256": "69b33aee03242f846949fffd967d7e1756c43a6ae0f93a9a23edb2805a3cfb1e",
+   "storedSha256": "69b33aee03242f846949fffd967d7e1756c43a6ae0f93a9a23edb2805a3cfb1e",
+   "edited": false
+  },
+  {
+   "id": "general_朱權_306298032",
+   "name": "朱權",
+   "label": "half-2",
+   "draftSha256": "3b5a8d6ed5de8f8311891138e7e7819c4b4c79e0dc7de12000c6ab2b6eb52a4d",
+   "storedSha256": "3b5a8d6ed5de8f8311891138e7e7819c4b4c79e0dc7de12000c6ab2b6eb52a4d",
+   "edited": false
+  },
+  {
+   "id": "minister_胡惟庸_2001068736",
+   "name": "胡惟庸",
+   "label": "half-2",
+   "draftSha256": "72423062ceee93ddcf8394475c5a8686768861571f1372f95b6009fba7888d19",
+   "storedSha256": "72423062ceee93ddcf8394475c5a8686768861571f1372f95b6009fba7888d19",
+   "edited": false
+  },
+  {
+   "id": "general_陸仲亨_916732567",
+   "name": "陸仲亨",
+   "label": "half-2",
+   "draftSha256": "3a0227e6b0f392355f263d5aebc96bff4437c3b3ed9c7ed9be238e6f2e88f7db",
+   "storedSha256": "3a0227e6b0f392355f263d5aebc96bff4437c3b3ed9c7ed9be238e6f2e88f7db",
+   "edited": false
+  },
+  {
+   "id": "general_周德興_900626370",
+   "name": "周德興",
+   "label": "half-2",
+   "draftSha256": "92b91b9e27d3db638280606f39c0932d95c799fb2432033051d8c984f93f13a5",
+   "storedSha256": "92b91b9e27d3db638280606f39c0932d95c799fb2432033051d8c984f93f13a5",
+   "edited": false
+  },
+  {
+   "id": "general_鐵鉉_306665323",
+   "name": "鐵鉉",
+   "label": "half-2",
+   "draftSha256": "7983c168db7f9925eb406444ba2718291f1a77ab79070c6794b788c633c35cee",
+   "storedSha256": "7983c168db7f9925eb406444ba2718291f1a77ab79070c6794b788c633c35cee",
+   "edited": false
+  },
+  {
+   "id": "general_平安_306224685",
+   "name": "平安",
+   "label": "half-2",
+   "draftSha256": "dd2332b9367f772f636bef869886ed35ddb4b7f61ddb120370256bb8e807ae25",
+   "storedSha256": "dd2332b9367f772f636bef869886ed35ddb4b7f61ddb120370256bb8e807ae25",
+   "edited": false
+  },
+  {
+   "id": "general_朱能_306303651",
+   "name": "朱能",
+   "label": "half-2",
+   "draftSha256": "1b35b06ed6202a3bcb535e224dd470912821e2af3bf8840fa5d0d4c5f134fb80",
+   "storedSha256": "1b35b06ed6202a3bcb535e224dd470912821e2af3bf8840fa5d0d4c5f134fb80",
+   "edited": false
+  },
+  {
+   "id": "general_鄭和_306625462",
+   "name": "鄭和",
+   "label": "half-2",
+   "draftSha256": "7c5c8afacd63cebc615cb5c7159a4b6750f6389c91e8e9bd0b0e8add41198963",
+   "storedSha256": "7c5c8afacd63cebc615cb5c7159a4b6750f6389c91e8e9bd0b0e8add41198963",
+   "edited": false
+  },
+  {
+   "id": "minister_齊泰_2004456896",
+   "name": "齊泰",
+   "label": "half-2",
+   "draftSha256": "ea8c260a231c160c9bbe623e03f3dd1a3a1fa754a3b789703107efdf4a80412d",
+   "storedSha256": "ea8c260a231c160c9bbe623e03f3dd1a3a1fa754a3b789703107efdf4a80412d",
+   "edited": false
+  },
+  {
+   "id": "general_朱高煦_905712808",
+   "name": "朱高煦",
+   "label": "half-2",
+   "draftSha256": "21cb2fcbc8fd4eaa1cde9f3b6d9a7480c3e1cdb4676237fd6ba7b64860b0a4bf",
+   "storedSha256": "21cb2fcbc8fd4eaa1cde9f3b6d9a7480c3e1cdb4676237fd6ba7b64860b0a4bf",
+   "edited": false
+  },
+  {
+   "id": "emperor_明惠帝_281796828",
+   "name": "明惠帝",
+   "label": "half-2",
+   "draftSha256": "4620274830ab16c2bc02c4cd97e0ce9667de103727a090880b08c098f3abfb72",
+   "storedSha256": "4620274830ab16c2bc02c4cd97e0ce9667de103727a090880b08c098f3abfb72",
+   "edited": false
+  },
+  {
+   "id": "emperor_明宣宗_281839045",
+   "name": "明宣宗",
+   "label": "half-2",
+   "draftSha256": "ecfeaa7255f741988ada1f627baf75de515d88b7010562d1d21f39efc8bcf71f",
+   "storedSha256": "ecfeaa7255f741988ada1f627baf75de515d88b7010562d1d21f39efc8bcf71f",
+   "edited": false
+  },
+  {
+   "id": "emperor_明神宗_281603104",
+   "name": "明神宗",
+   "label": "half-2",
+   "draftSha256": "793bf8717e4e26aee62698359c6f9944fc640018d9c65ad8be444bb3e6619e9f",
+   "storedSha256": "793bf8717e4e26aee62698359c6f9944fc640018d9c65ad8be444bb3e6619e9f",
+   "edited": false
+  },
+  {
+   "id": "minister_汪直_2004055716",
+   "name": "汪直",
+   "label": "half-2",
+   "draftSha256": "c6eed5bdf85e78fee691cfde0a65629219aa3ea1780337abdd771521413a260a",
+   "storedSha256": "c6eed5bdf85e78fee691cfde0a65629219aa3ea1780337abdd771521413a260a",
+   "edited": false
+  },
+  {
+   "id": "general_江彬_306336164",
+   "name": "江彬",
+   "label": "half-2",
+   "draftSha256": "cd0a01bbb16c328d4b2512409c750c6141d95b60708691f87932f89ad09d0ec4",
+   "storedSha256": "cd0a01bbb16c328d4b2512409c750c6141d95b60708691f87932f89ad09d0ec4",
+   "edited": false
+  },
+  {
+   "id": "emperor_明光宗_281921195",
+   "name": "明光宗",
+   "label": "half-2",
+   "draftSha256": "111853463b2c849bd0a47a5236e4b0957a5adeb50ca9cead82631b6d4c39b78a",
+   "storedSha256": "111853463b2c849bd0a47a5236e4b0957a5adeb50ca9cead82631b6d4c39b78a",
+   "edited": false
+  },
+  {
+   "id": "emperor_趙昺_1671343800",
+   "name": "趙昺",
+   "label": "half-2",
+   "draftSha256": "ffbefc24c380cb979584601909ea2683cf9ef002e4fc1f11e67f6be8aaa3a3f0",
+   "storedSha256": "ffbefc24c380cb979584601909ea2683cf9ef002e4fc1f11e67f6be8aaa3a3f0",
+   "edited": false
+  },
+  {
+   "id": "emperor_宋神宗_284189155",
+   "name": "宋神宗",
+   "label": "half-2",
+   "draftSha256": "f59122bce62759f805f1a1f7da0eb67ddddad371ce02e1e8595c3e0a2793880c",
+   "storedSha256": "f59122bce62759f805f1a1f7da0eb67ddddad371ce02e1e8595c3e0a2793880c",
+   "edited": false
+  },
+  {
+   "id": "emperor_咸豐帝_285717026",
+   "name": "咸豐帝",
+   "label": "half-2",
+   "draftSha256": "fbc7cdd6b32187db9bb1a0f74752d70de25ed500c87311878bcf6fbd3e7bfd78",
+   "storedSha256": "fbc7cdd6b32187db9bb1a0f74752d70de25ed500c87311878bcf6fbd3e7bfd78",
+   "edited": false
+  },
+  {
+   "id": "general_楊鎬_306325081",
+   "name": "楊鎬",
+   "label": "half-2",
+   "draftSha256": "7ed501d7986fc6b2b44185b9947cea198f65791fc583bebc03e2d3b9754007bb",
+   "storedSha256": "7ed501d7986fc6b2b44185b9947cea198f65791fc583bebc03e2d3b9754007bb",
+   "edited": false
+  },
+  {
+   "id": "general_劉鋌_306144282",
+   "name": "劉鋌",
+   "label": "half-2",
+   "draftSha256": "dd4be2f075e9478c692eb839fb1b34ebceafc214fe864b9079ff4c1d32f6b1f6",
+   "storedSha256": "dd4be2f075e9478c692eb839fb1b34ebceafc214fe864b9079ff4c1d32f6b1f6",
+   "edited": false
+  },
+  {
+   "id": "general_阿濟格_916945637",
+   "name": "阿濟格",
+   "label": "half-2",
+   "draftSha256": "9d31f2ddc950c0356cdcab3cede36b97ee02adc5a01dfc1044bccd31bae74b60",
+   "storedSha256": "9d31f2ddc950c0356cdcab3cede36b97ee02adc5a01dfc1044bccd31bae74b60",
+   "edited": false
+  },
+  {
+   "id": "general_尼堪_306206245",
+   "name": "尼堪",
+   "label": "half-2",
+   "draftSha256": "ba00b514d18c4ab5e707196e9678531a76e85e9506f3a37b2b419fbf8c0a2e10",
+   "storedSha256": "ba00b514d18c4ab5e707196e9678531a76e85e9506f3a37b2b419fbf8c0a2e10",
+   "edited": false
+  },
+  {
+   "id": "minister_福隆安_1999692792",
+   "name": "福隆安",
+   "label": "half-2",
+   "draftSha256": "4251b701a91770c4c0cccc1c585dd5c3e15323afcf06bb748b7ae9d28acbfc8f",
+   "storedSha256": "4251b701a91770c4c0cccc1c585dd5c3e15323afcf06bb748b7ae9d28acbfc8f",
+   "edited": false
+  },
+  {
+   "id": "minister_劉坤一_1989587915",
+   "name": "劉坤一",
+   "label": "half-2",
+   "draftSha256": "cc440f012474a12828f7ea7565a66e3387c296d48bc75161a4c7a34b5c603353",
+   "storedSha256": "cc440f012474a12828f7ea7565a66e3387c296d48bc75161a4c7a34b5c603353",
+   "edited": false
+  },
+  {
+   "id": "general_丁汝昌_899144505",
+   "name": "丁汝昌",
+   "label": "half-2",
+   "draftSha256": "ba7dfcca9956910ee3fd8649e03ae86551301c8303f289faef33c3539c5490cd",
+   "storedSha256": "ba7dfcca9956910ee3fd8649e03ae86551301c8303f289faef33c3539c5490cd",
+   "edited": false
+  },
+  {
+   "id": "general_毌丘儉_906228454",
+   "name": "毌丘儉",
+   "label": "half-2",
+   "draftSha256": "4d14ac318da6e1c75b70fffa88abc9fb8af61768c780f3469c80d01e6d50a440",
+   "storedSha256": "4d14ac318da6e1c75b70fffa88abc9fb8af61768c780f3469c80d01e6d50a440",
+   "edited": false
+  },
+  {
+   "id": "general_諸葛誕_914342587",
+   "name": "諸葛誕",
+   "label": "half-2",
+   "draftSha256": "462edeb4744765ed6a5bb5ce26ab393920d377b1bfa60d940582ef1c56b6e9ef",
+   "storedSha256": "462edeb4744765ed6a5bb5ce26ab393920d377b1bfa60d940582ef1c56b6e9ef",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬朗_1990473033",
+   "name": "司馬朗",
+   "label": "half-2",
+   "draftSha256": "4bc7fdd54a3ddda5d475bfb7f05425d465b9e75c1723e0890482fed6e210843a",
+   "storedSha256": "4bc7fdd54a3ddda5d475bfb7f05425d465b9e75c1723e0890482fed6e210843a",
+   "edited": false
+  },
+  {
+   "id": "minister_司馬防_1990485092",
+   "name": "司馬防",
+   "label": "half-2",
+   "draftSha256": "a15b2a79df9f038861984cf65e9c12c6a84bc0e26e252ef15dfb0530d45a223f",
+   "storedSha256": "a15b2a79df9f038861984cf65e9c12c6a84bc0e26e252ef15dfb0530d45a223f",
+   "edited": false
+  },
+  {
+   "id": "general_司馬望_900971792",
+   "name": "司馬望",
+   "label": "half-2",
+   "draftSha256": "d97718e33721002c3477c6960e37fcca7489ec9518ef5aa6059184eacf6374c1",
+   "storedSha256": "d97718e33721002c3477c6960e37fcca7489ec9518ef5aa6059184eacf6374c1",
+   "edited": false
+  },
+  {
+   "id": "general_王凌_306389592",
+   "name": "王凌",
+   "label": "half-2",
+   "draftSha256": "fc32ebe908a6c41365d4922f51d6b9e9758913e9309f9a915a78e05aa2d9361c",
+   "storedSha256": "fc32ebe908a6c41365d4922f51d6b9e9758913e9309f9a915a78e05aa2d9361c",
+   "edited": false
+  },
+  {
+   "id": "minister_張蒼_2003954433",
+   "name": "張蒼",
+   "label": "half-2",
+   "draftSha256": "0ac2e43575a61d48ec0d175534a7b4320611922f20cdda20573190824759c283",
+   "storedSha256": "0ac2e43575a61d48ec0d175534a7b4320611922f20cdda20573190824759c283",
+   "edited": false
+  },
+  {
+   "id": "minister_汪廣洋_1996021976",
+   "name": "汪廣洋",
+   "label": "half-2",
+   "draftSha256": "040a1539f900904705fab701993fe62b55b7f8e2993684813c91c925c3b82ccc",
+   "storedSha256": "040a1539f900904705fab701993fe62b55b7f8e2993684813c91c925c3b82ccc",
+   "edited": false
+  },
+  {
+   "id": "general_石苞_306437122",
+   "name": "石苞",
+   "label": "half-2",
+   "draftSha256": "fc886409b796438e4bfb037397b85e043ef0114197e0339261692d645bd81353",
+   "storedSha256": "fc886409b796438e4bfb037397b85e043ef0114197e0339261692d645bd81353",
+   "edited": false
+  },
+  {
+   "id": "emperor_高演_1671236413",
+   "name": "高演",
+   "label": "half-2",
+   "draftSha256": "886ab08eb1258ecc37d89cbd0cad4fc1838ec017551328105bc2f47a3c5d9478",
+   "storedSha256": "886ab08eb1258ecc37d89cbd0cad4fc1838ec017551328105bc2f47a3c5d9478",
+   "edited": false
+  },
+  {
+   "id": "emperor_高湛_1671236598",
+   "name": "高湛",
+   "label": "half-2",
+   "draftSha256": "3db0f62c331e43ce7320f0ff989b73bee1f97bc47910fb320a7b7bc8ccb38e2c",
+   "storedSha256": "3db0f62c331e43ce7320f0ff989b73bee1f97bc47910fb320a7b7bc8ccb38e2c",
+   "edited": false
+  },
+  {
+   "id": "minister_楊愔_2004025316",
+   "name": "楊愔",
+   "label": "half-2",
+   "draftSha256": "61c864f580dae379f4046bee1d992fc3a7a0001f7900dcab4ab64628ac0734bb",
+   "storedSha256": "61c864f580dae379f4046bee1d992fc3a7a0001f7900dcab4ab64628ac0734bb",
+   "edited": false
+  },
+  {
+   "id": "minister_高湝_2004421983",
+   "name": "高湝",
+   "label": "half-2",
+   "draftSha256": "391f1e0ce485ea5e79a32c25831318fb309c3e2d2595406e68b944b91021d121",
+   "storedSha256": "391f1e0ce485ea5e79a32c25831318fb309c3e2d2595406e68b944b91021d121",
+   "edited": false
+  },
+  {
+   "id": "general_安慶緒_902392974",
+   "name": "安慶緒",
+   "label": "half-2",
+   "draftSha256": "1b1a03b878da9368001effe091564a8b3acbb41fc746fdee44d542516f996251",
+   "storedSha256": "1b1a03b878da9368001effe091564a8b3acbb41fc746fdee44d542516f996251",
+   "edited": false
+  },
+  {
+   "id": "emperor_元脩_1671815731",
+   "name": "元脩",
+   "label": "half-2",
+   "draftSha256": "016472a776ee5dbd3b98f00928ba9592d2c90acbf5e3cd563fa2af98df169a54",
+   "storedSha256": "016472a776ee5dbd3b98f00928ba9592d2c90acbf5e3cd563fa2af98df169a54",
+   "edited": false
+  },
+  {
+   "id": "minister_靈太后_2006516178",
+   "name": "靈太后",
+   "label": "half-2",
+   "draftSha256": "8922197070c5e586de95a8b47f4c40df38b7f2146d92e4466c26314a3ca2f91f",
+   "storedSha256": "8922197070c5e586de95a8b47f4c40df38b7f2146d92e4466c26314a3ca2f91f",
+   "edited": false
+  },
+  {
+   "id": "emperor_元寶炬_286946478",
+   "name": "元寶炬",
+   "label": "half-2",
+   "draftSha256": "fe6af80a75bb65f80c0fa09e37ea1bed9323a571bbda35ed9552c66807e07675",
+   "storedSha256": "fe6af80a75bb65f80c0fa09e37ea1bed9323a571bbda35ed9552c66807e07675",
+   "edited": false
+  },
+  {
+   "id": "general_頡利可汗_1632539801",
+   "name": "頡利可汗",
+   "label": "half-2",
+   "draftSha256": "8ef1c67b873cdd4208911391b4e41624f612425c8ce50c4b1c9f2f1462db3789",
+   "storedSha256": "8ef1c67b873cdd4208911391b4e41624f612425c8ce50c4b1c9f2f1462db3789",
+   "edited": false
+  },
+  {
+   "id": "general_袁紹_306567055",
+   "name": "袁紹",
+   "label": "half-2",
+   "draftSha256": "c6e93b7b676c75201fcabb8b8f4386e563795a26e044e381eb71a99b0ba5159b",
+   "storedSha256": "c6e93b7b676c75201fcabb8b8f4386e563795a26e044e381eb71a99b0ba5159b",
+   "edited": false
+  },
+  {
+   "id": "general_种世衡_909687745",
+   "name": "种世衡",
+   "label": "half-2",
+   "draftSha256": "daa7037a68c4e9343a71b397e8287f32aaaf98bc062fcdf792cd3167fb9ebf65",
+   "storedSha256": "daa7037a68c4e9343a71b397e8287f32aaaf98bc062fcdf792cd3167fb9ebf65",
+   "edited": false
+  },
+  {
+   "id": "general_孫堅_306199729",
+   "name": "孫堅",
+   "label": "half-2",
+   "draftSha256": "deeaae1b48668425fdea4e87b01c0138781853741b792cbc187c36dc61ab5204",
+   "storedSha256": "deeaae1b48668425fdea4e87b01c0138781853741b792cbc187c36dc61ab5204",
+   "edited": false
+  }
+ ]
+}
