@@ -248,7 +248,9 @@ async function runChecks(ctx, manifest) {
   if (ctx.source.sha256 !== manifest.source.sha256) throw Error(`檢查要用建立這批時的同一份資料（${manifest.source.label}）；--live 給同一個檔案`);
   if (sha256(ctx.ref) !== manifest.rankingRefSha256 || ctx.templateSha256 !== manifest.originalPrompt.sha256) throw Error('評級參考表或原 PROMPT 跟建立這批時不同');
   const docs = await loadArchive();
-  const ref = new Map(ctx.people.map(p => [p.name, p.refRank]));
+  // name -> ranks: the live table can list the same name twice (閻錫山 as general B+ and as minister A-).
+  const ref = new Map();
+  for (const p of ctx.people) ref.set(p.name, [...(ref.get(p.name) || []), p.refRank]);
   const byId = new Map(ctx.people.map(p => [p.id, p]));
   const out = [];
   for (const item of manifest.items) {

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { repo, loadSource, loadPeople } from './lib.mjs';
+import { repo, RANKS, loadSource, loadPeople } from './lib.mjs';
 import { checkDraft, normalize, loadArchive, findQuote } from './check.mjs';
 
 // A published 校準評級 (漢宣帝, written through the website) is the known-good base.
@@ -101,6 +101,41 @@ test('short names and table aliases: right rank passes, wrong rank fails', async
   assert.ok(codes(bad).includes('rank_mismatch'));
   const unknown = await run(good.replace('### 第三步', '前秦苻堅(B+)可作旁證。\n### 第三步'));
   assert.ok(unknown.warnings.some(w => w.code === 'rank_mention_not_in_table'));
+});
+
+test('a person with two entries (將領 and 名臣): either rank passes, a third fails', async () => {
+  const twin = [...ref.keys()].find(n => /[（(]名臣[）)]$/.test(n) && ref.has(n.replace(/[（(]名臣[）)]$/, '')) && ref.get(n) !== ref.get(n.replace(/[（(]名臣[）)]$/, '')));
+  assert.ok(twin, 'table has someone listed as general and as minister with different ranks');
+  const base = twin.replace(/[（(]名臣[）)]$/, '');
+  const [r1, r2] = [ref.get(base), ref.get(twin)];
+  const other = RANKS.find(r => r !== r1 && r !== r2);
+  for (const t of [`${base}（${r1}）`, `${base}（${r2}）`, `${base}名臣（${r2}）`, `${base}（名臣）（${r2}）`, `${base}將領版（${r1}）`]) {
+    const r = await run(good.replace('### 第三步', `對照${t}。\n### 第三步`));
+    assert.deepEqual(r.errors, [], t);
+    assert.ok(!r.warnings.some(w => w.code === 'rank_mention_not_in_table'), `${t} ${JSON.stringify(r.warnings)}`);
+  }
+  for (const t of [`${base}名臣（${other}）`, `${base}（名臣）（${other}）`, `${base}（${other}）`]) {
+    const r = await run(good.replace('### 第三步', `對照${t}。\n### 第三步`));
+    assert.ok(codes(r).includes('rank_mismatch'), t);
+  }
+  // Writing about the minister entry, its own name with the general's rank is not checked.
+  const self = await run(good.replace('### 第三步', `${base}（${r1}）的戰功不計入。\n### 第三步`), { person: { name: twin, rank: r2 } });
+  assert.deepEqual(self.errors, []);
+});
+
+test('the same exact name twice in the live table (閻錫山 B+ and A-)', async () => {
+  const dup = new Map(ref); dup.set('測試同名', ['B+', 'A-']);
+  assert.deepEqual((await run(good.replace('### 第三步', '對照測試同名（B+）與測試同名（A-）。\n### 第三步'), { ref: dup })).errors, []);
+  assert.ok(codes(await run(good.replace('### 第三步', '對照測試同名（C）。\n### 第三步'), { ref: dup })).includes('rank_mismatch'));
+});
+
+test('a temple name matching only the tail of a table name is a warning, not an error', async () => {
+  const tails = [...ref.keys()].filter(n => n.replace(/[（(][^）)]*[）)]/g, '').endsWith('世宗'));
+  assert.ok(tails.length && !tails.includes('世宗'), 'table has X世宗 but no bare 世宗');
+  const rank = RANKS.find(r => !tails.some(n => ref.get(n) === r));
+  const r = await run(good.replace('### 第三步', `金朝世宗（${rank}）開創大定之治。\n### 第三步`));
+  assert.ok(!codes(r).includes('rank_mismatch'), JSON.stringify(r.errors));
+  assert.ok(r.warnings.some(w => w.code === 'rank_mention_ambiguous'));
 });
 
 test('a short label after a book title is not checked as a quotation', async () => {
