@@ -58,7 +58,7 @@ cd analysis-deep-batch; npm.cmd test                                    # 檢查
 
 ## 上線（`publish.mjs`）
 
-只新增 `modifiedLegends[id].deepAnalysis`：已有校準評級的人（含只有空白的算缺）一律不動，評級、稱號、標籤也不動；評級變動要秉宸在網站上自己按套用。寫入走已登入的 wrangler，直接改 D1，不經網站 API、不需要網站密碼。
+`plan` 只新增 `modifiedLegends[id].deepAnalysis`：已有校準評級的人（含只有空白的算缺）一律不動，評級、稱號、標籤也不動。`plan-ranks` 另外把建議的評級照網站「套用」只勾評級的做法寫進去（見下面「評級變動」）。寫入走已登入的 wrangler，直接改 D1，不經網站 API、不需要網站密碼。
 
 ```
 # 在 cloudflare/ 底下，正式站唯讀拉一份（同時是備份），放 private/
@@ -87,3 +87,31 @@ wrangler d1 execute dynasty-data --remote --file <絕對路徑>/private/N/publis
 | `private/publish/`、`private/<N>/` | 寫入前的正式站備份、計畫後的整份文件、SQL、讀回 | 否 |
 
 publish-1（2026-12-04）：r105 → r106，574 篇，讀回與計畫逐位元相同。寫入前的整份正式資料備份在 `private/publish/chunks-before.json`、`meta-before.json`（只在本機）。
+
+### 評級變動（`plan-ranks`）
+
+```
+node analysis-deep-batch/publish.mjs plan-ranks --name N --labels probe-1,half-1,half-2 --before-meta … --before-chunks … [--skip 甲,乙] --owner-decision "…"
+```
+
+本機演練、正式寫入、`verify` 都跟上面一樣。
+
+- **照網站「套用」只勾評級的寫法**（`backend/index.html` 的 `applyDeepSuggestions`）：
+  - 自訂人物改 `customLegends[i].rank`；
+  - 內建人物改 `modifiedLegends[id].rank`；
+  - 稱號、標籤、簡評、判詞都不動。
+- **只收檢查全過的草稿**。每個人都要通過三項比對：
+  - 草稿的「原評級」等於網站現在顯示的評級（`modifiedLegends` 蓋過原資料的那套合併）。對不上就停，代表草稿寫好後評級被改過。
+  - 已上線那篇用網站自己的 `【建議定案】` 解析，讀出來的建議等於要套的評級。
+  - 自訂人物若在 `modifiedLegends` 也有評級，就拒絕，因為套用了畫面也不會變。
+- **整份文件的檢查**：
+  - 除了目標的評級以外，整份文件逐位元相同；
+  - 用網站自己的驗證規則驗過；
+  - 每個目標套完後顯示的就是新評級。
+- `verify` 比對整份文件與計畫相同，並逐一確認每人顯示的評級等於計畫。
+
+**ranks-1（2026-12-05）**
+- **結果**：r106 → r107，套用 69 人（升 14、降 55）。其中 54 人是自訂人物、15 人是內建人物。
+- **驗證**：讀回與計畫逐位元相同；網站上顯示的也是新評級。
+- **跳過兩人**：李安全、李遵頊兩篇都建議 D → C-，但各自都以對方留在 D 為前提，互相矛盾，所以先不套，等秉宸決定。
+- **備份**：寫入前的正式資料在 `private/ranks-1/chunks-before.json`、`meta-before.json`（只在本機）。
