@@ -1,8 +1,10 @@
 // Publishes checked 校準評級 drafts into the live userdata document (D1 `dynasty-data`).
-// Only modifiedLegends[id].deepAnalysis is added, and only where it is missing; nothing else changes.
+// plan: only modifiedLegends[id].deepAnalysis is added, and only where it is missing; nothing else changes.
+// plan-ranks: the suggested rank is applied the way the site's 套用 button does it (rank only); nothing else changes.
 // No credentials: the SQL is run with the already-logged-in Wrangler, the way the original migration was.
 //
-//   node analysis-deep-batch/publish.mjs plan   --name N --labels probe-1,half-1,half-2 --before-meta M --before-chunks C
+//   node analysis-deep-batch/publish.mjs plan       --name N --labels probe-1,half-1,half-2 --before-meta M --before-chunks C
+//   node analysis-deep-batch/publish.mjs plan-ranks --name N --labels probe-1,half-1,half-2 --before-meta M --before-chunks C [--skip 甲,乙]
 //        → private/<N>/publish.sql (+ seed-local.sql for a local rehearsal), runs/<N>/dry-run.json
 //   node analysis-deep-batch/publish.mjs verify --name N --after-meta M --after-chunks C [--local]
 //        → runs/<N>/apply.json (or local-rehearsal.json): read-back equals the planned document
@@ -16,7 +18,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { here, sha256 } from './lib.mjs';
+import { here, sha256, RANKS, loadStaticLegends } from './lib.mjs';
 
 const { validateUserPatch, userSnapshot, USER_FIELDS } = await import(new URL('../cloudflare/src/contracts.mjs', import.meta.url));
 const { MAX_DOCUMENT_BYTES } = await import(new URL('../cloudflare/src/d1-store.mjs', import.meta.url));
@@ -79,6 +81,55 @@ export function unaffectedEqual(before, after, ids) {
   return isDeepStrictEqual(a, b);
 }
 
+// The rank the site's 套用 panel would offer for this text (renderApplyPanel in backend/index.html).
+export function siteSuggestedRank(text) {
+  const m = text.match(/【建議定案】([\s\S]+)$/);
+  const section = m ? m[1] : text.slice(-400);
+  const r = section.match(/評級[：:]\*{0,2}\s*(.+?)(?=\s*(?:稱號|標籤|簡評|判詞)[：:]|[\n\r]|$)/);
+  return r ? r[1].replace(/\*\*/g, '').trim() : null;
+}
+
+// changes: [{ id, from, to }]. Same writes as the site's applyDeepSuggestions with only 評級 ticked:
+// a custom legend gets customLegends[i].rank, anyone else modifiedLegends[id].rank. Refuses when the rank the
+// site shows now is not `from` (changed since the draft was written).
+export function planRanks(before, changes, staticRank) {
+  const ids = changes.map(c => c.id);
+  if (new Set(ids).size !== ids.length) throw Error('duplicate target');
+  const mods = before.modifiedLegends || {}, customs = before.customLegends || [];
+  const next = { ...before, modifiedLegends: { ...mods }, revision: before.revision + 1 };
+  if (before.customLegends) next.customLegends = [...customs];
+  for (const c of changes) {
+    if (!RANKS.includes(c.to)) throw Error(`${c.id}: ${c.to} is not a rank`);
+    if (c.to === c.from) throw Error(`${c.id}: no change`);
+    const ci = customs.findIndex(l => l.id === c.id);
+    const baseRank = ci >= 0 ? customs[ci].rank : staticRank.get(c.id);
+    if (baseRank === undefined) throw Error(`${c.id}: not in the library`);
+    const shown = mods[c.id]?.rank || baseRank;
+    if (shown !== c.from) throw Error(`${c.id}: the site shows ${shown}, the draft assumed ${c.from}`);
+    if (ci >= 0) {
+      if (mods[c.id]?.rank) throw Error(`${c.id}: custom legend with a modified rank; 套用 would not change what the site shows`);
+      next.customLegends[ci] = { ...customs[ci], rank: c.to };
+    } else next.modifiedLegends[c.id] = { ...(mods[c.id] || {}), rank: c.to };
+  }
+  return next;
+}
+
+// Everything except the targets' rank must be identical.
+export function onlyRanksChanged(before, after, ids) {
+  const a = structuredClone(after), b = structuredClone(before);
+  delete a.revision; delete b.revision;
+  const restore = (x, y) => { if (y && Object.hasOwn(y, 'rank')) x.rank = y.rank; else delete x.rank; };
+  for (const id of ids) {
+    const ai = (a.customLegends || []).findIndex(l => l.id === id);
+    if (ai >= 0) { if (b.customLegends?.[ai]?.id !== id) return false; restore(a.customLegends[ai], b.customLegends[ai]); continue; }
+    if (!a.modifiedLegends?.[id]) return false;
+    const had = Object.hasOwn(b.modifiedLegends || {}, id);
+    restore(a.modifiedLegends[id], b.modifiedLegends?.[id]);
+    if (!had && !Object.keys(a.modifiedLegends[id]).length) delete a.modifiedLegends[id];
+  }
+  return isDeepStrictEqual(a, b);
+}
+
 export function buildSql({ oldVersion, oldRevision, oldChunks, newVersion, newRevision, chunks, timestamp }) {
   const guard = '_deep_analysis_publish_guard';
   const s = [
@@ -95,8 +146,57 @@ export function buildSql({ oldVersion, oldRevision, oldChunks, newVersion, newRe
 }
 
 async function libraryIds(doc) {
-  const { loadStaticLegends } = await import('./lib.mjs');
   return new Set([...(await loadStaticLegends()).map(l => l.id), ...doc.customLegends.map(l => l.id)]);
+}
+
+// The rank the site shows (refreshData: modifiedLegends overrides static and custom legends alike).
+export function shownRank(doc, staticRank, id) {
+  const custom = (doc.customLegends || []).find(l => l.id === id);
+  return doc.modifiedLegends?.[id]?.rank || (custom ? custom.rank : staticRank.get(id));
+}
+
+// Suggested rank changes from the checked drafts. The live deepAnalysis must offer the same rank in the
+// site's 套用 panel, so what is applied is exactly what pressing 套用 would apply.
+async function collectRankChanges(labels, doc) {
+  const out = [];
+  for (const label of labels) {
+    const manifest = await readJson(resolve(here, 'runs', label, 'manifest.json'));
+    const check = await readJson(resolve(here, 'runs', label, 'check.json'));
+    for (const item of manifest.items) {
+      const c = check.results.find(r => r.id === item.id);
+      if (!c?.ok) throw Error(`${label} ${item.name}: check did not pass`);
+      if (!c.facts.rankChange) continue;
+      const [from, to] = c.facts.rankChange.split(' → ');
+      if (c.facts.verdict?.rank !== to) throw Error(`${label} ${item.name}: verdict ${c.facts.verdict?.rank} != ${to}`);
+      const live = siteSuggestedRank(doc.modifiedLegends?.[item.id]?.deepAnalysis ?? '');
+      if (live !== to) throw Error(`${label} ${item.name}: the site's 套用 panel would offer ${live}, not ${to}`);
+      out.push({ id: item.id, name: item.name, label, from, to });
+    }
+  }
+  return out;
+}
+
+// Shared by plan and plan-ranks: the site's own save validation, chunking, SQL for production and for a local rehearsal.
+async function writePlan({ meta, raw, before, after, privDir }) {
+  const patch = Object.fromEntries(USER_FIELDS.filter(k => Object.hasOwn(after, k)).map(k => [k, after[k]]));
+  validateUserPatch({ ...patch, revision: before.revision });
+  userSnapshot(after);
+  const source = JSON.stringify(after);
+  if (Buffer.byteLength(source) > MAX_DOCUMENT_BYTES) throw Error('document over 32 MiB');
+  const chunks = splitChunks(source);
+  if (chunks.join('') !== source) throw Error('chunking lost data');
+  const plan = { oldVersion: meta.version, oldRevision: meta.revision, oldChunks: meta.chunks, newVersion: randomUUID(), newRevision: after.revision, chunks, timestamp: new Date().toISOString() };
+  await mkdir(privDir, { recursive: true });
+  await writeFile(resolve(privDir, 'publish.sql'), buildSql(plan));
+  await writeFile(resolve(privDir, 'planned-after.json'), source);
+  // Local rehearsal: the same before-document under the same version, chunked the same way.
+  const seed = splitChunks(raw);
+  await writeFile(resolve(privDir, 'seed-local.sql'), [
+    `INSERT INTO workspace_documents (id, revision, version, chunks, updated_at) VALUES (${lit(DOC_ID)}, ${meta.revision}, ${lit(meta.version)}, ${seed.length}, ${lit(meta.updated_at)});`,
+    ...seed.map((c, i) => `INSERT INTO workspace_chunks (document_id, version, chunk_index, content) VALUES (${lit(DOC_ID)}, ${lit(meta.version)}, ${i}, ${lit(c)});`)].join('\n') + '\n');
+  // The rehearsal seeds the before-document in seed.length chunks, so its guard must expect that count.
+  await writeFile(resolve(privDir, 'publish-local.sql'), buildSql({ ...plan, oldChunks: seed.length }));
+  return { plan, source, chunks };
 }
 
 async function collectDrafts(labels) {
@@ -123,7 +223,7 @@ const argv = process.argv.slice(2);
 const cmd = argv[0];
 const opt = n => { const i = argv.indexOf(`--${n}`); return i < 0 ? undefined : argv[i + 1]; };
 const name = opt('name');
-if (!cmd || !name || !/^[a-z0-9-]{1,40}$/.test(name)) { console.error('usage: publish.mjs <plan|verify> --name <a-z0-9-> ...'); process.exit(2); }
+if (!cmd || !name || !/^[a-z0-9-]{1,40}$/.test(name)) { console.error('usage: publish.mjs <plan|plan-ranks|verify> --name <a-z0-9-> ...'); process.exit(2); }
 const runDir = resolve(here, 'runs', name), privDir = resolve(here, 'private', name);
 if (cmd === 'plan') {
   if (existsSync(resolve(runDir, 'dry-run.json'))) throw Error(`runs/${name}/dry-run.json exists; use a new --name`);
@@ -133,25 +233,8 @@ if (cmd === 'plan') {
   const drafts = await collectDrafts(labels);
   const after = planDocument(before, drafts, await libraryIds(before));
   if (!unaffectedEqual(before, after, drafts.map(d => d.id))) throw Error('something besides the targets changed');
-  // The website's own save validation must accept the new document.
-  const patch = Object.fromEntries(USER_FIELDS.filter(k => Object.hasOwn(after, k)).map(k => [k, after[k]]));
-  validateUserPatch({ ...patch, revision: before.revision });
-  userSnapshot(after);
-  const source = JSON.stringify(after);
-  if (Buffer.byteLength(source) > MAX_DOCUMENT_BYTES) throw Error('document over 32 MiB');
-  const chunks = splitChunks(source);
-  if (chunks.join('') !== source) throw Error('chunking lost data');
-  const plan = { oldVersion: meta.version, oldRevision: meta.revision, oldChunks: meta.chunks, newVersion: randomUUID(), newRevision: after.revision, chunks, timestamp: new Date().toISOString() };
-  await mkdir(privDir, { recursive: true }); await mkdir(runDir, { recursive: true });
-  await writeFile(resolve(privDir, 'publish.sql'), buildSql(plan));
-  await writeFile(resolve(privDir, 'planned-after.json'), source);
-  // Local rehearsal: the same before-document under the same version, chunked the same way.
-  const seed = splitChunks(raw);
-  await writeFile(resolve(privDir, 'seed-local.sql'), [
-    `INSERT INTO workspace_documents (id, revision, version, chunks, updated_at) VALUES (${lit(DOC_ID)}, ${meta.revision}, ${lit(meta.version)}, ${seed.length}, ${lit(meta.updated_at)});`,
-    ...seed.map((c, i) => `INSERT INTO workspace_chunks (document_id, version, chunk_index, content) VALUES (${lit(DOC_ID)}, ${lit(meta.version)}, ${i}, ${lit(c)});`)].join('\n') + '\n');
-  // The rehearsal seeds the before-document in seed.length chunks, so its guard must expect that count.
-  await writeFile(resolve(privDir, 'publish-local.sql'), buildSql({ ...plan, oldChunks: seed.length }));
+  const { plan, source, chunks } = await writePlan({ meta, raw, before, after, privDir });
+  await mkdir(runDir, { recursive: true });
   const report = {
     format: 'dynasty-deep-analysis-publish', schemaVersion: 1, mode: 'dry-run', name, plannedAt: plan.timestamp,
     field: 'modifiedLegends[id].deepAnalysis', onlyAddsMissing: true, labels,
@@ -165,15 +248,46 @@ if (cmd === 'plan') {
   };
   await writeFile(resolve(runDir, 'dry-run.json'), json(report));
   console.log(JSON.stringify({ targets: report.targets, before: report.before.revision, after: report.after.revision, chunks: chunks.length, bytes: report.after.bytes, sql: `private/${name}/publish.sql` }));
+} else if (cmd === 'plan-ranks') {
+  if (existsSync(resolve(runDir, 'dry-run.json'))) throw Error(`runs/${name}/dry-run.json exists; use a new --name`);
+  const labels = opt('labels').split(',');
+  const skip = (opt('skip') || '').split(',').filter(Boolean);
+  const { meta, raw, doc: before } = assemble(await readJson(opt('before-meta')), await readJson(opt('before-chunks')));
+  if (meta.revision !== before.revision) throw Error('metadata revision differs from the document');
+  const staticRank = new Map((await loadStaticLegends()).map(l => [l.id, l.rank]));
+  const suggested = await collectRankChanges(labels, before);
+  for (const n of skip) if (!suggested.some(s => s.name === n)) throw Error(`--skip ${n}: not among the suggested changes`);
+  const changes = suggested.filter(s => !skip.includes(s.name));
+  const after = planRanks(before, changes, staticRank);
+  if (!onlyRanksChanged(before, after, changes.map(c => c.id))) throw Error('something besides the targets\' rank changed');
+  if (changes.some(c => shownRank(after, staticRank, c.id) !== c.to)) throw Error('a planned rank would not show on the site');
+  const { plan, source, chunks } = await writePlan({ meta, raw, before, after, privDir });
+  await mkdir(runDir, { recursive: true });
+  const isCustom = id => (before.customLegends || []).some(l => l.id === id);
+  const report = {
+    format: 'dynasty-deep-analysis-publish', schemaVersion: 1, mode: 'dry-run', name, plannedAt: plan.timestamp,
+    field: 'rank', appliedAs: 'site 套用 with only 評級 ticked: customLegends[i].rank for custom legends, modifiedLegends[id].rank otherwise', labels,
+    before: { revision: meta.revision, version: meta.version, chunks: meta.chunks, updatedAt: meta.updated_at, sha256: sha256(raw), bytes: Buffer.byteLength(raw) },
+    after: { revision: plan.newRevision, version: plan.newVersion, chunks: chunks.length, sha256: sha256(source), bytes: Buffer.byteLength(source) },
+    targets: changes.length, up: changes.filter(c => RANKS.indexOf(c.to) < RANKS.indexOf(c.from)).length, down: changes.filter(c => RANKS.indexOf(c.to) > RANKS.indexOf(c.from)).length,
+    onlyRankChanged: true, websiteValidationPassed: true, ownerDecision: opt('owner-decision') || null,
+    people: changes.map(c => ({ ...c, record: isCustom(c.id) ? 'customLegends' : 'modifiedLegends' })),
+    skipped: suggested.filter(s => skip.includes(s.name)),
+  };
+  await writeFile(resolve(runDir, 'dry-run.json'), json(report));
+  console.log(JSON.stringify({ targets: report.targets, up: report.up, down: report.down, skipped: report.skipped.map(s => s.name), custom: report.people.filter(p => p.record === 'customLegends').length, before: report.before.revision, after: report.after.revision, chunks: chunks.length, sql: `private/${name}/publish.sql` }));
 } else if (cmd === 'verify') {
   const local = argv.includes('--local');
   const dry = await readJson(resolve(runDir, 'dry-run.json'));
   const { meta, raw, doc } = assemble(await readJson(opt('after-meta')), await readJson(opt('after-chunks')));
   const planned = await readFile(resolve(privDir, 'planned-after.json'), 'utf8');
+  const staticRank = dry.field === 'rank' ? new Map((await loadStaticLegends()).map(l => [l.id, l.rank])) : null;
   const v = {
     versionMatches: meta.version === dry.after.version, revisionMatches: meta.revision === dry.after.revision && doc.revision === dry.after.revision,
     documentEqualsPlan: raw === planned, sha256: sha256(raw),
-    targetsStored: dry.people.filter(p => sha256(doc.modifiedLegends[p.id]?.deepAnalysis ?? '') === p.storedSha256).length,
+    targetsStored: dry.field === 'rank'
+      ? dry.people.filter(p => shownRank(doc, staticRank, p.id) === p.to).length
+      : dry.people.filter(p => sha256(doc.modifiedLegends[p.id]?.deepAnalysis ?? '') === p.storedSha256).length,
   };
   v.passed = v.versionMatches && v.revisionMatches && v.documentEqualsPlan && v.sha256 === dry.after.sha256 && v.targetsStored === dry.targets;
   const out = { format: 'dynasty-deep-analysis-publish', schemaVersion: 1, mode: local ? 'local-rehearsal' : 'apply', name, verifiedAt: new Date().toISOString(),

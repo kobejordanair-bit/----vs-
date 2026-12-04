@@ -1,7 +1,7 @@
 // publish.mjs: only adds missing deepAnalysis, never overwrites, chunks round-trip, SQL order is safe.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planDocument, unaffectedEqual, splitChunks, buildSql, assemble, CHUNK_BYTES } from './publish.mjs';
+import { planDocument, unaffectedEqual, splitChunks, buildSql, assemble, CHUNK_BYTES, planRanks, onlyRanksChanged, siteSuggestedRank, shownRank } from './publish.mjs';
 
 const before = {
   chatHistories: { a: [1] }, customLegends: [{ id: 'custom_1' }],
@@ -54,6 +54,65 @@ test('SQL: guard, new chunks, compare-and-swap switch, second guard, then delete
   assert.ok(at('UPDATE workspace_documents') < at('SELECT 2, CASE') && at('SELECT 2, CASE') < at('DELETE FROM workspace_chunks'));
   assert.match(sql, /WHERE id = 'userdata' AND version = 'old';/);
   assert.match(sql, /version = 'old' AND revision = 105 AND chunks = 11\) = 1/);
+});
+
+// Rank changes: same writes as the site's 套用 with only 評級 ticked.
+const rb = {
+  chatHistories: { a: [1] },
+  customLegends: [{ id: 'c1', name: '甲', rank: 'B', title: '舊稱號' }, { id: 'c2', name: '乙', rank: 'C' }],
+  modifiedLegends: { s1: { deepAnalysis: '文' }, s2: { rank: 'A', deepAnalysis: '文' }, c2: { rank: 'C+' }, c1: { deepAnalysis: '文' } },
+  revision: 106,
+};
+const staticRank = new Map([['s1', 'B+'], ['s2', 'A-'], ['s3', 'C']]);
+const good = [{ id: 'c1', from: 'B', to: 'B+' }, { id: 's1', from: 'B+', to: 'A-' }, { id: 's2', from: 'A', to: 'A+' }, { id: 's3', from: 'C', to: 'D' }];
+
+test('ranks: custom legend entry or modifiedLegends, like 套用; nothing else', () => {
+  const after = planRanks(rb, good, staticRank);
+  assert.equal(after.revision, 107);
+  assert.deepEqual(after.customLegends[0], { id: 'c1', name: '甲', rank: 'B+', title: '舊稱號' });
+  assert.deepEqual(after.modifiedLegends.c1, { deepAnalysis: '文' }, 'custom legend rank not copied into modifiedLegends');
+  assert.deepEqual(after.modifiedLegends.s1, { deepAnalysis: '文', rank: 'A-' });
+  assert.deepEqual(after.modifiedLegends.s2, { rank: 'A+', deepAnalysis: '文' });
+  assert.deepEqual(after.modifiedLegends.s3, { rank: 'D' });
+  assert.equal(rb.customLegends[0].rank, 'B', 'input not mutated');
+  assert.equal(rb.modifiedLegends.s2.rank, 'A', 'input not mutated');
+  for (const c of good) assert.equal(shownRank(after, staticRank, c.id), c.to);
+  assert.ok(onlyRanksChanged(rb, after, good.map(c => c.id)));
+});
+
+test('ranks: bad samples are refused', () => {
+  const one = c => () => planRanks(rb, [c], staticRank);
+  assert.throws(one({ id: 's2', from: 'A-', to: 'A+' }), /site shows A, the draft assumed A-/, 'stale from');
+  assert.throws(one({ id: 's1', from: 'B+', to: 'A++' }), /not a rank/);
+  assert.throws(one({ id: 's1', from: 'B+', to: 'B+' }), /no change/);
+  assert.throws(one({ id: 'nobody', from: 'B', to: 'A' }), /not in the library/);
+  assert.throws(one({ id: 'c2', from: 'C+', to: 'B' }), /custom legend with a modified rank/);
+  assert.throws(() => planRanks(rb, [good[0], good[0]], staticRank), /duplicate/);
+});
+
+test('ranks: an extra change anywhere else is caught', () => {
+  const after = planRanks(rb, good, staticRank);
+  const ids = good.map(c => c.id);
+  const mutations = [
+    d => { d.modifiedLegends.c2.rank = 'B'; },          // someone else's rank
+    d => { d.customLegends[1].rank = 'B'; },             // someone else's custom rank
+    d => { d.customLegends[0].title = '新稱號'; },       // a target's other field
+    d => { d.modifiedLegends.s1.title = '新稱號'; },
+    d => { d.modifiedLegends.s2.deepAnalysis = '改'; },
+    d => { d.modifiedLegends.c1.rank = 'B+'; },          // custom target written to the wrong record
+    d => { d.chatHistories.b = []; },
+    d => { d.customLegends.reverse(); },
+  ];
+  for (const [i, m] of mutations.entries()) {
+    const bad = structuredClone(after); m(bad);
+    assert.equal(onlyRanksChanged(rb, bad, ids), false, `mutation ${i}`);
+  }
+});
+
+test('siteSuggestedRank reads the verdict the way the page does', () => {
+  assert.equal(siteSuggestedRank('前文評級：S\n\n【建議定案】\n**評級：** A+\n稱號：某'), 'A+');
+  assert.equal(siteSuggestedRank('【建議定案】評級：B- 稱號：甲 標籤：乙'), 'B-');
+  assert.equal(siteSuggestedRank('沒有定案'), null);
 });
 
 test('assemble refuses missing or out-of-order chunks', () => {
