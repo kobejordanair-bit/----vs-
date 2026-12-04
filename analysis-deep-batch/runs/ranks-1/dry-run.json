@@ -1,0 +1,605 @@
+{
+ "format": "dynasty-deep-analysis-publish",
+ "schemaVersion": 1,
+ "mode": "dry-run",
+ "name": "ranks-1",
+ "plannedAt": "2026-12-04T17:59:43.016Z",
+ "field": "rank",
+ "appliedAs": "site 套用 with only 評級 ticked: customLegends[i].rank for custom legends, modifiedLegends[id].rank otherwise",
+ "labels": [
+  "probe-1",
+  "half-1",
+  "half-2"
+ ],
+ "before": {
+  "revision": 106,
+  "version": "5ff5f698-fcbe-4481-9271-846d8e81ecbe",
+  "chunks": 353,
+  "updatedAt": "2026-12-03T19:25:07.583Z",
+  "sha256": "583fbf4c613ffcc68f58572152a6afb54e2d8971fd32f0a724981aebb4a3805d",
+  "bytes": 14442711
+ },
+ "after": {
+  "revision": 107,
+  "version": "83127dab-952e-4be2-8e36-43ed29a7f5f3",
+  "chunks": 353,
+  "sha256": "ffa50f0330f1058feae76d7308456829cc148449fa0e946381c0112b9d757b3d",
+  "bytes": 14442864
+ },
+ "targets": 69,
+ "up": 14,
+ "down": 55,
+ "onlyRankChanged": true,
+ "websiteValidationPassed": true,
+ "ownerDecision": "秉宸 2026-12-05 說「你可以幫我套用嗎？」：照網站「套用」只勾評級的做法改評級；李安全、李遵頊兩篇互相矛盾，先不套、等他決定",
+ "people": [
+  {
+   "id": "emperor_魏武帝_268612001",
+   "name": "魏武帝",
+   "label": "half-1",
+   "from": "A",
+   "to": "A+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "emperor_漢安帝_279605841",
+   "name": "漢安帝",
+   "label": "half-1",
+   "from": "B-",
+   "to": "C+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_吳起_306156123",
+   "name": "吳起",
+   "label": "half-1",
+   "from": "S",
+   "to": "S-",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_陳化成_916765590",
+   "name": "陳化成",
+   "label": "half-1",
+   "from": "C-",
+   "to": "C",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_魏徵_2004421920",
+   "name": "魏徵",
+   "label": "half-1",
+   "from": "S",
+   "to": "S-",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_張儀_2003941189",
+   "name": "張儀",
+   "label": "half-1",
+   "from": "S-",
+   "to": "A+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_晏嬰_2004000155",
+   "name": "晏嬰",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_索尼_2004181556",
+   "name": "索尼",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_周昌_2003860862",
+   "name": "周昌",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_李宗仁(名臣)_157633929",
+   "name": "李宗仁(名臣)",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_羅士信",
+   "name": "羅士信",
+   "label": "half-1",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_宋光宗（趙惇)",
+   "name": "宋光宗（趙惇)",
+   "label": "half-1",
+   "from": "D",
+   "to": "C-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_文天祥",
+   "name": "文天祥",
+   "label": "half-1",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_李道宗",
+   "name": "李道宗",
+   "label": "half-1",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_漢惠帝_907201544",
+   "name": "漢惠帝",
+   "label": "half-1",
+   "from": "C+",
+   "to": "C",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_范蠡_306526261",
+   "name": "范蠡",
+   "label": "half-1",
+   "from": "S",
+   "to": "S-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_韓非_2004408517",
+   "name": "韓非",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_百里奚_1998900338",
+   "name": "百里奚",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_朱標_2004010978",
+   "name": "朱標",
+   "label": "half-1",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_司馬攸_900971309",
+   "name": "司馬攸",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_任囂_306100702",
+   "name": "任囂",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_王綰_2004114015",
+   "name": "王綰",
+   "label": "half-1",
+   "from": "C+",
+   "to": "B-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_賀拔岳_914502984",
+   "name": "賀拔岳",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_察合台_902358320",
+   "name": "察合台",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_王繼恩_1998023326",
+   "name": "王繼恩",
+   "label": "half-1",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_李綱_2004016893",
+   "name": "李綱",
+   "label": "half-1",
+   "from": "B",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_史天澤_1989957491",
+   "name": "史天澤",
+   "label": "half-1",
+   "from": "S-",
+   "to": "A+",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_明仁宗_281941283",
+   "name": "明仁宗",
+   "label": "half-1",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_傅恆_306115352",
+   "name": "傅恆",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_程不識_909747807",
+   "name": "程不識",
+   "label": "half-1",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_司馬孚_1990470028",
+   "name": "司馬孚",
+   "label": "half-1",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_司馬亮_1990466784",
+   "name": "司馬亮",
+   "label": "half-1",
+   "from": "D",
+   "to": "C-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_羊祜_306494921",
+   "name": "羊祜",
+   "label": "half-1",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_王陵_2004120356",
+   "name": "王陵",
+   "label": "half-1",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_魏延_306708542",
+   "name": "魏延",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_張靈甫_903721217",
+   "name": "張靈甫",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_唐生智_900950644",
+   "name": "唐生智",
+   "label": "half-2",
+   "from": "D",
+   "to": "C-",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_楊素(名臣)_285282875",
+   "name": "楊素(名臣)",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "minister_包拯_2003849060",
+   "name": "包拯",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "modifiedLegends"
+  },
+  {
+   "id": "general_單雄信",
+   "name": "單雄信",
+   "label": "half-2",
+   "from": "B",
+   "to": "B-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_蕭統",
+   "name": "蕭統",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_李元昊",
+   "name": "李元昊",
+   "label": "half-2",
+   "from": "B+",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_陳友諒",
+   "name": "陳友諒",
+   "label": "half-2",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_呂澤_306148953",
+   "name": "呂澤",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_蒯通_306541570",
+   "name": "蒯通",
+   "label": "half-2",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_吳王闔閭_276868648",
+   "name": "吳王闔閭",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_婦好_306192014",
+   "name": "婦好",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_周文王_286096219",
+   "name": "周文王",
+   "label": "half-2",
+   "from": "S",
+   "to": "S-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_仲虺_2003825826",
+   "name": "仲虺",
+   "label": "half-2",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_南宮适_900335572",
+   "name": "南宮适",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_鍾離眜_916581537",
+   "name": "鍾離眜",
+   "label": "half-2",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_林仁肇_905210854",
+   "name": "林仁肇",
+   "label": "half-2",
+   "from": "B+",
+   "to": "B",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_公子昂_1989351300",
+   "name": "公子昂",
+   "label": "half-2",
+   "from": "C-",
+   "to": "C",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_晉鄙_306300583",
+   "name": "晉鄙",
+   "label": "half-2",
+   "from": "C",
+   "to": "C+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_竇太后_1999503761",
+   "name": "竇太后",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_司馬遷_1990483625",
+   "name": "司馬遷",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_班昭_2004111034",
+   "name": "班昭",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_李安世_1994730465",
+   "name": "李安世",
+   "label": "half-2",
+   "from": "S-",
+   "to": "A+",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_撒里台_904988639",
+   "name": "撒里台",
+   "label": "half-2",
+   "from": "C+",
+   "to": "B-",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_脫列哥那_57338737",
+   "name": "脫列哥那",
+   "label": "half-2",
+   "from": "C-",
+   "to": "C",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_郭侃_306622189",
+   "name": "郭侃",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_王欽若_1997879417",
+   "name": "王欽若",
+   "label": "half-2",
+   "from": "C",
+   "to": "C+",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_劉太后_1989603539",
+   "name": "劉太后",
+   "label": "half-2",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_鄧愈_306628472",
+   "name": "鄧愈",
+   "label": "half-2",
+   "from": "A",
+   "to": "A-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_朱權_306298032",
+   "name": "朱權",
+   "label": "half-2",
+   "from": "B",
+   "to": "B-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_鄭和_306625462",
+   "name": "鄭和",
+   "label": "half-2",
+   "from": "A+",
+   "to": "A",
+   "record": "customLegends"
+  },
+  {
+   "id": "emperor_明光宗_281921195",
+   "name": "明光宗",
+   "label": "half-2",
+   "from": "C-",
+   "to": "C",
+   "record": "customLegends"
+  },
+  {
+   "id": "minister_司馬防_1990485092",
+   "name": "司馬防",
+   "label": "half-2",
+   "from": "B",
+   "to": "B-",
+   "record": "customLegends"
+  },
+  {
+   "id": "general_种世衡_909687745",
+   "name": "种世衡",
+   "label": "half-2",
+   "from": "A-",
+   "to": "B+",
+   "record": "customLegends"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "emperor_李安全_281534938",
+   "name": "李安全",
+   "label": "half-1",
+   "from": "D",
+   "to": "C-"
+  },
+  {
+   "id": "emperor_李遵頊_281096868",
+   "name": "李遵頊",
+   "label": "half-2",
+   "from": "D",
+   "to": "C-"
+  }
+ ]
+}
