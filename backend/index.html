@@ -2485,7 +2485,7 @@ ${allNames}
 【內在裂縫】
 指出以上六項中哪兩項之間存在最根本的內在衝突。以完整論述段落說明：這個衝突的結構是什麼、它在他一生中在哪幾個關鍵時刻以最激烈的形式爆發、在壓力下這個衝突會把他推向什麼具體的行為或決策、以及他自己是否意識到這個衝突的存在。
 
-只輸出以上七個欄位，不要其他說明或評論。`;
+只輸出以上七個欄位，不要其他說明或評論。這一欄是純文字，不要輸出網址或 Markdown 連結；七欄合計約 1800–2400 字。`;
             try {
                 const text = await callGemini(prompt, false);
                 if (!appState.modifiedLegends[id]) appState.modifiedLegends[id] = {};
@@ -2534,24 +2534,52 @@ ${allNames}
             }
             if (!needsStats) { renderRadarChart(legend.name, cachedStats); el('regenStatsBtn').classList.remove('hidden'); }
 
-            let prompt = `請以一位極具洞察力、不落俗套的資深歷史學者的角度，深度剖析${legend.name}（${legend.title}）。
+            const roleLabel = legend.type === 'emperor' ? '帝王' : legend.type === 'general' ? '將領' : '名臣';
+            const prompt = `請以一位極具洞察力、不落俗套的資深歷史學者的身分，為歷史人物網站撰寫${legend.name}（${legend.title}，${roleLabel}）的賞析文章。
 
-【分析準則】：
-1. **拒絕刻板印象**：主動挑戰主流史觀，至少提出一個反常識的論點並說明依據。
+【分析準則】
+1. **拒絕刻板印象**：主動挑戰主流史觀，提出一個反常識的論點並說明依據。
 2. **多維度分析**：結合史料、當時局勢以及人心（心理動機），引用具體事件、年份、地名。
 3. **心理動機優先**：深入分析每個重大決策背後的真實心理動機，還原「人」的複雜性。
-4. **時代局限性**：嚴格區分哪些失敗是時代局限，哪些是個人能力問題。
+4. **時代局限性**：嚴格區分哪些失敗是時代局限，哪些是個人能力或選擇的問題。
 5. **角色本位**：${legend.type === 'emperor' ? '純粹根據「作為帝王」的表現（統御、決策、國運）分析' : legend.type === 'general' ? '純粹根據「作為將領」的表現（戰略、戰術、治軍）分析' : '純粹根據「作為臣子」的表現（施政、輔佐、權謀）分析'}。
 
-請依此撰寫以下章節：
-1. **【歷史局勢與定位】**：置身於當時的時空背景，他面對的是什麼局，又在歷史長河中站什麼位置。
-2. **【深度功過剖析】**：具體事例分析，探討其決策背後的深層邏輯與得失。
-3. **【人性與性格側寫】**：還原其作為「人」的真實面貌與心理特質。
-4. **【如果生在現代】**：推測他適合什麼職業，如何處世。`;
+【文章結構】依序輸出以下內容，標題照抄：
 
-            if (needsStats) {
-                prompt += `\n\n5. **【五維能力數值】**：請給出 0-100 的數值（統率、武力、智謀、政治、魅力），並簡述理由。\n\n【重要格式要求】請在回應的最開頭，第一行就輸出JSON，格式為：{"stats": [統率, 武力, 智謀, 政治, 魅力]}，然後換行再開始撰寫Markdown分析文章。JSON必須是第一個輸出的內容。`;
-            }
+一、開場兩段（不加標題）
+- 第一段用講者的口吻，像一位歷史學者面對面跟讀者談這個人。第一句依這個人物量身寫，從他最有代表性的一個畫面、矛盾或常見誤解切入。禁止「好的，請坐」「讓我們拂去」「好的」「各位」「要談某某，得先」這類制式開頭。
+- 第二段給出這個人物專屬的主論點，把核心概念用粗體標出；不要寫「我要論證的是」。
+- 開場後空一行，單獨一行寫「---」。
+
+二、### **1. 【歷史局勢與定位】**
+先用一兩句交代他接手的局面，接著寫「他面對的挑戰有N：」，用 2–4 條數字清單列出，每條以粗體短語開頭。最後一段講他的歷史定位，重點用粗體。
+
+三、### **2. 【深度功過剖析】**
+先一句總述，然後依序寫：
+- **【反常識論點】：（一句話論點）**，下面條列「**動機**」「**過程**」「**證據**」；過程較長時拆成「**過程一，……**」「**過程二，……**」。
+- **【功：（一句話標題）】**，下面條列「**決策邏輯**」「**心理動機**」「**得失**」。
+- **【過：（一句話標題）】**，同樣條列「**決策邏輯**」「**心理動機**」「**得失**」；得失中分清哪些是**時代局限**、哪些是**個人能力**或**個人的選擇**。
+
+四、### **3. 【人性與性格側寫】**
+先一句總述他性格裡最大的矛盾（粗體），再寫 3–5 條「**粗體特質**：說明」，每條都扣住具體史事。
+
+五、### **4. 【如果生在現代】**
+先用一兩句講他的天賦，接著寫「他最適合的職業是：**（一個主職業）**。」再寫 4–5 條「**特質（對應史事）**：說明」，最後一句交代這個比喻的邊界。職業要貼合這個人，不要人人都是執行長。
+
+六、四章結束後空一行，單獨一行寫「---」，接著寫：
+#### 史料與出處
+
+以下集中交代正文用到的原典、異說與連結，正文中的「註」對應這裡的編號。
+
+1. **主題**：原典原文與書名篇名、史料之間的差異或異說……
+
+【寫作規則】
+1. 條列就是條列：每條不超過約 120 字，太長就拆成兩三條。
+2. 引文與辨析放文末：正文只保留 2–3 句最有力的原典原文，其餘改白話轉述。史料差異、異說與出處辨析一律放進「史料與出處」，正文直接寫結論，在句末標「（註N）」。正文不出現網址，也不寫「順帶一提」「一說」「學界有爭議」這類辨析語。
+3. 註區：編號從 1 起連續，約 6–10 條；正文每個（註N）都要有對應條目，每條註都要被正文引用至少一次。註裡寫明書名篇名（例如《史記·越王句踐世家》）。不要自行拼湊網址，沒有把握的連結一律只寫書名篇名。
+4. 語氣斷定、有畫面，少用「推斷」「可能」，但不得捏造史實、年份、數字或對話；自己的推測用「在我看來」「我的讀法」帶出，不寫成記載。加引號的原典原文必須是你有把握的原句，沒有把握就改轉述、不加引號。
+5. 長度：正文四章約 2600–3200 字，「史料與出處」約 600–1000 字。
+6. 使用繁體中文（台灣用字）。只輸出文章本身：不要輸出五維數值、JSON、靈魂內核，也不要任何前言或結語說明。`;
 
             try {
                 let streamText = '';
@@ -2562,30 +2590,21 @@ ${allNames}
                     el('modalContent').innerHTML = safeMarkdown(partial);
                 });
                 if (myToken !== currentRequestToken) return;
-                let cleanText = streamText;
-                if (needsStats) {
-                    const jsonMatch = streamText.match(/\{\s*"stats"\s*:\s*\[\s*[\d.,\s]+\]\s*\}/s);
-                    if (jsonMatch) {
-                        const statsData = JSON.parse(jsonMatch[0]);
-                        appState.modifiedLegends[id] = appState.modifiedLegends[id] || {};
-                        appState.modifiedLegends[id].stats = _validateStatsValues(statsData.stats);
-                        delete appState.modifiedLegends[id].statsAnalysis;
-                        refreshData();
-                        renderRadarChart(legend.name, statsData.stats);
-                        cleanText = streamText.replace(jsonMatch[0], '');
-                        el('regenStatsBtn').classList.remove('hidden');
-                        statsButton.innerHTML = '<i class="fa-solid fa-rotate-right"></i> 重算五維';
-                        statsButton.title = '只重新計算五維數值與理由，保留賞析原文';
-                    }
-                }
+                // 五維另由 _generateStatsOnly 產生長理由；萬一模型仍在開頭輸出舊式五維 JSON，就從文章中拿掉。
+                const cleanText = streamText.replace(/^\s*\{\s*"stats"\s*:\s*\[[\d.,\s]*\]\s*\}\s*/, '').trim();
                 appState.modifiedLegends[id] = appState.modifiedLegends[id] || {};
-                if (needsAnalysis) appState.modifiedLegends[id].analysis = cleanText;
+                appState.modifiedLegends[id].analysis = cleanText;
                 syncToCloud();
                 statsButton.disabled = false;
                 _renderStatsDetails(legend);
                 el('extractScenesBtn').classList.remove('hidden'); el('extractScenesBtn').disabled = false; el('extractScenesBtn').innerHTML = '<i class="fa-solid fa-fire"></i> 提取名場面';
-                setModalContent(needsAnalysis ? cleanText : cachedAnalysis);
-                renderDiscussionPanel(id, needsAnalysis ? cleanText : cachedAnalysis);
+                setModalContent(cleanText);
+                renderDiscussionPanel(id, cleanText);
+                if (needsStats) {
+                    // 缺五維（或整篇重生）時，接著用獨立五維流程產生數值與長理由。
+                    statsButton.classList.remove('hidden');
+                    await _generateStatsOnly(id);
+                }
             } catch(e) {
                 if (myToken !== currentRequestToken) return;
                 statsButton.disabled = false;
@@ -3028,6 +3047,22 @@ ${rankingRef}
             el('statsGenerationStatus').className = 'text-sm mt-3 ' + (isError ? 'text-red-700' : 'text-[#78716c]');
         }
 
+        // 五維理由的「同類參照」：取同類型、評級相近且已有五維的人物，讓模型能寫出對方姓名與分數。
+        function _statsCalibrationReference(legend) {
+            const ranks = ['S+','S','S-','A+','A','A-','B+','B','B-','C+','C','C-','D'];
+            const own = ranks.indexOf(legend.rank);
+            const rows = legendsData.filter(item => item.id !== legend.id && item.type === legend.type).map(item => {
+                const mod = appState.modifiedLegends[item.id] || {};
+                const stats = mod.stats || item.stats, rank = mod.rank || item.rank;
+                const position = ranks.indexOf(rank);
+                return { name: item.name, rank, stats, gap: own < 0 || position < 0 ? 99 : Math.abs(position - own) };
+            }).filter(row => Array.isArray(row.stats) && row.stats.length === 5 && row.stats.every(Number.isInteger));
+            const picked = [];
+            for (const gap of [0, 1, 2, 3]) picked.push(...rows.filter(row => row.gap === gap).slice(0, 6));
+            if (picked.length < 8) picked.push(...rows.filter(row => !picked.includes(row)).slice(0, 8 - picked.length));
+            return picked.map(row => row.name + '（' + (row.rank || '未評級') + '）：' + row.stats.join('／')).join('\n');
+        }
+
         async function _generateStatsOnly(id) {
             if (currentAnalysisId !== id || currentEvalTab !== 'review' || el('evalTabBar').classList.contains('hidden') || el('regenStatsBtn').disabled) return;
             const legend = legendsData.find(item => item.id === id);
@@ -3039,12 +3074,22 @@ ${rankingRef}
             button.disabled = true;
             button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 計算五維中';
             _renderStatsDetails(legend, '正在計算五維數值與理由…');
-            const prompt = `請評估${legend.name}（${legend.title}）的五維能力。只產生五維數值與各項理由，不重寫賞析、校準評級、靈魂內核、評級、標籤或人物簡介。
+            const reference = _statsCalibrationReference(legend);
+            const prompt = `請評估${legend.name}（${legend.title}${legend.rank ? '，評級 ' + legend.rank : ''}）的五維能力。只產生五維數值與各項理由，不重寫賞析、校準評級、靈魂內核、評級、標籤或人物簡介。
 採用角色本位：${legend.type === 'emperor' ? '根據作為帝王的統御、決策與國運' : legend.type === 'general' ? '根據作為將領的戰略、戰術與治軍' : '根據作為臣子的施政、輔佐與權謀'}。依具體史事說明依據，嚴格區分能力、時代局限與推測；不能因缺少武力史料就把軍事統率當成個人武力。
+
+【每項理由的寫法】每項約 150–250 字，依序寫三件事，讓讀者看得出判斷標準：
+1. 具體事例：用他的具體史事（事件、年份、戰役或政策）說明分數從哪裡來。
+2. 同類參照：從下方「同類人物五維參照」挑一到兩位，寫出姓名與該項分數，格式如「同類參照：某某（92）」，再說明他為何比對方高或低。
+3. 短板：指出這一項的限制或反例，說明分數為何沒有更高。
+史料空白的項目（常見於武力）直接說明史料不足，這個分數不宜解讀為已知強項。五維是分析模型，不冒充史料原載。理由用平實的繁體中文，不放網址、不用 Markdown、不用省略號。
+
+【同類人物五維參照】（同類型、評級相近者；數字依序為統率／武力／智謀／政治／魅力）
+${reference || '（目前沒有可用的參照資料，依史事與一般評分尺度給分，並在理由中改以同時代人物作質性比較。）'}
 
 【輸出格式】第一個字元為 {，最後一個字元為 }。只輸出一個完整 JSON 物件，不加 Markdown、程式碼框或其他前後文字，且只含以下兩個欄位：
 1. "stats"：剛好五個 0–100 的整數，固定順序為 [統率, 武力, 智謀, 政治, 魅力]。
-2. "reasons"：剛好五個物件，固定依統率、武力、智謀、政治、魅力排列；每個物件只含 "dimension" 與 "reason"。dimension 必須逐項使用上述完整名稱。每項 reason 至少 30 字，說明分數與具體史事的關係；五項理由合計至少 150 字，不得留待補或省略。
+2. "reasons"：剛好五個物件，固定依統率、武力、智謀、政治、魅力排列；每個物件只含 "dimension" 與 "reason"。dimension 必須逐項使用上述完整名稱。每項 reason 約 150–250 字（至少 30 字），依上面三件事寫成一段；不得留待補或省略。
 
 【人物簡介】
 ${legend.desc || ''}
