@@ -12,14 +12,19 @@ const statsStart = html.indexOf('// ── 獨立五維：');
 const statsEnd = html.indexOf('function forceRegenerateDeep(', statsStart);
 assert.ok(statsStart >= 0 && statsEnd > statsStart, 'independent stats helpers are present');
 
-function setup(modified) {
+function setup(modified, replies = ['{"stats": [81, 52, 93, 96, 80]}\n重新生成的賞析']) {
   const elements = new Map();
-  const calls = { ai: 0, radar: [], discussions: [], sync: 0 };
+  const calls = { ai: 0, radar: [], discussions: [], sync: 0, prompts: [] };
   const context = vm.createContext({
-    legendsData: [{ id: 'pilot-person', name: '試跑人物', title: '稱號', type: 'emperor' }],
+    legendsData: [
+      { id: 'pilot-person', name: '試跑人物', title: '稱號', type: 'emperor', rank: 'A' },
+      { id: 'peer-person', name: '參照人物', title: '稱號二', type: 'emperor', rank: 'A', stats: [90, 60, 85, 88, 80] },
+    ],
     appState: { modifiedLegends: { 'pilot-person': structuredClone(modified) } },
     currentRequestToken: 0,
     currentStatsRequestToken: 0,
+    currentAnalysisId: 'pilot-person',
+    currentEvalTab: 'review',
     el(id) {
       if (!elements.has(id)) {
         const classes = new Set(['hidden']);
@@ -41,8 +46,9 @@ function setup(modified) {
     setModalContent: text => { context.el('modalContent').innerHTML = text; },
     renderDiscussionPanel: (id, text) => calls.discussions.push({ id, text }),
     async callGeminiStream(prompt, onPartial) {
+      calls.prompts.push(prompt);
+      onPartial(replies[Math.min(calls.ai, replies.length - 1)]);
       calls.ai += 1;
-      onPartial('{"stats": [81, 52, 93, 96, 80]}\n重新生成的賞析');
     },
     safeMarkdown: text => text,
     escapeHtml: text => text,
@@ -51,6 +57,7 @@ function setup(modified) {
     _aiErrorHTML: (action, message) => `Error: ${message}`,
   });
   vm.runInContext(html.slice(statsStart, statsEnd), context);
+  context.el('evalTabBar').classList.remove('hidden');
   vm.runInContext(source, context);
   return { context, calls, run: force => context._loadReviewContent('pilot-person', force) };
 }
@@ -92,17 +99,39 @@ test('cached賞析 with existing stats keeps the radar and normal controls', asy
   assert.deepEqual(fixture.calls.discussions, [{ id: 'pilot-person', text: modified.analysis }]);
 });
 
-test('legacy article retry replaces any stale independent reasons when it writes new stats', async () => {
-  const fixture = setup({ analysis: '匯入的賞析', deepAnalysis: '保留校準', soulEssence: '保留內核', statsAnalysis: '舊五維理由' });
+const dimensions = ['統率', '武力', '智謀', '政治', '魅力'];
+const statsReply = JSON.stringify({
+  stats: [81, 52, 93, 96, 80],
+  reasons: dimensions.map(dimension => ({ dimension, reason: `${dimension}的純合成測試理由：具體事例、同類參照：參照人物（88）、以及短板，皆為合成文字。` })),
+});
+
+test('article retry writes the finalized-style article, then fills scores and long reasons through the independent stats request', async () => {
+  const fixture = setup({ analysis: '匯入的賞析', deepAnalysis: '保留校準', soulEssence: '保留內核', statsAnalysis: '舊五維理由' }, ['重新生成的賞析', statsReply]);
   await fixture.run(true);
 
-  assert.equal(fixture.calls.ai, 1);
-  assert.equal(fixture.calls.sync, 1);
+  assert.equal(fixture.calls.ai, 2);
+  const [articlePrompt, statsPrompt] = fixture.calls.prompts;
+  for (const marker of ['【反常識論點】', '決策邏輯', '心理動機', '#### 史料與出處', '（註N）', '他最適合的職業是']) assert.ok(articlePrompt.includes(marker), marker);
+  assert.doesNotMatch(articlePrompt, /第一行就輸出JSON/);
+  assert.match(statsPrompt, /同類人物五維參照/);
+  assert.match(statsPrompt, /參照人物（A）：90／60／85／88／80/);
+  assert.match(statsPrompt, /重新生成的賞析/);
   const result = fixture.context.appState.modifiedLegends['pilot-person'];
+  assert.equal(result.analysis, '重新生成的賞析');
   assert.deepEqual(Array.from(result.stats), [81, 52, 93, 96, 80]);
-  assert.equal(result.analysis.trim(), '重新生成的賞析');
+  assert.match(result.statsAnalysis, /^### 統率：81\n統率的純合成測試理由/);
   assert.equal(result.deepAnalysis, '保留校準');
   assert.equal(result.soulEssence, '保留內核');
-  assert.equal(Object.hasOwn(result, 'statsAnalysis'), false);
   assert.match(fixture.context.el('regenStatsBtn').innerHTML, /重算五維/);
+});
+
+test('a stray legacy stats line is stripped from the article and does not replace scores by itself', async () => {
+  const fixture = setup({ analysis: '匯入的賞析', stats: [70, 70, 70, 70, 70], statsAnalysis: '舊五維理由' }, ['{"stats": [1, 2, 3, 4, 5]}\n重新生成的賞析', '不是 JSON']);
+  await fixture.run(true);
+
+  const result = fixture.context.appState.modifiedLegends['pilot-person'];
+  assert.equal(result.analysis, '重新生成的賞析');
+  assert.deepEqual(Array.from(result.stats), [70, 70, 70, 70, 70]);
+  assert.equal(result.statsAnalysis, '舊五維理由');
+  assert.match(fixture.context.el('statsGenerationStatus').textContent, /失敗/);
 });
