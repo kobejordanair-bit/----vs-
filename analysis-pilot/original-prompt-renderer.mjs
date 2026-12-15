@@ -60,7 +60,6 @@ export function verifyOriginalTemplateLiterals(source, templates) {
 export async function loadOriginalPromptMaterials() {
   const original = JSON.parse(await readFile(resolve(here, 'original-prompts.v1.json'), 'utf8'));
   if (original.format !== 'dynasty-original-analysis-prompts' || original.schemaVersion !== 1 || original.verification?.userdataRead !== false) bad('invalid_original_prompt_package');
-  const websiteSource = await readFile(resolve(here, '../backend/index.html'), 'utf8');
   let binding;
   try { binding = JSON.parse(await readFile(resolve(here, 'website-source-binding.json'), 'utf8')); }
   catch (error) { if (error.code === 'ENOENT') bad('missing_website_source_binding'); throw error; }
@@ -69,9 +68,9 @@ export async function loadOriginalPromptMaterials() {
   const archiveSource = await readFile(resolve(here, 'original-website-source.html'), 'utf8');
   const normalizedSource = verifyWebsiteSourceBinding(archiveSource, original.source, binding);
   const templates = [original.templates?.deepCalibration, original.templates?.analysis, original.templates?.analysis?.conditionalStatsAppend, original.templates?.soulEssence, original.templates?.soulEssence?.sourceBlockTemplates?.withContext, original.templates?.soulEssence?.sourceBlockTemplates?.withoutContext];
+  // The archived copy is the record of the original prompts. Since 2026-12 the live website
+  // uses the finalized review/stats prompts, so the live page is no longer required to match.
   verifyOriginalTemplateLiterals(normalizedSource, templates);
-  // UI fixes may evolve. The original literal prompts must still be byte-equivalent.
-  verifyOriginalTemplateLiterals(websiteSource, templates);
   const index = JSON.parse(await readFile(resolve(here, 'style-samples.v1.json'), 'utf8'));
   if (index.format !== 'dynasty-existing-style-samples' || index.schemaVersion !== 1 || index.privateFieldsIncluded !== false || !Array.isArray(index.samples)) bad('invalid_style_index');
   const styles = {};
